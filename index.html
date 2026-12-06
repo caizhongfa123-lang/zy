@@ -1451,8 +1451,8 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '2.7.0';
-  var APP_DATE = '2026-11-01';
+  var APP_VER = '2.8.0';
+  var APP_DATE = '2026-12-06';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
   var LS_FORM = 'wb_mathdelta_form_v1';
@@ -5252,6 +5252,9 @@ body{overscroll-behavior-y:contain}
     { id: 'rpg', code: '海猪火炮', type: 'act', price: 260, node: '炮', tier: 3,
       lore: '土地国渔民改装的舰炮，绰号"海猪"，一发能掀翻一条船',
       act: { id: 'rpg', name: '海猪火炮', cd: 20, desc: '打出一发重炮，命中处大范围爆炸' } },
+    { id: 'jet', code: '喷气背包', type: 'act', price: 200, node: '喷', tier: 2,
+      lore: '从坠毁的运输机上拆下来的喷气背包，一点火就能窜出去老远',
+      act: { id: 'jet', name: '喷气背包', cd: 8, desc: '朝移动方向喷气冲刺一段距离，瞬间拉开距离、冲出火线或辐射圈（没按方向就朝准心冲）' } },
     /* ---------- 大招（V 槽） ---------- */
     { id: 'magnet', code: '磁极杖', type: 'ult', price: 320, node: '磁', tier: 3,
       lore: '暴台核心的磁极碎片做的杖，扔出去会自己找目标',
@@ -9211,6 +9214,23 @@ body{overscroll-behavior-y:contain}
         Raid.jet = { t: 0.34, sp: 780, ang: p.ang };
         Raid.shake = Math.min(Raid.shake + 1.6, 5);
         raidTip('喷气冲刺！');
+        return true;
+      case 'jet':
+        if (!p) { return false; }
+        var mvj = raidMoveVec();
+        var aj = (mvj.x || mvj.y) ? Math.atan2(mvj.y, mvj.x) : p.ang;
+        Raid.jet = { t: 0.4, sp: 900, ang: aj };
+        Raid.shake = Math.min(Raid.shake + 2, 5);
+        for (var jf = 0; jf < 12; jf++) {
+          Raid.fx.push({
+            x: p.x - Math.cos(aj) * 14, y: p.y - Math.sin(aj) * 14,
+            vx: -Math.cos(aj) * rnd(70, 190) + rnd(-50, 50),
+            vy: -Math.sin(aj) * rnd(70, 190) + rnd(-50, 50),
+            life: 0.36, max: 0.36, c: jf % 2 ? '#9fe3ff' : '#eaf9ff'
+          });
+        }
+        sfx('slash');
+        raidTip('喷气背包点火！');
         return true;
       case 'heal':
         if (!p || p.hp >= p.max) { toastLater('生命已经满了，医疗无人机先留着'); return false; }
