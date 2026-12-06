@@ -317,6 +317,9 @@ main{padding:6px 0 40px}
 .hud-bomb span{color:#ffb08a;font-weight:800}
 .hud-bomb u{color:#e08b6c}
 .hud-bomb.hot{border-color:#ff5f45;background:rgba(84,26,16,.86);animation:bombPulse .9s ease-in-out infinite alternate}
+.hud-night{border-color:#4c6aa8;background:rgba(20,30,52,.8)}
+.hud-night span{color:#bcd2ff;font-weight:800}
+.hud-night u{color:#8aa4d8}
 @keyframes bombPulse{from{box-shadow:0 0 0 0 rgba(255,95,69,0)}to{box-shadow:0 0 12px 2px rgba(255,95,69,.5)}}
 .raid-map.rad{border-color:#3f8f56}
 .raid-map.rad.on{border-color:var(--accent)}
@@ -588,6 +591,16 @@ main{padding:6px 0 40px}
   .wskin b{display:block;font-size:10px;color:var(--accent)}
   .wskin .th{display:block;width:72px;height:42px;margin:0 auto 5px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0d120e}
   .wskin .th svg{display:block;width:72px;height:42px}
+  /* v2.7.0 改枪台配件卡 */
+  .att-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .att-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;gap:10px;align-items:flex-start}
+  .att-card.on{border-color:var(--accent);background:var(--accent-soft)}
+  .att-ico{flex:none;width:44px;height:44px;border-radius:10px;background:#0d120e;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .att-ico svg{width:30px;height:30px}
+  .att-body{flex:1;min-width:0}
+  .att-body h4{margin:0 0 3px;font-size:13px;color:var(--txt)}
+  .att-body p{margin:0 0 7px;font-size:11px;color:var(--muted);line-height:1.45}
+  .att-buy{width:100%;min-height:34px}
   /* 卡片里的武器侧视图：所有枪 / 刀同一比例，短枪显短、长枪显长 */
   .wthumb{display:block;height:74px;border:1px solid var(--line);border-radius:9px;background:#0d120e;overflow:hidden;margin-bottom:8px}
   .wthumb svg{display:block;width:100%;height:74px}
@@ -893,6 +906,12 @@ body{
   border-color:#ff5f45;
   background:linear-gradient(180deg,rgba(255,95,69,.15),rgba(255,95,69,.03));
   box-shadow:0 0 0 1px rgba(255,95,69,.45),0 8px 22px rgba(0,0,0,.45)
+}
+.raid-map.night .raid-map-land{color:#8aa4d8!important;border-color:rgba(120,150,220,.45)}
+.raid-map.night.on{
+  border-color:#6f8fd0;
+  background:linear-gradient(180deg,rgba(110,140,210,.15),rgba(110,140,210,.03));
+  box-shadow:0 0 0 1px rgba(120,150,220,.45),0 8px 22px rgba(0,0,0,.5)
 }
 /* 战备档案：正版式大字名 + 主题光晕；战备条更像头像栏 */
 .op-hero{
@@ -1317,12 +1336,17 @@ body{overscroll-behavior-y:contain}
       <div class="gun-grid" id="armorList"></div>
     </div>
     <div class="panel">
+      <div class="panel-title"><span class="bar"></span>改枪台 · 改装配件<small id="attNote"></small></div>
+      <div class="att-grid" id="attGrid"></div>
+      <div class="radio-tip" style="margin-top:8px"><b>配件买一次永久生效</b>，装上就直接改变战斗手感：前握把 / 激光指示器让弹道更集中，重型枪托让射速更快，战术手电筒在「黑夜 · 断电城区」里照出一道扇形光——没装只有一支微弱基础手电，装了能照得远一倍。改枪台就在你眼前这把枪上生效，换哪把枪都一样。</div>
+    </div>
+    <div class="panel">
       <div class="panel-title"><span class="bar"></span>武器外观 · 枪皮 / 刀皮<small id="wskinNote"></small></div>
       <div class="panel-title" style="margin:6px 0 6px"><span class="bar"></span>枪皮 · 主武器<small id="gunSkinCount"></small></div>
       <div class="wskin-row" id="gunSkinRow"></div>
       <div class="panel-title" style="margin:10px 0 6px"><span class="bar"></span>刀皮 · 近战<small id="knifeSkinCount"></small></div>
       <div class="wskin-row" id="knifeSkinRow"></div>
-      <div class="radio-tip" style="margin-top:6px">枪皮和刀皮买一次永久生效、全枪通用：装备哪款，进「行动 · 枪战」后手里的枪 / 刀就是哪款涂装。上面一排换枪的涂装，下面一排换刀的涂装，点一下就换。<b>每张预览图用的都是你现在装的那把枪 / 那把刀</b>，所以换个涂装立刻能看出装到手里是什么样（枪管、刃口会发光的那几款，预览里也会亮）。</div>
+      <div class="radio-tip" style="margin-top:6px">枪皮和刀皮买一次永久生效：装备哪款，进「行动 · 枪战」后手里的枪 / 刀就是哪款涂装。上面一排换枪的涂装，下面一排换刀的涂装，点一下就换。<b>「花海」只给 QBZ95-1、「恶魔之眼」只给 MP7</b>（预览图直接画的就是那把专属枪），各一万白金、不随黑市涨价；这两款一万典藏皮是孩子手绘设计的。其余普通枪皮 / 全部刀皮仍全枪全刀通用，预览用的是你现在装的枪 / 刀。枪管、刃口会发光的那几款，预览里也会亮。</div>
     </div>
 
     <div class="panel">
@@ -1352,7 +1376,7 @@ body{overscroll-behavior-y:contain}
     </div>
     <div class="panel">
       <div class="panel-title"><span class="bar"></span>行动须知</div>
-      <div class="radio-tip">进场要交白金入场费。<b>阵亡惩罚</b>：阵亡时带进图的<b>枪和防弹衣都会当场掉落丢失</b>（自动退回 M9 手枪和战术背心），想再带就得回军火库重新采购；而<b>成功撤离或主动撤离只结算物资、装备能保住</b>，所以血少了就果断往绿色撤离点跑。焦土前线是无限复活模式，阵亡不掉装备。地图里散布物资箱，站上去会自动开箱；打死的敌人也会掉东西。把物资背到绿色「撤离点」站满 3 秒才算成功带走；阵亡或超时，这一趟的物资全部丢失。<b>蜂林谷的河道与攻击艇</b>：「蜂林谷」地图中间横着一条蓝色的「长弓溪」，<b>涉水移动会变慢</b>（大约七成速度），水面上有三座褐色木桥，走桥上不减速；溪边停着一艘<b>攻击艇</b>——走到艇旁按 E（手机端点右下角「上艇」）登艇，WASD 驾驶，艇只能在溪水里开、上不了岸；按住左键 / 空格发射<b>舰炮</b>，炮弹是<b>范围伤害</b>，一发就能轰掉一小片敌人，弹舱 6 发、打空按 R（或点「换弹」）装填。敌人打你时先掉艇的血，艇被打爆会把你掀进水里并掉一点血，所以别硬顶着火力往前冲；想下艇随时按 E。<b>钓鱼赚币（河边找老渔夫拿鱼竿）</b>：在「蜂林谷」沿着河道走，河岸边站着一位特殊 NPC「<b>老渔夫</b>」——走到他旁边按 E（手机点右下角「和 老渔夫 交谈」）聊两句，他会送你一根<b>鱼竿</b>（每个账号只需拿一次，永久有效）。有了鱼竿，站在<b>任何水边</b>——长弓溪的河边，或者<b>每张地图都有的小水塘</b>边——按 F 就能抛竿（手机点「钓 N 条」按钮）；鱼漂沉下去的那一瞬间<b>再按一次 F 提竿</b>，手慢了鱼就跑了。抛竿的时候<b>别走动、别开枪</b>，不然会惊跑鱼。钓上来的鱼会直接放进补给站的「<b>渔获鱼篓</b>」，不会因为阵亡丢失，去补给站点「一键卖光鱼篓」就能换成白金。鱼的档次跟着地图难度走：白坝哨站多是鲫鱼，机龙暴台容易上大青鱼、金鳞锦鲤（一条值 620）。每次行动最多钓 6 条。<b>刷卡房间</b>：每张地图有金色描边的上锁房间（白坝哨站 1 间、蜂林谷 2 间、蚕蚀旧城 3 间、囚矿区 3 间、机龙暴台 3 间、蚕蚀反应堆 3 间），门卡可以直接开（击倒敌人、开箱子有概率掉门卡）；没有门卡就在门口答对 5 道数学题应急解锁，答错的题自动录入错题本。房间可能是惊喜物资库，也可能是陷阱或伏兵。电脑端走到门口按 E 开门。<b>焦土前线</b>是占领模式：没有物资箱、没有刷卡房间，站到 A / B / C 三个蓝色据点圈里、把敌人清出圈外就能推进占领；占领一个据点 +40 白金，并且它就成了你的复活点——阵亡后 3 秒原地满血复活，无限次不结束，抢下全部 3 个据点即获胜（入场 180 白金）。出发前可以在上面选一个「搭档账号」，它会作为强力队友和你一起作战；还没有第二个账号的话，点「＋ 立即新建搭档账号」一键建一个就行。<b>战备技能</b>：去「装备台 · 战备技能树」用白金解锁技能节点——<b>主动技</b>装 G / C 槽、<b>大招</b>装 V 槽，进图后按对应键释放（手机点右下角三个技能按钮），放完进冷却；<b>被动节点</b>（好头 / 刀皮 / 蓄电池 / 精制钢铁 / 挖矿）解锁即永久生效、可以叠加，汇总成你的战备属性：生命上限、减伤、移速、击杀收益。<b>注意：现在战场难度 ×2</b>——所有敌人的血量和伤害都翻了一倍；<b>物价也 ×3</b>——武器、装具、战备、皮肤、补给站和入场费全部是 3 倍价，想买东西就得多在训练场答题赚白金。<b>两把新枪</b>：AA-12 连发散弹枪按住左键就能全自动连喷，一枪喷出六颗弹丸，贴脸最猛；M134 加特林弹链无限、<b>永不需要换弹</b>，射速拉满但单发伤害低、弹道偏散，适合中近距离一路压着打。<b>AWM「A 大」狙击枪</b>：栓动重狙，打中普通敌人<b>一枪一个</b>直接送走，但 <b>BOSS 打不死</b>——只会掉一大截血，拉栓慢，必须站稳了再瞄。<b>机龙暴台</b>是新增的顶级地图：发射场跑道开阔、掩体稀少、火力最猛，BOSS「枪火」盘踞在暴台控制中心，打倒它可拿 180 白金和 3 件稀缺物资，A 大在这里最好用。<b>蚕蚀反应堆 · 核辐射</b>是新增的地图：厂区地上铺着好几片发绿光的<b>核辐射区</b>——站进去会持续掉血，而且<b>护甲和减伤都挡不住</b>，只能绕开或者一口气冲过去；右上角小地图上也用绿圈标了位置；辐射圈里还额外埋着高价值物资箱，想拿就得进去扛几秒。厂区里有「反应堆控制室」「汽轮机房」「废料库」三间加锁房间，冷却水池也能钓鱼。<b>近战刀与武器外观</b>：军火库下面新加了「近战军械」和「武器外观」两块。近战刀进图后按 <b>1</b> 端枪、按 <b>2</b> 拔刀（手机点右下角「切刀 / 切枪」按钮，键盘 <b>Q</b> 也能快速切换）；<b>拔刀的那一刻，手里这把刀会被直接画在角色身上</b>，挥刀时还会扫出一道刀光。刀不用换弹、可以一直砍，但必须贴到敌人身边才够得着——开山砍刀一刀能去半管血，武士刀「鬼切」普通敌人一刀一个（BOSS 砍不死但吃满伤害），军用工兵铲扇形最宽、被围住时最好用；弹匣打空或者摸到敌人背后时，切刀比站着换弹划算。枪皮和刀皮买一次永久生效、全枪全刀通用：装备哪款，进图后手里的枪和刀就是哪款涂装，点一下就能换。</div>
+      <div class="radio-tip">进场要交白金入场费。<b>阵亡惩罚</b>：阵亡时带进图的<b>枪和防弹衣都会当场掉落丢失</b>（自动退回 M9 手枪和战术背心），想再带就得回军火库重新采购；而<b>成功撤离或主动撤离只结算物资、装备能保住</b>，所以血少了就果断往绿色撤离点跑。焦土前线是无限复活模式，阵亡不掉装备。地图里散布物资箱，站上去会自动开箱；打死的敌人也会掉东西。把物资背到绿色「撤离点」站满 3 秒才算成功带走；阵亡或超时，这一趟的物资全部丢失。<b>蜂林谷的河道与攻击艇</b>：「蜂林谷」地图中间横着一条蓝色的「长弓溪」，<b>涉水移动会变慢</b>（大约七成速度），水面上有三座褐色木桥，走桥上不减速；溪边停着一艘<b>攻击艇</b>——走到艇旁按 E（手机端点右下角「上艇」）登艇，WASD 驾驶，艇只能在溪水里开、上不了岸；按住左键 / 空格发射<b>舰炮</b>，炮弹是<b>范围伤害</b>，一发就能轰掉一小片敌人，弹舱 6 发、打空按 R（或点「换弹」）装填。敌人打你时先掉艇的血，艇被打爆会把你掀进水里并掉一点血，所以别硬顶着火力往前冲；想下艇随时按 E。<b>钓鱼赚币（河边找老渔夫拿鱼竿）</b>：在「蜂林谷」沿着河道走，河岸边站着一位特殊 NPC「<b>老渔夫</b>」——走到他旁边按 E（手机点右下角「和 老渔夫 交谈」）聊两句，他会送你一根<b>鱼竿</b>（每个账号只需拿一次，永久有效）。有了鱼竿，站在<b>任何水边</b>——长弓溪的河边，或者<b>每张地图都有的小水塘</b>边——按 F 就能抛竿（手机点「钓 N 条」按钮）；鱼漂沉下去的那一瞬间<b>再按一次 F 提竿</b>，手慢了鱼就跑了。抛竿的时候<b>别走动、别开枪</b>，不然会惊跑鱼。钓上来的鱼会直接放进补给站的「<b>渔获鱼篓</b>」，不会因为阵亡丢失，去补给站点「一键卖光鱼篓」就能换成白金。鱼的档次跟着地图难度走：白坝哨站多是鲫鱼，机龙暴台容易上大青鱼、金鳞锦鲤（一条值 620）。每次行动最多钓 6 条。<b>刷卡房间</b>：每张地图有金色描边的上锁房间（白坝哨站 1 间、蜂林谷 2 间、蚕蚀旧城 3 间、囚矿区 3 间、机龙暴台 3 间、蚕蚀反应堆 3 间），门卡可以直接开（击倒敌人、开箱子有概率掉门卡）；没有门卡就在门口答对 5 道数学题应急解锁，答错的题自动录入错题本。房间可能是惊喜物资库，也可能是陷阱或伏兵。电脑端走到门口按 E 开门。<b>焦土前线</b>是占领模式：没有物资箱、没有刷卡房间，站到 A / B / C 三个蓝色据点圈里、把敌人清出圈外就能推进占领；占领一个据点 +40 白金，并且它就成了你的复活点——阵亡后 3 秒原地满血复活，无限次不结束，抢下全部 3 个据点即获胜（入场 180 白金）。出发前可以在上面选一个「搭档账号」，它会作为强力队友和你一起作战；还没有第二个账号的话，点「＋ 立即新建搭档账号」一键建一个就行。<b>战备技能</b>：去「装备台 · 战备技能树」用白金解锁技能节点——<b>主动技</b>装 G / C 槽、<b>大招</b>装 V 槽，进图后按对应键释放（手机点右下角三个技能按钮），放完进冷却；<b>被动节点</b>（好头 / 刀皮 / 蓄电池 / 精制钢铁 / 挖矿）解锁即永久生效、可以叠加，汇总成你的战备属性：生命上限、减伤、移速、击杀收益。<b>注意：现在战场难度 ×2</b>——所有敌人的血量和伤害都翻了一倍；<b>物价也 ×3</b>——武器、装具、战备、补给站和入场费全部是 3 倍价（<b>一万的白金典藏枪皮 / 刀皮和改枪台配件不涨价</b>），想买东西就得多在训练场答题赚白金。<b>两把新枪</b>：AA-12 连发散弹枪按住左键就能全自动连喷，一枪喷出六颗弹丸，贴脸最猛；M134 加特林弹链无限、<b>永不需要换弹</b>，射速拉满但单发伤害低、弹道偏散，适合中近距离一路压着打。<b>AWM「A 大」狙击枪</b>：栓动重狙，打中普通敌人<b>一枪一个</b>直接送走，但 <b>BOSS 打不死</b>——只会掉一大截血，拉栓慢，必须站稳了再瞄。<b>机龙暴台</b>是新增的顶级地图：发射场跑道开阔、掩体稀少、火力最猛，BOSS「枪火」盘踞在暴台控制中心，打倒它可拿 180 白金和 3 件稀缺物资，A 大在这里最好用。<b>蚕蚀反应堆 · 核辐射</b>是新增的地图：厂区地上铺着好几片发绿光的<b>核辐射区</b>——站进去会持续掉血，而且<b>护甲和减伤都挡不住</b>，只能绕开或者一口气冲过去；右上角小地图上也用绿圈标了位置；辐射圈里还额外埋着高价值物资箱，想拿就得进去扛几秒。厂区里有「反应堆控制室」「汽轮机房」「废料库」三间加锁房间，冷却水池也能钓鱼。<b>近战刀与武器外观</b>：军火库下面新加了「近战军械」和「武器外观」两块。近战刀进图后按 <b>1</b> 端枪、按 <b>2</b> 拔刀（手机点右下角「切刀 / 切枪」按钮，键盘 <b>Q</b> 也能快速切换）；<b>拔刀的那一刻，手里这把刀会被直接画在角色身上</b>，挥刀时还会扫出一道刀光。刀不用换弹、可以一直砍，但必须贴到敌人身边才够得着——开山砍刀一刀能去半管血，武士刀「鬼切」普通敌人一刀一个（BOSS 砍不死但吃满伤害），军用工兵铲扇形最宽、被围住时最好用；弹匣打空或者摸到敌人背后时，切刀比站着换弹划算。枪皮和刀皮买一次永久生效：装备哪款，进图后手里的枪和刀就是哪款涂装，点一下就能换。其中「花海」（只给 QBZ95-1）和「恶魔之眼」（只给 MP7）是孩子手绘的一万典藏专属皮，预览画的就是那把专属枪，不随黑市涨价；其余普通皮全枪全刀通用。<b>改枪台</b>在装备台：手电筒 / 前握把 / 枪托 / 激光指示器四类配件买一次永久生效——握把和激光让弹道更集中、枪托让射速更快、手电筒在黑夜模式里照得更远。<b>黑夜 · 断电城区</b>是新增夜战图：进场后整张图断电，视野只剩手电筒照出的那道扇形光，光随你转向、越远越暗；没装手电只有一支微弱基础手电，装了「战术手电筒」光束明显变远变亮，加「激光指示器」还能把光锥收窄照得更远。</div>
     </div>
   </section>
   <div class="footnote">
@@ -1371,6 +1395,7 @@ body{overscroll-behavior-y:contain}
       <div class="hud" id="raidBagHud"><u>背包</u> <span id="raidBag">0 件 / 0</span></div>
       <div class="hud" id="raidCapHud" style="display:none"><u>据点</u> <span id="raidCap">0 / 3</span></div>
       <div class="hud hud-bomb" id="raidBombHud" style="display:none"><u>爆破</u> <span id="raidBombTxt">—</span></div>
+      <div class="hud hud-night" id="raidNightHud" style="display:none"><u>手电</u> <span id="raidNightTxt">基础</span></div>
       <div class="hud" id="raidDeathHud" style="display:none"><u>阵亡</u> <span id="raidDeath">0</span></div>
       <div class="hud" id="raidMateHud" style="display:none"><u>联机</u> <span id="raidMateTxt">—</span></div>
       <div class="hud" id="raidBoatHud" style="display:none"><u>攻击艇</u> <span id="raidBoatTxt">—</span></div>
@@ -1426,7 +1451,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '2.6.0';
+  var APP_VER = '2.7.0';
   var APP_DATE = '2026-11-01';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
@@ -1735,6 +1760,7 @@ body{overscroll-behavior-y:contain}
     map: 'dam', guns: ['m9'], gun: 'm9', armors: ['none'], armor: 'none', sfx: true, assist: true,
     knives: ['kb'], knife: 'kb', gunSkins: ['gs-std'], gunSkin: 'gs-std',
     knifeSkins: ['ks-std'], knifeSkin: 'ks-std',
+    atts: { light: false, grip: false, stock: false, laser: false },
     rod: false, fish: [],
     raidStats: { runs: 0, win: 0, lose: 0, kills: 0, best: 0 },
     badges: {},
@@ -1778,6 +1804,7 @@ body{overscroll-behavior-y:contain}
         knives: state.knives, knife: state.knife,
         gunSkins: state.gunSkins, gunSkin: state.gunSkin,
         knifeSkins: state.knifeSkins, knifeSkin: state.knifeSkin,
+        atts: state.atts,
         rod: state.rod, fish: state.fish,
         raidStats: state.raidStats,
         badges: state.badges,
@@ -3311,6 +3338,7 @@ body{overscroll-behavior-y:contain}
       knives: state.knives, knife: state.knife,
       gunSkins: state.gunSkins, gunSkin: state.gunSkin,
       knifeSkins: state.knifeSkins, knifeSkin: state.knifeSkin,
+      atts: state.atts,
       rod: state.rod, fish: state.fish,
       raidStats: state.raidStats,
       badges: state.badges
@@ -5342,6 +5370,8 @@ body{overscroll-behavior-y:contain}
     if (v === undefined || v === null) { return dflt === undefined ? 0 : dflt; }
     return v;
   }
+  /* 读改枪台配件加成（进图和平时通用，配件买了就永久生效） */
+  function raidAtt(key, dflt) { return attVal(key, dflt); }
   function sellPrice(l) {
     var p = l.price * (1 + opVal('sellBonus'));
     if (l.quality === 'red' && opVal('redBonus') > 1) { p *= opVal('redBonus'); }
@@ -5538,6 +5568,9 @@ body{overscroll-behavior-y:contain}
     { id: 'ak12', code: 'AK-12 突击步枪', price: 1400, dmg: 32, rate: 0.092, mag: 30, spread: 0.095, spd: 940, reload: 1.60, pellets: 1,
       cls: '突击步枪', rng: 25, rpm: 650, pen: 42, tag: '高伤高穿',
       feat: '高伤高穿，后座较大', desc: 'AK 家族的现代化版本：单发 32、穿甲 42，是步枪里最能打穿护甲的；代价是后座大，打连发要稳' },
+    { id: 'ak47', code: 'AK47 突击步枪', price: 1450, dmg: 36, rate: 0.10, mag: 30, spread: 0.105, spd: 930, reload: 1.60, pellets: 1,
+      cls: '突击步枪', rng: 30, rpm: 600, pen: 40, tag: '经典名枪',
+      feat: '经典名枪，皮实耐造', desc: 'AK 家族的传奇原型：单发 36 比 AK-12 还高，木质护木 + 弯月弹匣，皮实耐造不怕泥沙；后座大、精度一般，但威力与可靠性的代名词' },
     { id: 'k416', code: 'K416 突击步枪', price: 1500, dmg: 28, rate: 0.077, mag: 30, spread: 0.060, spd: 960, reload: 1.45, pellets: 1,
       cls: '突击步枪', rng: 30, rpm: 780, pen: 38, tag: '新手首选',
       feat: '均衡稳定，新手首选', desc: '伤害、射速、精度、后座全都在中上，没有短板；第一次打步枪就选它，怎么打都不会太差' },
@@ -5581,6 +5614,49 @@ body{overscroll-behavior-y:contain}
     { id: 'kkat', code: '武士刀 · 鬼切', price: 2100, dmg: 200, range: 90, rate: 0.68, arc: 1.8,
       tag: '一刀一个', desc: '顶级冷兵器：普通敌人一刀一个直接送走（BOSS 砍不死但吃满伤害），抽刀和挥刀都带着一道长刀光' }
   ];
+  /* ===== v2.7.0 改枪台：四类改装配件，买一次永久生效，直接改变战斗手感 =====
+     手电筒：黑夜地图照明（扇形更远更亮）；前握把：降低散布；枪托：加快开火后稳定（射速小幅提升）；激光指示器：进一步收束弹道 */
+  var ATTACHMENTS = [
+    { id: 'light', name: '战术手电筒', price: 2500, icon: 'flash',
+      desc: '黑夜模式的命根子：光束更远更亮，扇形视野跟着枪口转。没装也有一支微弱基础手电，装了照得远一倍' },
+    { id: 'grip', name: '前握把', price: 1800, icon: 'grip',
+      desc: '压枪神器：射击散布减少约 25%，连发时弹道更集中，中远距离更好打' },
+    { id: 'stock', name: '重型枪托', price: 1600, icon: 'stock',
+      desc: '稳如磐石：开火间隔缩短约 12%，射速更快，贴脸对枪更占便宜' },
+    { id: 'laser', name: '激光指示器', price: 2200, icon: 'laser',
+      desc: '精准辅助：散布再减约 20%，同时让黑夜手电的扇形更窄、光更集中（照得更远）' }
+  ];
+  function attById(id) {
+    var i;
+    for (i = 0; i < ATTACHMENTS.length; i++) { if (ATTACHMENTS[i].id === id) { return ATTACHMENTS[i]; } }
+    return null;
+  }
+  function attOwn(id) { return !!(state.atts && state.atts[id]); }
+  /* 配件加成：读当前是否已买，读不到按 0 / 1 默认 */
+  function attVal(key, dflt) {
+    if (!state.atts) { return dflt; }
+    if (key === 'spreadMul') {
+      var m = 1;
+      if (state.atts.grip) { m *= 0.75; }
+      if (state.atts.laser) { m *= 0.80; }
+      return m;
+    }
+    if (key === 'rateMul') { return state.atts.stock ? 0.88 : 1; }
+    if (key === 'light') { return state.atts.light ? 1 : 0; }
+    if (key === 'laser') { return state.atts.laser ? 1 : 0; }
+    return dflt;
+  }
+  function buyAtt(a) {
+    if (attOwn(a.id)) { toast(a.name + ' 已装好'); return; }
+    if (state.coin < a.price) { toast('白金不足，还差 ' + (a.price - state.coin) + ' 个'); return; }
+    state.coin -= a.price;
+    state.atts[a.id] = true;
+    addLog('改枪台 · 装上「' + a.name + '」');
+    logExchange({ name: '配件 · ' + a.name, cost: a.price, id: 'att-' + a.id });
+    queueSync();
+    refreshAll();
+    toast(a.name + ' 已装上，效果永久生效');
+  }
   /* ===== 武器外观：枪皮改手里枪的涂装，刀皮改手里刀的涂装，买一次永久生效 ===== */
   var GUN_SKINS = [
     { id: 'gs-std', name: '原厂涂装', price: 0, body: '#2f3a2c', metal: '#4a5646', grip: '#232a20', accent: '#8b9a84' },
@@ -5588,7 +5664,12 @@ body{overscroll-behavior-y:contain}
     { id: 'gs-arctic', name: '极地雪地', price: 880, body: '#c3cfd8', metal: '#e6eef4', grip: '#8e9aa4', accent: '#4aa8ff' },
     { id: 'gs-crimson', name: '赤血行动', price: 1080, body: '#5a2420', metal: '#8a3a30', grip: '#2a1614', accent: '#ff6a4d', glow: '#ff5f45' },
     { id: 'gs-void', name: '幽蓝虚空', price: 1420, body: '#26304a', metal: '#3c4a72', grip: '#1a2036', accent: '#5f8fe8', glow: '#4aa8ff' },
-    { id: 'gs-gold', name: '黄金典藏', price: 2200, body: '#c69c2c', metal: '#f0d264', grip: '#6a5316', accent: '#fff0b8', glow: '#ffc93c' }
+    { id: 'gs-gold', name: '黄金典藏', price: 2200, body: '#c69c2c', metal: '#f0d264', grip: '#6a5316', accent: '#fff0b8', glow: '#ffc93c' },
+    /* v2.7.0 手绘专属涂装：一万白金典藏级，各自固定绑定一把枪 */
+    { id: 'gs-flower', name: '花海 · QBZ95-1', price: 10000, fixed: true, forGun: 'qbz95', body: '#d9d5c6', metal: '#9aa78d', grip: '#7a6a54', accent: '#43a047', glow: '#e53935', flower: true,
+      desc: '专属 QBZ95-1：米白枪身洒满红绿花瓣斑点，来自手绘「花海」' },
+    { id: 'gs-demon', name: '恶魔之眼 · MP7', price: 10000, fixed: true, forGun: 'mp7', body: '#6a3d8f', metal: '#9464bd', grip: '#3a1f4d', accent: '#e53935', glow: '#ff4081', toxic: true,
+      desc: '专属 MP7：紫色枪身泼溅红色斑点，来自手绘「恶魔之眼」' }
   ];
   var KNIFE_SKINS = [
     { id: 'ks-std', name: '原厂钢刃', price: 0, blade: '#cfd8d2', edge: '#f2f7f4', spine: '#8f9a94', grip: '#2c3230', guard: '#6f7a74' },
@@ -5596,7 +5677,12 @@ body{overscroll-behavior-y:contain}
     { id: 'ks-crimson', name: '赤炎战刃', price: 760, blade: '#c94a3c', edge: '#ffd0b0', spine: '#7a2a22', grip: '#2a1a18', guard: '#e0705c', glow: '#ff5f45' },
     { id: 'ks-toxic', name: '剧毒涂层', price: 980, blade: '#5fd07a', edge: '#d8ffe0', spine: '#2f7a44', grip: '#1d2a20', guard: '#8be89c', glow: '#5fd07a' },
     { id: 'ks-void', name: '幽蓝虚空', price: 1280, blade: '#5f8fe8', edge: '#cfe4ff', spine: '#2f4a8a', grip: '#1a2138', guard: '#8fb6ff', glow: '#4aa8ff' },
-    { id: 'ks-gold', name: '黄金战刃', price: 1880, blade: '#f0c34a', edge: '#fff3c8', spine: '#a3781c', grip: '#3a2c12', guard: '#ffe07a', glow: '#ffc93c' }
+    { id: 'ks-gold', name: '黄金战刃', price: 1880, blade: '#f0c34a', edge: '#fff3c8', spine: '#a3781c', grip: '#3a2c12', guard: '#ffe07a', glow: '#ffc93c' },
+    /* v2.7.0 手绘典藏刀皮：一万白金（不随黑市涨价） */
+    { id: 'ks-flower', name: '花海 · 典藏', price: 10000, fixed: true, blade: '#d9d5c6', edge: '#f5f2e8', spine: '#9aa78d', grip: '#43a047', guard: '#e53935', glow: '#e53935', flower: true,
+      desc: '刀身花瓣斑点，和花海枪皮成套' },
+    { id: 'ks-demon', name: '恶魔之眼 · 典藏', price: 10000, fixed: true, blade: '#8f5fbd', edge: '#d9b8f0', spine: '#5a2f7a', grip: '#3a1f4d', guard: '#e53935', glow: '#ff4081', toxic: true,
+      desc: '刀身泼溅红色斑点，和恶魔之眼枪皮成套' }
   ];
   /* ===== 武器外形：每把枪、每把刀长得都不一样（不是同一个模子换颜色） =====
      一份几何数据同时驱动两边：战斗画面里画在角色手上 + 军火库卡片里的内联 SVG 预览。
@@ -5613,7 +5699,7 @@ body{overscroll-behavior-y:contain}
     sv98: 'bolt', aa12: 'drum', gatling: 'gatling', awm: 'awm',
     /* v2.3.0 新增 11 把：每把一套独立剪影 */
     g18: 'g18', mp7: 'mp7', vector: 'vector', qbz95: 'bullpup',
-    ak12: 'ak12', k416: 'k416', mcx: 'mcx', sks: 'sks', vss: 'vss',
+    ak12: 'ak12', ak47: 'ak47', k416: 'k416', mcx: 'mcx', sks: 'sks', vss: 'vss',
     m700: 'm700', ash12: 'ash12'
   };
   var KNIFE_SHAPE_OF = { kb: 'dagger', km9: 'bayonet', kk7: 'tanto', kmac: 'machete', ksh: 'shovel', kkat: 'katana' };
@@ -5801,6 +5887,19 @@ body{overscroll-behavior-y:contain}
       ['p', [[15, 4], [21, 4], [23, 14.2], [18.2, 15.2]], 'metal'],
       ['r', 11, 4, 5, 8, 'grip'],
       ['l', 11, -4.2, 30, -4.2, 1.2, 'glow']
+    ] },
+    /* AK47：经典固定木托（不上斜）+ 弯月弹匣 + 枪口刺刀座，比 AK-12 更圆润、更像老枪 */
+    ak47: { len: 49, d: [
+      ['p', [[0, -3], [11, -3], [11, 4.4], [0, 6.2]], 'grip'],
+      ['r', 10, -4, 21, 8, 'body'],
+      ['r', 11, -7, 18, 2.8, 'metal'],
+      ['r', 30, -3.4, 9.4, 6.8, 'grip'],
+      ['r', 30.5, -5.8, 11, 2.2, 'metal'],
+      ['r', 39, -2.2, 8, 4.4, 'metal'],
+      ['r', 46.5, -3.2, 2.6, 6.4, 'accent'],
+      ['p', [[15, 4], [21.5, 4], [24, 14.6], [18, 15.6]], 'metal'],
+      ['r', 11.5, 4, 5.2, 8.4, 'grip'],
+      ['l', 11, -4.4, 29, -4.4, 1.2, 'glow']
     ] },
     /* K416：导轨从机匣一直铺到护木 + 短枪管 + 直弹匣，模块化 AR 的样子 */
     k416: { len: 46, d: [
@@ -6113,7 +6212,10 @@ body{overscroll-behavior-y:contain}
       desc: '联机占领模式：带上搭档账号一起打，没有箱子和刷卡房，抢下 3 个据点就赢；阵亡不结束，3 秒后在最近的己方据点无限复活。战线中部有水塘，中场休息可以钓鱼' },
     { id: 'blast', code: '爆破 · 旧城竞技场', fee: 80, enemies: 5, boxes: 0, edmg: 12, ehp: 70, qb: 1, limit: 210, bomb: true,
       desc: '爆破模式 5v5：迷宫式竞技场，你带 4 名队友进攻，对面 5 名强化人机死守 A / B 两个包点。站进包点读条安包，40 秒引爆即胜；守军会扑上来拆弹，全歼守军也算赢',
-      tip: '爆破模式：整张竞技场是迷宫，巷子窄、拐角多，小心转角遇敌！站进 A 或 B 包点的圈里别动，3 秒读条完成安放；安放后引信走 40 秒，守军会派最近的两个人来拆（拆 5 秒），守住就赢。把 5 名守军全歼也直接算赢。' }
+      tip: '爆破模式：整张竞技场是迷宫，巷子窄、拐角多，小心转角遇敌！站进 A 或 B 包点的圈里别动，3 秒读条完成安放；安放后引信走 40 秒，守军会派最近的两个人来拆（拆 5 秒），守住就赢。把 5 名守军全歼也直接算赢。' },
+    { id: 'night', code: '黑夜 · 断电城区', fee: 120, enemies: 12, boxes: 9, edmg: 11, ehp: 60, qb: 2, limit: 200, night: true,
+      desc: '夜战模式：整张地图断电，只有手电筒照到的扇形范围能看清，暗处危机四伏。先在装备台改枪台装上手电筒，光束更远更亮；精准的敌人藏在黑暗里',
+      tip: '黑夜模式：进场后整片城区断了电，视野只剩手电筒照出的那道扇形光——光随你转向，光柱越远越暗。暗处的敌人你看不清，他们也更难打中你。去装备台「改枪台」装上手电筒配件，光束会明显更远更亮；装了激光指示器还能让扇形收窄变亮、照得更准。别乱转手电，光柱指哪就可能暴露你在哪。' }
   ];
   /* ================= 地图地貌主题：七张地图各有各的样子 ================= */
   /* 每张地图一套：地面双色 + 纹理图案 pat + 墙体材质 + 装饰物件（deco 纯装饰 / big 实体挡路） */
@@ -6173,6 +6275,13 @@ body{overscroll-behavior-y:contain}
       wall: '#473a34', wallHi: '#65524a', wallLo: '#2b2320', wallEdge: '#a3765f',
       deco: ['crate', 'cone', 'barrel', 'crack', 'bin'], decoN: 66,
       big: ['container', 'car', 'pillar'], bigN: 12
+    },
+    night: {
+      land: '断电城区', pat: 'asphalt', cell: 138, air: 'rgba(90,110,160,.02)',
+      g1: '#141922', g2: '#0e1219', seam: 'rgba(140,160,200,.035)',
+      wall: '#232b36', wallHi: '#374155', wallLo: '#171c25', wallEdge: '#4a5870',
+      deco: ['bin', 'cone', 'lamp', 'puddle', 'crate'], decoN: 60,
+      big: ['container', 'car', 'pillar'], bigN: 11
     }
   };
   function mapTheme(map) {
@@ -6569,8 +6678,8 @@ body{overscroll-behavior-y:contain}
     for (i = 0; i < GUNS.length; i++) { GUNS[i].price = Math.round(GUNS[i].price * PRICE_MUL); }
     for (i = 0; i < ARMORS.length; i++) { ARMORS[i].price = Math.round(ARMORS[i].price * PRICE_MUL); }
     for (i = 0; i < KNIVES.length; i++) { KNIVES[i].price = Math.round(KNIVES[i].price * PRICE_MUL); }
-    for (i = 0; i < GUN_SKINS.length; i++) { GUN_SKINS[i].price = Math.round(GUN_SKINS[i].price * PRICE_MUL); }
-    for (i = 0; i < KNIFE_SKINS.length; i++) { KNIFE_SKINS[i].price = Math.round(KNIFE_SKINS[i].price * PRICE_MUL); }
+    for (i = 0; i < GUN_SKINS.length; i++) { if (!GUN_SKINS[i].fixed) { GUN_SKINS[i].price = Math.round(GUN_SKINS[i].price * PRICE_MUL); } }
+    for (i = 0; i < KNIFE_SKINS.length; i++) { if (!KNIFE_SKINS[i].fixed) { KNIFE_SKINS[i].price = Math.round(KNIFE_SKINS[i].price * PRICE_MUL); } }
     for (i = 0; i < OP_SKINS.length; i++) { OP_SKINS[i].price = Math.round(OP_SKINS[i].price * PRICE_MUL); }
     for (i = 0; i < MAPS.length; i++) { MAPS[i].fee = Math.round(MAPS[i].fee * PRICE_MUL); }
   }
@@ -6921,7 +7030,7 @@ body{overscroll-behavior-y:contain}
     for (var i = 0; i < MAPS.length; i++) {
       var m = MAPS[i];
       var th = mapTheme(m);
-      var b = make('button', 'raid-map' + (state.map === m.id ? ' on' : '') + (m.rad ? ' rad' : '') + (m.war ? ' war' : '') + (m.bomb ? ' bomb' : ''));
+      var b = make('button', 'raid-map' + (state.map === m.id ? ' on' : '') + (m.rad ? ' rad' : '') + (m.war ? ' war' : '') + (m.bomb ? ' bomb' : '') + (m.night ? ' night' : ''));
       b.type = 'button';
       var thumb = make('div', 'raid-map-thumb');
       thumb.appendChild(mapThumbSvg(m, 0, 0));
@@ -6934,9 +7043,11 @@ body{overscroll-behavior-y:contain}
       b.appendChild(make('i', '', '入场费 ' + m.fee + ' 白金'));
       var meta = m.bomb
         ? ('爆破 5v5 · 队友 4 人 vs 守军 5 人（强化）· 引信 ' + Math.round(BOMB_FUSE) + 's · ' + Math.round(m.limit / 60) + ' 分钟 · 阵亡 ' + Math.round(BOMB_RESPAWN) + 's 复活')
-        : (m.war
+        : (m.night
+          ? ('黑夜模式 · 敌人 ' + m.enemies + ' · 箱子 ' + m.boxes + ' · 手电扇形视野 · ' + Math.round(m.limit / 60) + ' 分钟' + (attOwn('light') ? ' · 已装战术手电' : ' · 建议先装手电筒'))
+          : (m.war
           ? ('难度 ×2 · 敌人 ' + m.enemies + ' · 占领据点 3 · 无限复活 · ' + Math.round(m.limit / 60) + ' 分钟 · 可联机')
-          : ('难度 ×2 · 敌人 ' + m.enemies + ' · 箱子 ' + m.boxes + ' · ' + Math.round(m.limit / 60) + ' 分钟' + (m.boss ? ' · BOSS ' + (m.bossName || '矿主') : '') + (m.rad ? ' · 核辐射区 ' + ((RADIATION_DEFS[m.id] || []).length) + ' 处' : '')));
+          : ('难度 ×2 · 敌人 ' + m.enemies + ' · 箱子 ' + m.boxes + ' · ' + Math.round(m.limit / 60) + ' 分钟' + (m.boss ? ' · BOSS ' + (m.bossName || '矿主') : '') + (m.rad ? ' · 核辐射区 ' + ((RADIATION_DEFS[m.id] || []).length) + ' 处' : ''))));
       b.appendChild(make('u', '', meta));
       b.onclick = (function (id) { return function () { selectRaidMap(id); }; })(m.id);
       box.appendChild(b);
@@ -7198,7 +7309,7 @@ body{overscroll-behavior-y:contain}
     return s;
   }
   /* 皮肤缩略图：外形用「你现在装的这把枪 / 这把刀」，颜色用这个皮肤——直接看出换上去是什么样 */
-  function gunSkinThumb(sk, w, h) { return gunSvgOf(state.gun || 'm9', sk, w, h); }
+  function gunSkinThumb(sk, w, h) { return gunSvgOf(sk.forGun || state.gun || 'm9', sk, w, h); }
   function knifeSkinThumb(sk, w, h) { return knifeSvgOf(state.knife || 'kb', sk, w, h); }
 
   function wskinCard(sk, kind) {
@@ -7209,12 +7320,60 @@ body{overscroll-behavior-y:contain}
     var th = make('div', 'th');
     th.appendChild(kind === 'gun' ? gunSkinThumb(sk, 72, 42) : knifeSkinThumb(sk, 72, 42));
     b.appendChild(th);
-    b.appendChild(make('span', '', sk.name));
-    b.appendChild(make('b', '', using ? '使用中' : (owned ? '点击装备' : (sk.price + ' 币'))));
+    b.appendChild(make('span', '', sk.name + (sk.forGun ? (' · 限 ' + gunById(sk.forGun).code.split(' ')[0]) : '')));
+    b.appendChild(make('b', '', using ? '使用中' : (owned ? '点击装备' : (sk.price + ' 白金'))));
     b.onclick = function () {
       if (kind === 'gun') { buyGunSkin(sk); } else { buyKnifeSkin(sk); }
     };
     return b;
+  }
+  /* 改枪台：四类配件的图标 + 购买 / 已装状态 */
+  function attIconSvg(icon) {
+    var s = svgEl('svg', { viewBox: '0 0 32 32' });
+    var g = '#8fa89a', a = '#5fd07a';
+    if (icon === 'flash') {
+      s.appendChild(svgEl('rect', { x: 5, y: 11, width: 15, height: 10, rx: 3, fill: g }));
+      s.appendChild(svgEl('path', { d: 'M20 12 L27 9 L27 23 L20 20 Z', fill: a }));
+      s.appendChild(svgEl('path', { d: 'M27 13 L31 11 M27 16 L31 16 M27 19 L31 21', stroke: a, 'stroke-width': 1.4 }));
+    } else if (icon === 'grip') {
+      s.appendChild(svgEl('rect', { x: 6, y: 6, width: 20, height: 5, rx: 2, fill: g }));
+      s.appendChild(svgEl('path', { d: 'M11 11 L9 26 M21 11 L23 26', stroke: a, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+      s.appendChild(svgEl('path', { d: 'M9 26 L23 26', stroke: g, 'stroke-width': 2 }));
+    } else if (icon === 'stock') {
+      s.appendChild(svgEl('rect', { x: 4, y: 12, width: 20, height: 8, rx: 2, fill: g }));
+      s.appendChild(svgEl('path', { d: 'M24 9 L30 13 L30 19 L24 23 Z', fill: a }));
+    } else {
+      s.appendChild(svgEl('rect', { x: 5, y: 13, width: 18, height: 6, rx: 2, fill: g }));
+      s.appendChild(svgEl('path', { d: 'M23 16 L30 6', stroke: a, 'stroke-width': 1.8 }));
+      s.appendChild(svgEl('circle', { cx: 30, cy: 6, r: 2.2, fill: a }));
+    }
+    return s;
+  }
+  function attCard(a) {
+    var owned = attOwn(a.id);
+    var b = make('div', 'att-card' + (owned ? ' on' : ''));
+    var ico = make('div', 'att-ico');
+    ico.appendChild(attIconSvg(a.icon));
+    b.appendChild(ico);
+    var body = make('div', 'att-body');
+    body.appendChild(make('h4', '', a.name + (owned ? ' · 已装' : '')));
+    body.appendChild(make('p', '', a.desc));
+    var btn = make('button', 'mini-btn att-buy', owned ? '✓ 已装好' : ('安装 · ' + a.price + ' 白金'));
+    btn.type = 'button';
+    btn.disabled = owned;
+    btn.onclick = function () { buyAtt(a); };
+    body.appendChild(btn);
+    b.appendChild(body);
+    return b;
+  }
+  function renderAtts() {
+    var box = byId('attGrid');
+    if (!box) { return; }
+    clearNode(box);
+    for (var i = 0; i < ATTACHMENTS.length; i++) { box.appendChild(attCard(ATTACHMENTS[i])); }
+    var n = 0;
+    for (var k in state.atts) { if (state.atts[k]) { n++; } }
+    setText('attNote', '已装 ' + n + ' / ' + ATTACHMENTS.length);
   }
   function renderWeaponSkins() {
     var g = byId('gunSkinRow'), i;
@@ -9568,10 +9727,11 @@ body{overscroll-behavior-y:contain}
       if (p.ammo <= 0) { raidReload(); return; }
       p.ammo -= 1;
     }
-    p.cd = g.rate * raidSk('rateMul', 1);
+    p.cd = g.rate * raidSk('rateMul', 1) * raidAtt('rateMul', 1);
     Raid.shake = Math.min(Raid.shake + 1.6, 5);
+    var spr = g.spread * raidAtt('spreadMul', 1);
     for (i = 0; i < g.pellets; i++) {
-      var a = p.ang + (Math.random() - 0.5) * g.spread * 2;
+      var a = p.ang + (Math.random() - 0.5) * spr * 2;
       Raid.bullets.push({
         x: p.x + Math.cos(p.ang) * 17, y: p.y + Math.sin(p.ang) * 17,
         vx: Math.cos(a) * g.spd, vy: Math.sin(a) * g.spd, dmg: g.dmg * raidSk('dmgMul', 1), own: 'p',
@@ -11528,6 +11688,8 @@ body{overscroll-behavior-y:contain}
       ctx.globalAlpha = 1;
     }
     ctx.restore();
+    /* ===== v2.7.0 黑夜模式：全屏黑幕 + 手电筒扇形视野（离屏画布挖洞，不破坏游戏画面） ===== */
+    if (Raid.map.night) { raidNightOverlay(ctx, vw, vh, camx, camy, sx, sy); }
     /* 屏幕空间：小地图 */
     raidMiniMap(ctx, vw);
     /* 离屏指示箭头 */
@@ -11824,6 +11986,64 @@ body{overscroll-behavior-y:contain}
     paintShape(ctx, parts.body, pt, 1);
     ctx.restore();
   }
+  /* 黑夜：离屏画布铺黑幕，再用 destination-out 挖出玩家朝向的扇形手电光锥 */
+  function raidNightOverlay(ctx, vw, vh, camx, camy, sx, sy) {
+    if (!Raid.darkCv) {
+      Raid.darkCv = document.createElement('canvas');
+      Raid.darkCv.width = vw; Raid.darkCv.height = vh;
+      Raid.darkCtx = Raid.darkCv.getContext('2d');
+    }
+    var dc = Raid.darkCtx;
+    if (Raid.darkCv.width !== vw || Raid.darkCv.height !== vh) {
+      Raid.darkCv.width = vw; Raid.darkCv.height = vh;
+    }
+    var p = Raid.p;
+    var px = p.x - camx + sx, py = p.y - camy + sy;
+    var hasLight = raidAtt('light', 0) > 0, hasLaser = raidAtt('laser', 0) > 0;
+    /* 半径：基础手电 ~250，装手电筒 ~470，再装激光 ~560；半角：激光让光锥更窄更亮 */
+    var radius = hasLight ? (hasLaser ? 560 : 470) : 250;
+    var halfAng = hasLaser ? 0.46 : (hasLight ? 0.62 : 0.52);
+    dc.setTransform(1, 0, 0, 1, 0, 0);
+    dc.clearRect(0, 0, vw, vh);
+    /* 黑幕：不是纯黑，留一点点环境轮廓（α 0.93） */
+    dc.fillStyle = 'rgba(3,6,12,0.93)';
+    dc.fillRect(0, 0, vw, vh);
+    /* 挖光锥：扇形从玩家脚下发出，径向渐变让边缘柔和 */
+    dc.globalCompositeOperation = 'destination-out';
+    var g = dc.createRadialGradient(px, py, 18, px, py, radius);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.62, 'rgba(0,0,0,0.92)');
+    g.addColorStop(0.86, 'rgba(0,0,0,0.42)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    dc.fillStyle = g;
+    dc.beginPath();
+    dc.moveTo(px, py);
+    dc.arc(px, py, radius, p.ang - halfAng, p.ang + halfAng);
+    dc.closePath();
+    dc.fill();
+    /* 脚下小范围微光：站的地方总归看得见一点 */
+    var g2 = dc.createRadialGradient(px, py, 0, px, py, 74);
+    g2.addColorStop(0, 'rgba(0,0,0,0.92)');
+    g2.addColorStop(1, 'rgba(0,0,0,0)');
+    dc.fillStyle = g2;
+    dc.beginPath(); dc.arc(px, py, 74, 0, 6.2832); dc.fill();
+    dc.globalCompositeOperation = 'source-over';
+    /* 叠回主画面（ctx 处于 dpr 缩放坐标系，按 CSS 像素画布大小画） */
+    ctx.globalAlpha = 1;
+    ctx.drawImage(Raid.darkCv, 0, 0, vw, vh);
+    /* 光锥边缘的一层淡黄光晕，让「手电筒」看得出来 */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var glow = ctx.createRadialGradient(px, py, 20, px, py, radius * 0.9);
+    glow.addColorStop(0, 'rgba(255,236,170,' + (hasLight ? 0.09 : 0.05) + ')');
+    glow.addColorStop(1, 'rgba(255,236,170,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.arc(px, py, radius * 0.9, p.ang - halfAng, p.ang + halfAng);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
   function raidMiniMap(ctx, vw) {
     var mw = 96, mh = 72, pad = 9, ox = vw - mw - pad, oy = pad;
     var sc = Math.min(mw / Raid.W, mh / Raid.H);
@@ -11994,6 +12214,15 @@ body{overscroll-behavior-y:contain}
     if (bg) { bg.textContent = Raid.bag.length + ' 件 / ' + raidBagValue(); }
     var isWar = !!(Raid.map && Raid.map.war);
     var isBomb = !!(Raid.map && Raid.map.bomb);
+    var isNight = !!(Raid.map && Raid.map.night);
+    var nHudEl = byId('raidNightHud');
+    if (nHudEl) {
+      nHudEl.style.display = isNight ? '' : 'none';
+      if (isNight) {
+        var nt = byId('raidNightTxt');
+        if (nt) { nt.textContent = attOwn('light') ? (attOwn('laser') ? '战术手电 + 激光' : '战术手电') : '基础手电（弱）'; }
+      }
+    }
     var skHud = byId('raidSkillHud');
     if (skHud) {
       var skOp = curOp();
@@ -12324,6 +12553,11 @@ body{overscroll-behavior-y:contain}
     if (state.knifeSkins.indexOf('ks-std') < 0) { state.knifeSkins.unshift('ks-std'); }
     state.knifeSkin = knifeSkinById(d.knifeSkin || 'ks-std').id;
     if (state.knifeSkins.indexOf(state.knifeSkin) < 0) { state.knifeSkin = 'ks-std'; }
+    /* 改枪台配件：老存档没有就全没买 */
+    var da = d.atts || {};
+    state.atts = {
+      light: !!da.light, grip: !!da.grip, stock: !!da.stock, laser: !!da.laser
+    };
     state.map = mapById(d.map || 'dam').id;
     state.sfx = typeof d.sfx === 'boolean' ? d.sfx : true;
     state.assist = typeof d.assist === 'boolean' ? d.assist : true;
@@ -12678,7 +12912,7 @@ body{overscroll-behavior-y:contain}
         tabs[i].className = 'tab' + (on ? ' on' : '');
       }
     }
-    if (name === 'radio') { renderOps(); renderGuns(); renderKnives(); renderArmors(); renderWeaponSkins(); }
+    if (name === 'radio') { renderOps(); renderGuns(); renderKnives(); renderArmors(); renderAtts(); renderWeaponSkins(); }
     if (name === 'supply') { renderSupply(); }
     if (name === 'raid') { renderRaid(); }
     if (name === 'badge') { renderBadge(); }
@@ -12968,6 +13202,8 @@ body{overscroll-behavior-y:contain}
       get Raid() { return Raid; },
       get state() { return state; },
       MAPS: MAPS, RADIATION_DEFS: RADIATION_DEFS, ACT_KEYS: ACT_KEYS, SKILLS: SKILLS, POND_DEFS: POND_DEFS,
+      GUNS: GUNS, GUN_SKINS: GUN_SKINS, KNIFE_SKINS: KNIFE_SKINS, ATTACHMENTS: ATTACHMENTS,
+      attById: attById, attVal: attVal, attOwn: attOwn, buyAtt: buyAtt,
       actKey: actKey, actKeyTxt: actKeyTxt, actKeyTxts: actKeyTxts, curActs: curActs,
       startRaid: startRaid, exitRaid: exitRaid, selectRaidMap: selectRaidMap, refreshAll: refreshAll,
       raidActUse: raidActUse, raidHud: raidHud, raidDraw: raidDraw, radZoneAt: radZoneAt,
