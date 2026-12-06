@@ -1451,7 +1451,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '2.8.0';
+  var APP_VER = '2.9.0';
   var APP_DATE = '2026-12-06';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
@@ -6618,13 +6618,16 @@ body{overscroll-behavior-y:contain}
     return FISH_KINDS[0];
   }
   /* 人机（敌人）模板：spd = 移动速度（玩家 152），rate = 开火间隔秒数（越小打得越密）
-     v2.4.0 起整体提速 + 提高射速：移速约 +36%，开火间隔约 -28% */
+     v2.4.0 起整体提速 + 提高射速：移速约 +36%，开火间隔约 -28%
+     v2.9.0：两个 BOSS 的 rate 降到 0.10（和玩家 AK47 同档射速）——
+       BOSS 用「连发点射」节奏：一轮 4 发、每发 0.10 秒，打完歇 0.85 秒，
+       既有玩家级射速又留出躲掩体的窗口，不会无脑连射把玩家瞬秒 */
   var ETYPE = [
     { code: '巡逻兵', hp: 1.0, dmg: 0.7, spd: 82, rate: 1.15, acc: 0.30, r: 12, color: '#7f9a7c', ui: 0 },
     { code: '步枪兵', hp: 1.5, dmg: 1.0, spd: 100, rate: 0.75, acc: 0.20, r: 13, color: '#c0a45f', ui: 1 },
     { code: '重装兵', hp: 2.7, dmg: 1.5, spd: 63, rate: 0.50, acc: 0.16, r: 15, color: '#c1694f', ui: 2 },
-    { code: '矿主', hp: 7.2, dmg: 1.8, spd: 70, rate: 0.40, acc: 0.13, r: 24, color: '#e0567f', ui: 3, boss: true },
-    { code: '枪火', hp: 9.4, dmg: 2.2, spd: 60, rate: 0.44, acc: 0.12, r: 26, color: '#9b7fe0', ui: 4, boss: true }
+    { code: '矿主', hp: 7.2, dmg: 1.8, spd: 70, rate: 0.10, acc: 0.13, r: 24, color: '#e0567f', ui: 3, boss: true },
+    { code: '枪火', hp: 9.4, dmg: 2.2, spd: 60, rate: 0.10, acc: 0.12, r: 26, color: '#9b7fe0', ui: 4, boss: true }
   ];
   function bossTypeOf(map) { return ETYPE[map && map.bossEt !== undefined ? map.bossEt : 3]; }
   function gunById(id) {
@@ -8063,7 +8066,9 @@ body{overscroll-behavior-y:contain}
       var bt = bossTypeOf(map), bp = raidFreeSpot(760);
       Raid.enemies.push({
         x: bp.x, y: bp.y, r: bt.r, t: bt, hp: ehpOf(map, bt), max: ehpOf(map, bt),
-        cd: 2.4, ang: 0, hit: 0, wa: rnd(0, 6.28), wander: 0, stun: 0
+        cd: 2.4, ang: 0, hit: 0, wa: rnd(0, 6.28), wander: 0, stun: 0,
+        /* v2.9.0 BOSS 机制：4 发点射节奏 + 每 6 秒起手技能（扇形/环形交替） */
+        burstLeft: 4, skillCd: 6, skillKind: 0
       });
     }
     /* 大战场：主账号 + 另一账号的搭档 + AI 队友 */
@@ -9979,6 +9984,42 @@ body{overscroll-behavior-y:contain}
     }
     return tgt;
   }
+  /* ================= BOSS 专属技能（v2.9.0） =================
+     普通小兵只会平A，BOSS 每隔一段时间放一次技能。伤害基于地图基础伤害 × 兵种倍率 × 难度，
+     单项伤害明显高于玩家武器（玩家 AK47 单发 36），但弹丸慢、有前摇提示，能被掩体挡、能躲。
+     bskill 标记只用于绘制成大号紫色弹丸，命中判定照旧走 own:'e' 的子弹流程。 */
+  function raidBossBullet(e, a, dmg, spd) {
+    Raid.bullets.push({
+      x: e.x + Math.cos(a) * (e.r + 4), y: e.y + Math.sin(a) * (e.r + 4),
+      vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+      dmg: dmg, own: 'e', bskill: 1
+    });
+  }
+  function raidBossSkill(e, tgt) {
+    if (!Raid.on || Raid.dead || Raid.over || !Raid.p) { return; }
+    var base = Raid.map.edmg * e.t.dmg * DIFF_MUL; /* BOSS 普通单发伤害（矿主 50 / 枪火 70 左右） */
+    var p = Raid.p, i, a;
+    var kind = e.skillKind || 0; /* 0 = 扇形弹幕, 1 = 环形弹幕, 交替放 */
+    Raid.shake = Math.min(Raid.shake + 3.6, 9);
+    if (kind === 0) {
+      /* 扇形弹幕：朝玩家方向 7 发扇形，每发 = 普通 ×1.2 */
+      var aim = Math.atan2(tgt.y - e.y, tgt.x - e.x);
+      for (i = 0; i < 7; i++) {
+        a = aim + (i - 3) * 0.13;
+        raidBossBullet(e, a, base * 1.2, 460);
+      }
+      raidTip('BOSS ' + e.t.code + ' 释放「扇形弹幕」！快找掩体');
+    } else {
+      /* 环形弹幕：以自身为中心 12 发环形，单发 = 普通 ×0.9，贴身躲不掉 */
+      for (i = 0; i < 12; i++) {
+        a = (i / 12) * Math.PI * 2 + e.ang;
+        raidBossBullet(e, a, base * 0.9, 430);
+      }
+      raidTip('BOSS ' + e.t.code + ' 释放「环形弹幕」！拉开距离');
+    }
+    e.skillKind = kind ? 0 : 1;
+    sfx('enemy');
+  }
   function raidEnemyStep(e, dt) {
     e.hit = Math.max(0, e.hit - dt);
     if (e.mark > 0) { e.mark -= dt; }
@@ -10008,9 +10049,25 @@ body{overscroll-behavior-y:contain}
       }
       else if (d < 125) { mvx = -(tgt.x - e.x) / d; mvy = -(tgt.y - e.y) / d; }
       else { mvx = Math.cos(e.ang + 1.57) * 0.62; mvy = Math.sin(e.ang + 1.57) * 0.62; }
+      /* BOSS 技能冷却（v2.9.0）：靠近玩家时计时，到点放一次扇形/环形弹幕 */
+      if (e.t.boss && d < 520) {
+        e.skillCd = (e.skillCd === undefined ? 6 : e.skillCd) - dt;
+        if (e.skillCd <= 0 && !raidBlocked(e.x, e.y, tgt.x, tgt.y)) {
+          raidBossSkill(e, tgt);
+          e.skillCd = rnd(7.5, 9.5);
+        }
+      }
       if (d < 420 && e.cd <= 0 && !raidBlocked(e.x, e.y, tgt.x, tgt.y)) {
-        /* 开火间隔：以模板 rate 为基准，随机浮动区间收紧（v2.4.0），出枪更连贯 */
-        e.cd = e.t.rate * rnd(0.78, 1.15);
+        if (e.t.boss) {
+          /* BOSS 点射（v2.9.0）：一轮 4 发、每发 0.10 秒（和玩家 AK47 同档），
+             打完歇 0.85 秒——射速快但留躲避窗口，不会无脑连射瞬秒 */
+          e.burstLeft = (e.burstLeft === undefined || e.burstLeft <= 0) ? 4 : e.burstLeft;
+          e.burstLeft -= 1;
+          e.cd = e.burstLeft > 0 ? e.t.rate : 0.85;
+        } else {
+          /* 普通兵：以模板 rate 为基准，随机浮动区间收紧（v2.4.0），出枪更连贯 */
+          e.cd = e.t.rate * rnd(0.78, 1.15);
+        }
         var a = e.ang + (Math.random() - 0.5) * e.t.acc * 2;
         Raid.bullets.push({
           x: e.x + Math.cos(e.ang) * 16, y: e.y + Math.sin(e.ang) * 16,
@@ -11597,6 +11654,15 @@ body{overscroll-behavior-y:contain}
         ctx.strokeStyle = 'rgba(255,207,92,.42)';
         ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(b.x, b.y, 12, 0, 6.2832); ctx.stroke();
+        continue;
+      }
+      /* BOSS 技能弹（v2.9.0）：大号紫色光弹 + 外圈光晕，和普通敌弹一眼区分 */
+      if (b.bskill) {
+        ctx.fillStyle = '#c86bff';
+        ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = 'rgba(200,107,255,.5)';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(b.x, b.y, 11.5, 0, 6.2832); ctx.stroke();
         continue;
       }
       var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy) || 1;
