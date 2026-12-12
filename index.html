@@ -1507,7 +1507,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '2.11.0';
+  var APP_VER = '2.10.0';
   var APP_DATE = '2026-12-06';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
@@ -1813,7 +1813,7 @@ body{overscroll-behavior-y:contain}
     todayCount: 0, todayDate: '',
     skin: 'forest', ownedSkins: ['forest'],
     skills: ['knives', 'helmet'], eq: { g: 'knives', c: '', v: '' }, opSkin: 'standard', hintDate: '',
-    map: 'dam', guns: ['m9'], gun: 'm9', armors: ['none'], armor: 'none', sfx: true, voice: true, assist: true,
+    map: 'dam', guns: ['m9'], gun: 'm9', armors: ['none'], armor: 'none', sfx: true, assist: true,
     knives: ['kb'], knife: 'kb', gunSkins: ['gs-std'], gunSkin: 'gs-std',
     knifeSkins: ['ks-std'], knifeSkin: 'ks-std',
     atts: { light: false, grip: false, stock: false, laser: false },
@@ -1856,7 +1856,7 @@ body{overscroll-behavior-y:contain}
         skin: state.skin, ownedSkins: state.ownedSkins, logs: state.logs,
         skills: state.skills, eq: state.eq, opSkin: state.opSkin, hintDate: state.hintDate,
         map: state.map, guns: state.guns, gun: state.gun,
-        armors: state.armors, armor: state.armor, sfx: state.sfx, voice: state.voice, assist: state.assist,
+        armors: state.armors, armor: state.armor, sfx: state.sfx, assist: state.assist,
         knives: state.knives, knife: state.knife,
         gunSkins: state.gunSkins, gunSkin: state.gunSkin,
         knifeSkins: state.knifeSkins, knifeSkin: state.knifeSkin,
@@ -3390,7 +3390,7 @@ body{overscroll-behavior-y:contain}
       skin: state.skin, ownedSkins: state.ownedSkins, logs: state.logs,
       skills: state.skills, eq: state.eq, opSkin: state.opSkin, hintDate: state.hintDate,
       map: state.map, guns: state.guns, gun: state.gun,
-      armors: state.armors, armor: state.armor, sfx: state.sfx, voice: state.voice, assist: state.assist,
+      armors: state.armors, armor: state.armor, sfx: state.sfx, assist: state.assist,
       knives: state.knives, knife: state.knife,
       gunSkins: state.gunSkins, gunSkin: state.gunSkin,
       knifeSkins: state.knifeSkins, knifeSkin: state.knifeSkin,
@@ -6746,80 +6746,6 @@ body{overscroll-behavior-y:contain}
     for (i = 0; i < MAPS.length; i++) { MAPS[i].fee = Math.round(MAPS[i].fee * PRICE_MUL); }
   }
 
-  /* ================= v2.11.0 语音旁白（浏览器文字转语音 TTS） =================
-     三种声线角色轮换 + 多套台词随机不重样：进图说战术台词，玩久了催学习，结算按胜负说话 */
-  var VOICE_ROLES = [
-    { name: '指挥官', pitch: 0.82, rate: 0.94 },   /* 低沉稳重 */
-    { name: '女兵', pitch: 1.38, rate: 1.08 },     /* 清亮活泼 */
-    { name: '机械AI', pitch: 0.7, rate: 1.16 }     /* 机械急促 */
-  ];
-  var VOICE_LINES = {
-    enter: [
-      { t: '行动开始，注意隐蔽，金色房间要门卡！', r: 0 },
-      { t: '小队出发，先搜物资，别急着刚枪。', r: 1 },
-      { t: '作战区域已锁定，保持警惕，使命必达。', r: 2 },
-      { t: '出发！记住，活着撤离才是真本事。', r: 0 },
-      { t: '空降完成，搜刮金色房间，赚满白金再撤。', r: 1 },
-      { t: '战场已就绪，先找掩体，再找敌人。', r: 2 },
-      { t: '行动代号已下达，稳住心态，你是最棒的。', r: 0 },
-      { t: '这局我们来真的，小心伏兵，记得撤离点。', r: 1 }
-    ],
-    study: [
-      { t: '已经玩了很久啦，赶紧去学习，写完作业再来！', r: 1 },
-      { t: '今天的行动时间快用完了，先去答题赚白金吧。', r: 0 },
-      { t: '休息一下眼睛，去做几道题，回来继续战斗。', r: 2 },
-      { t: '玩够啦！学习才是正事，赶紧去写作业！', r: 1 },
-      { t: '指挥官命令：立即停止游戏，前往学习岗位！', r: 0 },
-      { t: '小队休整，建议你先去训练场答几道题。', r: 2 }
-    ],
-    win: [
-      { t: '漂亮，成功撤离，物资全部到手！', r: 1 },
-      { t: '干得漂亮，战术执行完美！', r: 0 },
-      { t: '任务完成，满载而归，继续加油！', r: 2 },
-      { t: '撤离成功，这波收获很不错。', r: 1 }
-    ],
-    lose: [
-      { t: '行动失败，别灰心，下次注意走位。', r: 2 },
-      { t: '哎呀，被抓住了，下次早点往撤离点跑。', r: 1 },
-      { t: '任务受挫，回训练场练练再来。', r: 0 },
-      { t: '这次没撤出来，血少要记得先跑。', r: 1 }
-    ]
-  };
-  var VOICE = { last: {}, pick: 0, tried: false };
-  function voiceSupported() {
-    return !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
-  }
-  function voiceSay(text, roleIdx) {
-    if (!state.voice || !voiceSupported()) { return; }
-    var R = VOICE_ROLES[roleIdx % VOICE_ROLES.length];
-    try {
-      var vs = window.speechSynthesis.getVoices() || [], zh = [], i;
-      for (i = 0; i < vs.length; i++) { if (/zh|cmn/i.test(vs[i].lang || '')) { zh.push(vs[i]); } }
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN'; u.pitch = R.pitch; u.rate = R.rate; u.volume = 0.95;
-      /* 系统有多个中文嗓音时轮换，叠加不同音调/语速 → 每次听到的声音都不一样 */
-      if (zh.length > 1) { u.voice = zh[VOICE.pick % zh.length]; VOICE.pick++; }
-      else if (zh.length === 1) { u.voice = zh[0]; }
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* 某些浏览器不支持嗓音设置，忽略 */ }
-  }
-  function voiceLine(kind) {
-    var arr = VOICE_LINES[kind];
-    if (!state.voice || !arr || !arr.length) { return; }
-    var pick = Math.floor(Math.random() * arr.length), last = VOICE.last[kind];
-    if (arr.length > 1 && pick === last) { pick = (pick + 1) % arr.length; }
-    VOICE.last[kind] = pick;
-    voiceSay(arr[pick].t, arr[pick].r);
-  }
-  /* 进图语音：今天行动累计超过半小时（1 小时上限的一半）就催学习，否则说战术台词 */
-  function voiceOnEnter() {
-    if (!state.voice) { return; }
-    var used = 0;
-    try { used = playUsed(curAcct()); } catch (e) { }
-    voiceLine(used >= PLAY_LIMIT * 0.5 ? 'study' : 'enter');
-  }
-
   /* ---- 音效（复用页面音频上下文，独立增益，不与电台互相干扰） ---- */
   var Sfx = { gain: null, ready: false };
   function sfxInit() {
@@ -7091,16 +7017,6 @@ body{overscroll-behavior-y:contain}
     queueSync();
     refreshAll();
     toast(state.sfx ? '枪战音效已开启' : '枪战音效已关闭');
-  }
-  function toggleVoice() {
-    state.voice = !state.voice;
-    queueSync();
-    refreshAll();
-    if (state.voice && voiceSupported()) {
-      /* 开启时试听一句，让用户马上知道声音效果；没中文嗓音的浏览器也会用默认嗓音念 */
-      voiceSay('语音旁白已开启，行动开始，使命必达！', 1);
-    }
-    toast(state.voice ? '语音旁白已开启（进图 / 结算会说话）' : '语音旁白已关闭');
   }
   function toggleAssist() {
     state.assist = !state.assist;
@@ -7652,10 +7568,6 @@ body{overscroll-behavior-y:contain}
       bs.type = 'button';
       bs.onclick = toggleSfx;
       row.appendChild(bs);
-      var bv = make('button', 'mini-btn' + (state.voice ? '' : ' ghost'), state.voice ? '语音：开' : '语音：关');
-      bv.type = 'button';
-      bv.onclick = toggleVoice;
-      row.appendChild(bv);
       var ba = make('button', 'mini-btn' + (state.assist ? '' : ' ghost'), state.assist ? '瞄准辅助：开' : '瞄准辅助：关');
       ba.type = 'button';
       ba.onclick = toggleAssist;
@@ -8493,7 +8405,6 @@ body{overscroll-behavior-y:contain}
     raidTip(startTip);
     /* 入场动画：战术部署覆盖层，期间冻结战斗，按任意键 / 点击可跳过 */
     raidIntroStart(map);
-    voiceOnEnter();
     addLog('进入「' + map.code + '」行动，缴纳入场费 ' + map.fee + ' 白金');
     sfx('start');
     renderChrome();
@@ -8544,7 +8455,6 @@ body{overscroll-behavior-y:contain}
   function endRaid(win, reason) {
     if (Raid.over) { return; }
     Raid.over = true;
-    voiceLine(win ? 'win' : 'lose');
     /* 结算时把按下的键清干净，免得带着一身按键进结算界面还在飘 */
     raidClearKeys(); Raid.mdown = false;
     var map = Raid.map, i, val = raidBagValue();
@@ -12846,7 +12756,6 @@ body{overscroll-behavior-y:contain}
     };
     state.map = mapById(d.map || 'dam').id;
     state.sfx = typeof d.sfx === 'boolean' ? d.sfx : true;
-    state.voice = typeof d.voice === 'boolean' ? d.voice : true;
     state.assist = typeof d.assist === 'boolean' ? d.assist : true;
     /* 钓鱼：rod 永久保留；fish 是「鱼篓」里的渔获（钓到的鱼不会因为阵亡丢失） */
     state.rod = !!d.rod;
