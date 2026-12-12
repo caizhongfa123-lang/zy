@@ -485,6 +485,34 @@ main{padding:6px 0 40px}
   position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(5,8,6,.93);z-index:5;
   display:flex;align-items:center;justify-content:center;padding:16px
 }
+/* ---- 联机合作（房间） ---- */
+.mp-box{
+  margin:10px 0 11px;border:1px solid rgba(110,180,255,.2);border-radius:12px;
+  padding:11px;background:rgba(18,28,44,.42)
+}
+.mp-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:9px}
+.mp-head b{color:var(--accent);font-size:13px;letter-spacing:.5px}
+.mp-head span{font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.06)}
+.mp-head span.ok{color:#7ee0ae;background:rgba(79,191,141,.14)}
+.mp-head span.warn{color:#ffcf5c;background:rgba(255,207,92,.14)}
+.mp-row{display:flex;gap:8px;align-items:center}
+.mp-row .mini-btn{flex:1;min-height:38px}
+.mp-code-in{
+  flex:1;min-width:0;background:rgba(0,0,0,.4);border:1px solid rgba(110,180,255,.28);
+  border-radius:9px;color:var(--ink);padding:9px 10px;font-size:15px;letter-spacing:4px;
+  text-align:center;text-transform:uppercase;font-weight:700;outline:none
+}
+.mp-code-in::placeholder{letter-spacing:1px;font-weight:400;color:var(--muted)}
+.mp-room{margin-top:9px}
+.mp-big-code{
+  font-size:24px;letter-spacing:8px;color:var(--gold);font-weight:800;text-align:center;
+  padding:8px 0 4px;text-shadow:0 0 18px rgba(255,207,92,.28)
+}
+.mp-peers{font-size:12px;color:var(--muted);line-height:1.9;margin:4px 0 9px}
+.mp-peers u{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4fbf8d;margin-right:6px;box-shadow:0 0 8px rgba(79,191,141,.6)}
+.mp-peers u.off{background:#5c6673;box-shadow:none}
+.mp-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:7px}
+.mp-note b{color:var(--accent)}
 .raid-over-in{width:100%;max-width:430px;max-height:88%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
 .raid-over-h{font-size:19px;font-weight:800;margin-bottom:3px}
 .raid-over-h.win{color:var(--ok)}
@@ -1413,6 +1441,26 @@ body{overscroll-behavior-y:contain}
       <div class="raid-skill" id="raidSkill"></div>
       <div class="raid-ask" id="raidAsk" style="display:none"></div>
       <button class="mini-btn" id="btnRaidGo" style="width:100%;min-height:46px;font-size:14px">开始行动</button>
+      <div class="mp-box" id="mpBox">
+        <div class="mp-head"><b>联机合作 · 双人</b><span id="mpState">未连接</span></div>
+        <div id="mpLobby">
+          <div class="mp-row">
+            <button class="mini-btn" id="btnMpHost" type="button">创建房间</button>
+          </div>
+          <div class="mp-row" style="margin-top:8px">
+            <input class="mp-code-in" id="mpCodeIn" maxlength="4" placeholder="房间码" autocomplete="off" autocapitalize="characters">
+            <button class="mini-btn ghost" id="btnMpJoin" type="button" style="flex:0 0 92px">加入</button>
+          </div>
+          <div class="mp-note">房主建房后把 <b>4 位房间码</b> 告诉队友；队友输码加入，两人都在房间后由<b>房主点「开始行动」</b>一起进图。房主负责跑战场，队友跟着一起打。</div>
+        </div>
+        <div class="mp-room" id="mpRoom" style="display:none">
+          <div class="mp-big-code" id="mpBigCode">----</div>
+          <div class="mp-peers" id="mpPeers"></div>
+          <div class="mp-row">
+            <button class="mini-btn ghost" id="btnMpLeave" type="button" style="flex:0 0 110px">退出房间</button>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="panel">
       <div class="panel-title"><span class="bar"></span>行动统计</div>
@@ -1507,8 +1555,8 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '2.10.0';
-  var APP_DATE = '2026-12-06';
+  var APP_VER = '3.0.0';
+  var APP_DATE = '2026-12-12';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
   var LS_FORM = 'wb_mathdelta_form_v1';
@@ -8343,19 +8391,449 @@ body{overscroll-behavior-y:contain}
     var ov = byId('raidOver');
     if (ov) { ov.style.display = 'none'; clearNode(ov); }
   }
-  function startRaid() {
-    /* 练习账号：只有「行动」卡时段——非节假日 / 当天 1 小时用满 → 进不了图，其他功能照用 */
-    if (!raidGateOk()) { return; }
-    var map = mapById(state.map), gun = curGun(), arm = curArmor();
-    if (state.coin < map.fee) {
-      var need = map.fee - state.coin;
-      toast('白金不够：进场要 ' + map.fee + ' 币，还差 ' + need + ' 币，先去训练场答题赚币');
-      renderRaidCost();
+  /* ============ 联机合作（房主权威 + WebSocket 中继） ============
+     host（房主）：跑完整战斗逻辑，20Hz 把世界快照广播给队友
+     guest（队友）：只控制自己的角色，接收快照渲染，把输入发给房主
+     复用现有 allies 系统：远程玩家占用 allies 里一个槽位（al.mp = true）
+     Mp.on === false 时，原有单人逻辑完全不受影响。
+  ============================================================== */
+  var Mp = {
+    on: false, role: '', code: '', connected: false, peer: false,
+    ws: null, peerName: '', peerVer: '',
+    remoteIdx: -1, lastSnap: 0, lastIn: 0, peerInput: null, peerInAt: 0, err: ''
+  };
+
+  function mpUrl() {
+    var h = location.hostname || '';
+    if (/unclecai\.cn$/i.test(h)) {
+      return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws';
+    }
+    return 'wss://zy.unclecai.cn/ws';
+  }
+  function mpMyName() {
+    var n = '';
+    try { n = acctName(curAcct()); } catch (e) { n = ''; }
+    return n || '指挥官';
+  }
+  function mpDot(ok) {
+    var u = document.createElement('u');
+    if (!ok) { u.className = 'off'; }
+    return u;
+  }
+
+  function mpUi() {
+    var st = byId('mpState'), lobby = byId('mpLobby'), room = byId('mpRoom');
+    if (!st || !lobby || !room) { return; }
+    var txt = '未连接', cls = '';
+    if (Mp.on) { txt = '作战中'; cls = 'ok'; }
+    else if (Mp.code) { txt = Mp.peer ? '队友已就位' : '等待队友'; cls = Mp.peer ? 'ok' : 'warn'; }
+    else if (Mp.connected) { txt = '已连接'; cls = 'ok'; }
+    else if (Mp.err) { txt = '连接失败'; cls = 'warn'; }
+    st.textContent = txt;
+    st.className = cls;
+
+    var inRoom = !!Mp.code;
+    lobby.style.display = inRoom ? 'none' : '';
+    room.style.display = inRoom ? '' : 'none';
+    if (inRoom) {
+      byId('mpBigCode').textContent = Mp.code;
+      var pe = byId('mpPeers');
+      clearNode(pe);
+      var l1 = make('div', '');
+      l1.appendChild(mpDot(true));
+      l1.appendChild(document.createTextNode((Mp.role === 'host' ? '👑 ' : '🎯 ') + mpMyName() + (Mp.role === 'host' ? '（房主）' : '（队友）')));
+      pe.appendChild(l1);
+      var l2 = make('div', '');
+      l2.appendChild(mpDot(Mp.peer));
+      l2.appendChild(document.createTextNode(Mp.peer ? ('队友：' + (Mp.peerName || '已加入')) : '队友：等待加入…'));
+      pe.appendChild(l2);
+    }
+    /* 房主没队友不能开；队友不能自己开 */
+    var go = byId('btnRaidGo');
+    if (go) {
+      if (Mp.role === 'guest' && Mp.code && !Mp.on) {
+        go.textContent = '等房主开始行动'; go.disabled = true; go.className = 'mini-btn lack';
+      } else if (Mp.role === 'host' && Mp.code && !Mp.peer && !Mp.on) {
+        go.textContent = '等队友加入…'; go.disabled = true; go.className = 'mini-btn lack';
+      } else {
+        go.disabled = false;
+      }
+    }
+  }
+
+  function mpConnect(cb) {
+    if (Mp.ws && Mp.connected) { if (cb) { cb(); } return; }
+    mpClose();
+    var ws;
+    try { ws = new WebSocket(mpUrl()); } catch (e) { Mp.err = e.message || 'ws'; mpUi(); toast('联机不可用'); return; }
+    Mp.ws = ws;
+    ws.onopen = function () { Mp.connected = true; Mp.err = ''; mpUi(); if (cb) { cb(); } };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      mpOnMsg(m);
+    };
+    ws.onclose = function () {
+      var had = !!Mp.code;
+      Mp.connected = false; Mp.peer = false;
+      if (Mp.on) { mpEndMp('联机已断开'); }
+      else if (had) { Mp.code = ''; Mp.role = ''; toast('联机连接断开'); }
+      mpUi();
+    };
+    ws.onerror = function () {};
+  }
+  function mpClose() {
+    if (Mp.ws) {
+      try { Mp.ws.onclose = null; Mp.ws.close(); } catch (e) {}
+    }
+    Mp.ws = null; Mp.connected = false;
+  }
+  function mpSend(d) {
+    if (Mp.ws && Mp.connected) {
+      try { Mp.ws.send(JSON.stringify({ t: 'relay', d: d })); } catch (e) {}
+    }
+  }
+
+  function mpOnMsg(m) {
+    if (!m) { return; }
+    if (m.t === 'created') { Mp.code = m.code; Mp.role = 'host'; mpUi(); return; }
+    if (m.t === 'joined') {
+      /* 加入成功说明房主一定在房间里（服务器只在有房主时保留房间） */
+      Mp.code = m.code; Mp.role = 'guest'; Mp.peer = true;
+      mpUi();
+      mpSend({ k: 'hello', name: mpMyName(), ver: APP_VER });
       return;
     }
+    if (m.t === 'peer') {
+      Mp.peer = true; mpUi();
+      mpSend({ k: 'hello', name: mpMyName(), ver: APP_VER });
+      return;
+    }
+    if (m.t === 'peer-left') {
+      Mp.peer = false; mpUi();
+      if (Mp.on) { mpEndMp('队友离开了'); } else { toast('队友离开了房间'); }
+      return;
+    }
+    if (m.t === 'err') { toast(m.msg || '联机出错'); Mp.err = m.msg || ''; mpUi(); return; }
+    if (m.t === 'relay') { mpOnPeer(m.d); }
+  }
+
+  function mpOnPeer(d) {
+    if (!d || typeof d.k !== 'string') { return; }
+    if (d.k === 'hello') { Mp.peerName = d.name || '队友'; Mp.peerVer = d.ver || ''; mpUi(); return; }
+    if (d.k === 'start') { mpStartAsGuest(d.map); return; }
+    if (d.k === 'scene') { mpApplyScene(d); return; }
+    if (d.k === 'snap') { mpApplySnap(d); return; }
+    if (d.k === 'in') { Mp.peerInput = d; Mp.peerInAt = Date.now(); return; }
+    if (d.k === 'end') {
+      /* 房主结束了行动：队友这边也走一次结算（先把 Mp.on 关掉，避免两边互相回发） */
+      var winEnd = !!d.win;
+      Mp.on = false;
+      if (Raid.on && !Raid.over) { endRaid(winEnd, '联机行动结束'); }
+      else { mpEndMp(''); }
+      return;
+    }
+    if (d.k === 'open') {
+      var ob = Raid.boxes[d.i];
+      if (ob && !ob.open) { ob.open = true; }
+      return;
+    }
+  }
+
+  /* ---------- 大厅操作 ---------- */
+  function mpCreate() {
+    Mp.err = '';
+    mpConnect(function () {
+      if (Mp.ws) { try { Mp.ws.send(JSON.stringify({ t: 'create' })); } catch (e) {} }
+    });
+  }
+  function mpJoin() {
+    var inp = byId('mpCodeIn');
+    var code = ((inp && inp.value) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    if (code.length < 4) { toast('请输入 4 位房间码'); return; }
+    Mp.err = '';
+    mpConnect(function () {
+      if (Mp.ws) { try { Mp.ws.send(JSON.stringify({ t: 'join', code: code })); } catch (e) {} }
+    });
+  }
+  function mpLeave() {
+    if (Mp.on) { mpEndMp('已退出联机'); }
+    mpClose();
+    Mp.code = ''; Mp.role = ''; Mp.peer = false; Mp.peerName = '';
+    mpUi();
+    var inp = byId('mpCodeIn');
+    if (inp) { inp.value = ''; }
+    toast('已退出房间');
+  }
+
+  /* ---------- 场景（一次性） ---------- */
+  function mpSendScene() {
+    if (!(Mp.on && Mp.role === 'host')) { return; }
+    var i;
+    var walls = [], boxes = [], enemies = [];
+    for (i = 0; i < Raid.walls.length; i++) {
+      var w = Raid.walls[i];
+      walls.push([Math.round(w.x), Math.round(w.y), Math.round(w.w), Math.round(w.h), w.k || 0, w.rot || 0, w.seed || 0]);
+    }
+    for (i = 0; i < Raid.boxes.length; i++) {
+      var b = Raid.boxes[i];
+      boxes.push([Math.round(b.x), Math.round(b.y), b.id || 0]);
+    }
+    for (i = 0; i < Raid.enemies.length; i++) {
+      var e = Raid.enemies[i];
+      enemies.push([Math.round(e.x), Math.round(e.y), e.t.ui, Math.round(e.hp), Math.round(e.max), e.r]);
+    }
+    mpSend({
+      k: 'scene', map: state.map, W: Raid.W, H: Raid.H,
+      walls: walls, boxes: boxes, enemies: enemies,
+      spawn: [Math.round(Raid.p.x), Math.round(Raid.p.y)]
+    });
+  }
+  function mpApplyScene(d) {
+    if (!Raid.on) { return; }
+    if (d.W) { Raid.W = d.W; }
+    if (d.H) { Raid.H = d.H; }
+    var i;
+    Raid.walls = [];
+    for (i = 0; i < (d.walls || []).length; i++) {
+      var w = d.walls[i];
+      Raid.walls.push({ x: w[0], y: w[1], w: w[2], h: w[3], k: w[4], rot: w[5], seed: w[6] });
+    }
+    Raid.boxes = [];
+    for (i = 0; i < (d.boxes || []).length; i++) {
+      var b = d.boxes[i];
+      Raid.boxes.push({ x: b[0], y: b[1], prog: 0, open: false, id: b[2] });
+    }
+    Raid.enemies = [];
+    for (i = 0; i < (d.enemies || []).length; i++) {
+      var e = d.enemies[i], t = ETYPE[e[2]] || ETYPE[1];
+      Raid.enemies.push({
+        x: e[0], y: e[1], r: e[5], t: t, hp: e[3], max: e[4],
+        cd: 2.4, ang: 0, hit: 0, wa: 0, wander: 0, stun: 0,
+        burstLeft: 4, skillCd: 6, skillKind: 0
+      });
+    }
+    if (d.spawn && Raid.p) {
+      Raid.p.x = d.spawn[0] + 44; Raid.p.y = d.spawn[1];
+    }
+    toast('战场同步完成');
+  }
+
+  /* ---------- 快照（20Hz） ---------- */
+  function mpR(v) { return Math.round(v * 10) / 10; }
+  function mpSendSnap() {
+    if (!(Mp.on && Mp.role === 'host')) { return; }
+    var p = Raid.p, i, en = [], bu = [], bx = [];
+    for (i = 0; i < Raid.enemies.length; i++) {
+      var e = Raid.enemies[i];
+      if (e.hp > 0) { en.push([mpR(e.x), mpR(e.y), Math.round(e.hp), mpR(e.ang), e.hit > 0 ? 1 : 0, e.t.ui]); }
+    }
+    var bl = Raid.bullets, st = Math.max(0, bl.length - 90);
+    for (i = st; i < bl.length; i++) {
+      var b = bl[i];
+      bu.push([mpR(b.x), mpR(b.y), Math.round(b.vx), Math.round(b.vy),
+        b.own === 'e' ? 1 : (b.own === 'a' ? 2 : 0), b.shell ? 1 : 0, b.bskill ? 1 : 0]);
+    }
+    for (i = 0; i < Raid.boxes.length; i++) { bx.push(Raid.boxes[i].open ? 1 : 0); }
+    var rp = Raid.allies[Mp.remoteIdx];
+    mpSend({
+      k: 'snap', t: mpR(Raid.t),
+      p: [mpR(p.x), mpR(p.y), mpR(p.ang), Math.round(p.hp), Math.round(p.max)],
+      al: rp ? [mpR(rp.x), mpR(rp.y), mpR(rp.ang), Math.round(rp.hp), Math.round(rp.max), rp.down ? 1 : 0] : null,
+      en: en, bu: bu, bx: bx,
+      kl: Raid.kills, ex: mpR(Raid.exProg), ov: Raid.over ? 1 : 0
+    });
+  }
+  function mpApplySnap(d) {
+    if (!Raid.on) { return; }
+    Raid.t = d.t || Raid.t;
+    var i;
+    /* 房主玩家 -> 我这边显示为队友 al */
+    var rp = Raid.allies[Mp.remoteIdx];
+    if (rp && d.p) {
+      rp.x = d.p[0]; rp.y = d.p[1]; rp.ang = d.p[2];
+      rp.hp = d.p[3]; rp.max = d.p[4];
+      rp.down = false;
+    }
+    /* d.al 是我自己在房主端的状态：血量以房主为准，位置做温和校正防漂移 */
+    if (d.al && Raid.p) {
+      Raid.p.hp = d.al[3];
+      if (d.al[4] > 0) { Raid.p.max = d.al[4]; }
+      var ddx = d.al[0] - Raid.p.x, ddy = d.al[1] - Raid.p.y;
+      if (Math.abs(ddx) > 110 || Math.abs(ddy) > 110) {
+        Raid.p.x = d.al[0]; Raid.p.y = d.al[1];
+      } else {
+        Raid.p.x += ddx * 0.16; Raid.p.y += ddy * 0.16;
+      }
+      Raid.p.dead = d.al[5] ? true : false;
+    }
+    /* 敌人 */
+    var en = d.en || [], list = [];
+    for (i = 0; i < en.length; i++) {
+      var e = en[i], t = ETYPE[e[5]] || ETYPE[1];
+      list.push({
+        x: e[0], y: e[1], r: t.r, t: t, hp: e[2], max: e[2],
+        cd: 2.4, ang: e[3], hit: e[4] ? 0.12 : 0, wa: 0, wander: 0, stun: 0,
+        burstLeft: 4, skillCd: 6, skillKind: 0
+      });
+    }
+    Raid.enemies = list;
+    /* 子弹 */
+    var bu = d.bu || [], bl = [];
+    for (i = 0; i < bu.length; i++) {
+      var b = bu[i];
+      bl.push({
+        x: b[0], y: b[1], vx: b[2], vy: b[3],
+        own: b[4] === 1 ? 'e' : (b[4] === 2 ? 'a' : 'p'),
+        shell: !!b[5], bskill: !!b[6], dmg: 0
+      });
+    }
+    Raid.bullets = bl;
+    /* 箱子开启状态 */
+    if (d.bx) {
+      for (i = 0; i < Raid.boxes.length && i < d.bx.length; i++) {
+        if (d.bx[i]) { Raid.boxes[i].open = true; }
+      }
+    }
+    Raid.kills = d.kl || 0;
+    Raid.exProg = d.ex || 0;
+    if (d.ov) { mpEndMp('行动结束'); }
+  }
+
+  /* ---------- 房主：用队友的输入驱动远程角色 ---------- */
+  function mpAllyStep(al, dt) {
+    al.hit = Math.max(0, al.hit - dt);
+    /* 队友被打倒：进入倒地，交给 raidUpdate 的复活分支处理（12 秒后归队） */
+    if (al.hp <= 0) {
+      if (!al.down) { al.down = true; al.downT = 0; raidTip('队友 ' + (al.name || '队友') + ' 倒下了，12 秒后归队'); }
+      return;
+    }
+    var inp = Mp.peerInput;
+    /* 输入超时（>1.2s 没收到）就当作原地不动，防止断线后一直往前冲 */
+    if (!inp || Date.now() - Mp.peerInAt > 1200) { inp = null; }
+    al.cd -= dt;
+    if (!inp) { return; }
+    al.ang = inp.ang;
+    var spd = 152;
+    if (inp.mx || inp.my) {
+      raidMoveEnt(al, inp.mx * spd * dt, inp.my * spd * dt, al.r);
+    }
+    if (inp.fire && al.cd <= 0) {
+      al.cd = 0.11;
+      var a = al.ang;
+      Raid.bullets.push({
+        x: al.x + Math.cos(a) * 16, y: al.y + Math.sin(a) * 16,
+        vx: Math.cos(a) * 640, vy: Math.sin(a) * 640, dmg: 26, own: 'a'
+      });
+      sfx('enemy');
+    }
+  }
+
+  /* ---------- 队友：本地只跑自己的移动 ---------- */
+  function mpGuestUpdate(dt) {
+    var p = Raid.p;
+    if (!p || Raid.over) { return; }
+    /* 倒下了就只能等房主那边 12 秒复活，期间不能移动开火 */
+    var downed = (p.hp <= 0 || p.dead);
+    var mv = downed ? { x: 0, y: 0 } : raidMoveVec();
+    var spd = 152 * (isWater(p.x, p.y) ? 0.66 : 1);
+    if (!downed) { raidMoveEnt(p, mv.x * spd * dt, mv.y * spd * dt, p.r); }
+    raidAimUpdate();
+    p.cd -= dt;
+    var firing = !downed && (Raid.mdown || Raid.keys[' '] || Raid.keys.Space ||
+      (Raid.fr.on && (Math.abs(Raid.fr.x) > 0.3 || Math.abs(Raid.fr.y) > 0.3)));
+    if (firing && p.cd <= 0) {
+      p.cd = (Raid.gun ? Raid.gun.rate : 0.12);
+      sfx('enemy');
+    }
+    /* 队友也能开箱：站上去推进，开完通知房主把同一个箱子标记为已开 */
+    if (!downed) {
+      var bi;
+      for (bi = 0; bi < Raid.boxes.length; bi++) {
+        var bx = Raid.boxes[bi];
+        if (bx.open) { continue; }
+        if (rlen(p.x, p.y, bx.x, bx.y) < 52) {
+          bx.prog = (bx.prog || 0) + dt * 0.85;
+          if (bx.prog >= 1) {
+            bx.open = true;
+            mpSend({ k: 'open', i: bi });
+            var lt = lootOfQuality(raidQuality(raidQb()));
+            Raid.bag.push(lt);
+            toast('开箱：' + lt.name);
+          }
+          break;
+        }
+      }
+    }
+    var now = Date.now();
+    if (now - (Mp.lastIn || 0) > 50) {
+      Mp.lastIn = now;
+      mpSend({
+        k: 'in', mx: mpR(mv.x), my: mpR(mv.y), ang: mpR(p.ang),
+        fire: firing ? 1 : 0
+      });
+    }
+  }
+
+  function mpHostTick() {
+    var now = Date.now();
+    if (now - (Mp.lastSnap || 0) < 50) { return; }
+    Mp.lastSnap = now;
+    mpSendSnap();
+  }
+
+  function mpEndMp(reason) {
+    if (!Mp.on) { return; }
+    Mp.on = false;
+    Mp.remoteIdx = -1;
+    Mp.peerInput = null;
+    if (Raid.on) { Raid.on = false; Raid.over = true; }
+    mpUi();
+    if (reason) { toast(reason); }
+  }
+
+  /* 队友收到房主的「开始」 */
+  function mpStartAsGuest(mapId) {
+    if (Mp.on) { return; }
+    if (!mapById(mapId)) { return; }
+    Mp.on = true; Mp.role = 'guest';
+    state.map = mapId;
+    startRaid(true);
+  }
+
+  function mpBind() {
+    var b;
+    b = byId('btnMpHost'); if (b) { b.onclick = mpCreate; }
+    b = byId('btnMpJoin'); if (b) { b.onclick = mpJoin; }
+    b = byId('btnMpLeave'); if (b) { b.onclick = mpLeave; }
+    var inp = byId('mpCodeIn');
+    if (inp) {
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { mpJoin(); } }, false);
+    }
+    mpUi();
+  }
+
+  function startRaid(fromNet) {
+    /* 联机角色拦截：队友不能自己开，房主没队友不能开 */
+    if (Mp.role === 'guest' && !fromNet) { toast('等房主点「开始行动」一起进图'); return; }
+    if (Mp.role === 'host' && Mp.code && !Mp.peer) { toast('队友还没加入，可以先退出房间单人打'); return; }
+    var isGuest = !!(Mp.on && Mp.role === 'guest');
+    /* 练习账号：只有「行动」卡时段——非节假日 / 当天 1 小时用满 → 进不了图，其他功能照用 */
+    if (!isGuest && !raidGateOk()) { return; }
+    var map = mapById(state.map), gun = curGun(), arm = curArmor();
+    /* 队友跟随房主进图，不重复收入场费、不核销通行证 */
+    if (!isGuest) {
+      if (state.coin < map.fee) {
+        var need = map.fee - state.coin;
+        toast('白金不够：进场要 ' + map.fee + ' 币，还差 ' + need + ' 币，先去训练场答题赚币');
+        renderRaidCost();
+        return;
+      }
     state.coin -= map.fee;
     /* 通行证在这儿核销：真的进场了才作废（审批停用时没有通行证，跳过） */
     if (ASK_ON) { askUsePass(); }
+    }
+    /* 联机房主：真正开打了才标记「作战中」，之后才会广播场景与快照 */
+    if (Mp.code && Mp.role === 'host') { Mp.on = true; }
     Raid.on = true; Raid.over = false; Raid.paused = false;
     Raid.map = map; Raid.gun = gun; Raid.arm = arm;
     Raid.t = 0; Raid.kills = 0; Raid.bag = []; Raid.exProg = 0; Raid.gearLost = [];
@@ -8385,6 +8863,18 @@ body{overscroll-behavior-y:contain}
     var pMax = 100 + raidSk('hpAdd', 0);
     Raid.p = { x: 150, y: Raid.H - 150, r: 12, hp: pMax, max: pMax, ang: -Math.PI / 2, cd: 0, ammo: Raid.mag, reloading: 0, hit: 0 };
     raidBuild(map);
+    /* 联机合作：把网络对面那个人放进 allies 槽位（房主看到队友 / 队友看到房主） */
+    if (Mp.on) {
+      Raid.allies = [{
+        x: Raid.p.x + 56, y: Raid.p.y, r: 12,
+        name: Mp.peerName || '队友', av: '', mate: true, mp: true,
+        hp: 160, max: 160, dmg: 20, spd: 100, cd: 0, ang: -1.57, hit: 0,
+        wa: 0, wander: 0, down: false, downT: 0
+      }];
+      Mp.remoteIdx = 0;
+      Mp.peerInput = null;
+      Mp.lastSnap = 0; Mp.lastIn = 0;
+    }
     raidClearOverlay();
     raidShow(true);
     raidResize();
@@ -8409,9 +8899,17 @@ body{overscroll-behavior-y:contain}
     sfx('start');
     renderChrome();
     queueSync();
+    /* 房主：广播「开始」+ 完整场景，队友据此进同一张图 */
+    if (Mp.on && Mp.role === 'host') {
+      mpSend({ k: 'start', map: map.id });
+      mpSendScene();
+      toast('联机开始：队友已进图');
+    }
   }
   function exitRaid() {
+    if (Mp.on) { mpSend({ k: 'end', win: 0 }); }
     Raid.on = false; Raid.over = false; Raid.paused = false; Raid.introT = 0; Raid.introOn = false;
+    if (Mp.on) { Mp.on = false; Mp.remoteIdx = -1; Mp.peerInput = null; mpUi(); }
     var introEl = byId('raidIntro');
     if (introEl) { introEl.className = 'raid-intro'; }
     raidClearKeys(); Raid.mdown = false;
@@ -8455,6 +8953,11 @@ body{overscroll-behavior-y:contain}
   function endRaid(win, reason) {
     if (Raid.over) { return; }
     Raid.over = true;
+    /* 联机：先把结果告诉队友，留一点时间让消息发出去再收尾 */
+    if (Mp.on) {
+      mpSend({ k: 'end', win: win ? 1 : 0 });
+      window.setTimeout(function () { mpEndMp(''); }, 400);
+    }
     /* 结算时把按下的键清干净，免得带着一身按键进结算界面还在飘 */
     raidClearKeys(); Raid.mdown = false;
     var map = Raid.map, i, val = raidBagValue();
@@ -10506,8 +11009,10 @@ body{overscroll-behavior-y:contain}
     }
     for (i = 0; i < Raid.allies.length; i++) {
       var al = Raid.allies[i];
+      /* 联机队友：位置和开火全由网络对端输入驱动，不走 AI（倒地时交给下面的复活分支） */
+      if (al.mp && Mp.on && !al.down) { mpAllyStep(al, dt); continue; }
       if (!al.down && al.hp > 0) { raidAllyStep(al, dt); }
-      else if (al.down && (Raid.map.war || Raid.map.bomb)) {
+      else if (al.down && (Raid.map.war || Raid.map.bomb || al.mp)) {
         al.downT = (al.downT || 0) + dt;
         if (al.downT > 12) {
           al.down = false; al.hp = al.max; al.downT = 0;
@@ -12592,7 +13097,12 @@ body{overscroll-behavior-y:contain}
     if (Raid.introOn) {
       /* 入场动画期间：只推进部署进度，冻结敌人 / 倒计时 / 玩家操作 */
       raidIntroStep(dt);
-    } else if (!Raid.paused && !Raid.over) { raidUpdate(dt); }
+    } else if (!Raid.paused && !Raid.over) {
+      if (Mp.on && Mp.role === 'guest') { mpGuestUpdate(dt); }
+      else { raidUpdate(dt); }
+    }
+    /* 房主：20Hz 把世界快照推给队友 */
+    if (Mp.on && Mp.role === 'host' && !Raid.paused && !Raid.over && !Raid.introOn) { mpHostTick(); }
     raidDraw();
     raidHud();
     Raid.raf = window.requestAnimationFrame(raidFrame);
@@ -12848,6 +13358,8 @@ body{overscroll-behavior-y:contain}
     }
     document.addEventListener('keydown', function (e) { raidKey(e, true); }, false);
     document.addEventListener('keyup', function (e) { raidKey(e, false); }, false);
+    /* 联机大厅：创建 / 加入 / 退出房间的按钮绑定 */
+    mpBind();
     /* 切走窗口时浏览器不会补发 keyup：不清键就会一直朝原来的方向飘，
        还和反向键互相抵消 —— 表现就是「A / D 突然动不了」 */
     window.addEventListener('blur', function () { raidClearKeys(); Raid.mdown = false; }, false);
@@ -13412,7 +13924,9 @@ body{overscroll-behavior-y:contain}
       actKey: actKey, actKeyTxt: actKeyTxt, actKeyTxts: actKeyTxts, curActs: curActs,
       startRaid: startRaid, exitRaid: exitRaid, selectRaidMap: selectRaidMap, refreshAll: refreshAll,
       raidActUse: raidActUse, raidHud: raidHud, raidDraw: raidDraw, radZoneAt: radZoneAt,
-      raidRadStep: raidRadStep, switchView: switchView, curOp: curOp, byId: byId
+      raidRadStep: raidRadStep, switchView: switchView, curOp: curOp, byId: byId,
+      Mp: Mp, mpCreate: mpCreate, mpJoin: mpJoin, mpSend: mpSend, mpUi: mpUi,
+      mpSendSnap: mpSendSnap, mpSendScene: mpSendScene, mpEndMp: mpEndMp
     };
   }
   /* ================= v2.2.0 主屏 App（PWA）================= */
