@@ -386,6 +386,13 @@ main{padding:6px 0 40px}
 .raid-stat-grid b{display:block;font-size:18px;font-weight:800;color:var(--accent);line-height:1.25}
 .raid-stat-grid span{font-size:10.5px;color:var(--muted)}
 .raid-opt-row{display:flex;gap:8px;flex-wrap:wrap}
+  /* 存档搬运：跨网址一次性迁移（导出拿码 / 输码导入） */
+  .xfer-box{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .xfer-box .xt{flex:1 1 100%;margin:0;font-size:11px;line-height:1.55;color:var(--muted)}
+  .xfer-box .xt b{color:var(--accent)}
+  .xfer-box input{flex:0 0 96px;min-height:36px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--txt);text-align:center;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+  .xfer-box input:focus{outline:none;border-color:var(--accent)}
+  .xfer-code{flex:0 0 auto;font-size:24px;font-weight:900;letter-spacing:7px;color:var(--accent);padding-left:2px}
 .raid-opt-row .mini-btn{min-height:42px}
 .qc-white{color:#c8d2c6}.qc-green{color:#7fd18a}.qc-blue{color:#5fb3f5}
 .qc-purple{color:#b98cf0}.qc-gold{color:#f5c04a}.qc-red{color:#ff6a4d}
@@ -662,6 +669,9 @@ main{padding:6px 0 40px}
   .wskin.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
   .wskin span{display:block;font-size:11px;font-weight:700;margin-bottom:2px;line-height:1.3}
   .wskin b{display:block;font-size:10px;color:var(--accent)}
+  /* 专属枪皮：当前主武器不是它绑定的那把枪时，卡片显示为锁定态，点了不生效 */
+  .wskin.lock{opacity:.42;cursor:not-allowed;filter:grayscale(.65)}
+  .wskin.lock b{color:var(--muted)}
   .wskin .th{display:block;width:72px;height:42px;margin:0 auto 5px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0d120e}
   .wskin .th svg{display:block;width:72px;height:42px}
   /* v2.7.0 改枪台配件卡 */
@@ -1072,6 +1082,40 @@ body{
 @media (display-mode: standalone){body{padding-top:env(safe-area-inset-top)}.pwa-tip{display:none!important}}
 body.pwa-ios-standalone{padding-top:env(safe-area-inset-top)}
 body{overscroll-behavior-y:contain}
+/* ===== v4.0.0 足球模式 ===== */
+.fb-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fb-mode{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel2);cursor:pointer;text-align:left;color:var(--txt);font-family:inherit}
+.fb-mode.on{border-color:var(--accent);background:var(--accent-soft)}
+.fb-mode b{display:block;font-size:14px;margin-bottom:4px}
+.fb-mode span{font-size:11px;color:var(--muted);line-height:1.45}
+.fb-dur{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.fb-dur button{padding:6px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.fb-dur button.on{background:var(--accent);color:#10140e;border-color:var(--accent)}
+.fb-stage{display:none}
+.fb-stage.on{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:200;background:#07120c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.fb-stage canvas{display:block;width:100%;height:100%}
+.fb-top{position:absolute;left:0;right:0;top:0;display:flex;gap:7px;align-items:flex-start;justify-content:space-between;padding:calc(7px + env(safe-area-inset-top)) 9px 0;pointer-events:none}
+.fb-score{display:flex;align-items:center;gap:8px;background:rgba(6,16,10,.88);border:1px solid var(--line);border-radius:10px;padding:5px 11px;color:#eaf3ea;font-weight:800;font-size:19px}
+.fb-score .t-blue{color:#6fc0ff}.fb-score .t-red{color:#ff7a66}.fb-score i{font-style:normal;color:var(--muted);font-size:15px}
+.fb-clock,.fb-ctrl{background:rgba(6,16,10,.88);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:#eaf3ea;font-weight:800;font-size:12px;line-height:1.2}
+.fb-clock small,.fb-ctrl small{display:block;color:#93a394;font-size:9.5px;font-weight:600;margin-bottom:2px}
+.fb-top .fb-act{pointer-events:auto;display:flex;gap:6px}
+.fb-top .mini-btn{min-height:38px;font-size:11px;padding:6px 10px;border-radius:9px}
+.fb-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 9px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+.fb-hint{background:rgba(6,16,10,.82);border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:11px;color:#d6e2d4;max-width:50vw;line-height:1.4}
+.fb-act-row{display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+.fb-act-row .mini-btn{min-height:46px;min-width:56px;padding:7px 11px;font-size:12px;border-radius:11px}
+.fb-act-row .mini-btn.go{background:var(--accent);color:#10140e;border-color:var(--accent);font-weight:800}
+.fb-toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:rgba(6,16,10,.92);border:1px solid var(--accent);color:var(--accent);border-radius:10px;padding:9px 18px;font-size:15px;font-weight:900;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:4}
+.fb-toast.on{opacity:1}
+.fb-over{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;background:rgba(4,10,6,.88);z-index:6}
+.fb-over .fb-res{font-size:33px;font-weight:900;letter-spacing:2px;text-align:center}
+.fb-over .fb-sub{font-size:13px;color:var(--muted);text-align:center}
+.fb-joy{position:absolute;width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);display:none;bottom:calc(82px + env(safe-area-inset-bottom));left:16px;touch-action:none}
+.fb-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.42)}
+.fb-stage.touch .fb-joy{display:block}
+.fb-stage.touch .fb-hint{display:none}
+@media(max-width:768px){.fb-mode-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1159,6 +1203,7 @@ body{overscroll-behavior-y:contain}
     <button class="tab" data-view="supply"><svg viewBox="0 0 24 24"><path d="M4 9.5h16v10.4H4z"/><path d="M4 9.5 12 3l8 6.5M9.5 19.9v-6.3h5v6.3"/></svg>补给站</button>
     <button class="tab" data-view="raid"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 1.6v4M12 18.4v4M1.6 12h4M18.4 12h4M12 8.6v6.8M8.6 12h6.8"/></svg>行动</button>
     <button class="tab" data-view="radio"><svg viewBox="0 0 24 24"><rect x="3.6" y="7.4" width="16.8" height="11.4" rx="1.6"/><path d="M8.6 7.4V5.2h6.8v2.2"/><path d="M3.6 12.4h16.8"/></svg>装备台</button>
+    <button class="tab" data-view="football"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m12 7.2 3.3 2.4-1.3 3.9H10l-1.3-3.9zM6.2 10.2 3.6 8.4M17.8 10.2l2.6-1.8M9.4 17l-1.6 3M14.6 17l1.6 3"/></svg>足球</button>
   </nav>
 
 <main class="wrap">
@@ -1466,12 +1511,55 @@ body{overscroll-behavior-y:contain}
       <div class="panel-title"><span class="bar"></span>行动统计</div>
       <div class="raid-stat-grid" id="raidStat"></div>
       <div class="raid-opt-row" id="raidOptRow"></div>
+      <div class="xfer-box" id="xferBox"></div>
     </div>
     <div class="panel">
       <div class="panel-title"><span class="bar"></span>行动须知</div>
       <div class="radio-tip">进场要交白金入场费。<b>阵亡惩罚</b>：阵亡时带进图的<b>枪和防弹衣都会当场掉落丢失</b>（自动退回 M9 手枪和战术背心），想再带就得回军火库重新采购；而<b>成功撤离或主动撤离只结算物资、装备能保住</b>，所以血少了就果断往绿色撤离点跑。焦土前线是无限复活模式，阵亡不掉装备。地图里散布物资箱，站上去会自动开箱；打死的敌人也会掉东西。把物资背到绿色「撤离点」站满 3 秒才算成功带走；阵亡或超时，这一趟的物资全部丢失。<b>蜂林谷的河道与攻击艇</b>：「蜂林谷」地图中间横着一条蓝色的「长弓溪」，<b>涉水移动会变慢</b>（大约七成速度），水面上有三座褐色木桥，走桥上不减速；溪边停着一艘<b>攻击艇</b>——走到艇旁按 E（手机端点右下角「上艇」）登艇，WASD 驾驶，艇只能在溪水里开、上不了岸；按住左键 / 空格发射<b>舰炮</b>，炮弹是<b>范围伤害</b>，一发就能轰掉一小片敌人，弹舱 6 发、打空按 R（或点「换弹」）装填。敌人打你时先掉艇的血，艇被打爆会把你掀进水里并掉一点血，所以别硬顶着火力往前冲；想下艇随时按 E。<b>钓鱼赚币（河边找老渔夫拿鱼竿）</b>：在「蜂林谷」沿着河道走，河岸边站着一位特殊 NPC「<b>老渔夫</b>」——走到他旁边按 E（手机点右下角「和 老渔夫 交谈」）聊两句，他会送你一根<b>鱼竿</b>（每个账号只需拿一次，永久有效）。有了鱼竿，站在<b>任何水边</b>——长弓溪的河边，或者<b>每张地图都有的小水塘</b>边——按 F 就能抛竿（手机点「钓 N 条」按钮）；鱼漂沉下去的那一瞬间<b>再按一次 F 提竿</b>，手慢了鱼就跑了。抛竿的时候<b>别走动、别开枪</b>，不然会惊跑鱼。钓上来的鱼会直接放进补给站的「<b>渔获鱼篓</b>」，不会因为阵亡丢失，去补给站点「一键卖光鱼篓」就能换成白金。鱼的档次跟着地图难度走：白坝哨站多是鲫鱼，机龙暴台容易上大青鱼、金鳞锦鲤（一条值 620）。每次行动最多钓 6 条。<b>刷卡房间</b>：每张地图有金色描边的上锁房间（白坝哨站 1 间、蜂林谷 2 间、蚕蚀旧城 3 间、囚矿区 3 间、机龙暴台 3 间、蚕蚀反应堆 3 间），门卡可以直接开（击倒敌人、开箱子有概率掉门卡）；没有门卡就在门口答对 5 道数学题应急解锁，答错的题自动录入错题本。房间可能是惊喜物资库，也可能是陷阱或伏兵。电脑端走到门口按 E 开门。<b>焦土前线</b>是占领模式：没有物资箱、没有刷卡房间，站到 A / B / C 三个蓝色据点圈里、把敌人清出圈外就能推进占领；占领一个据点 +40 白金，并且它就成了你的复活点——阵亡后 3 秒原地满血复活，无限次不结束，抢下全部 3 个据点即获胜（入场 180 白金）。出发前可以在上面选一个「搭档账号」，它会作为强力队友和你一起作战；还没有第二个账号的话，点「＋ 立即新建搭档账号」一键建一个就行。<b>战备技能</b>：去「装备台 · 战备技能树」用白金解锁技能节点——<b>主动技</b>装 G / C 槽、<b>大招</b>装 V 槽，进图后按对应键释放（手机点右下角三个技能按钮），放完进冷却；<b>被动节点</b>（好头 / 刀皮 / 蓄电池 / 精制钢铁 / 挖矿）解锁即永久生效、可以叠加，汇总成你的战备属性：生命上限、减伤、移速、击杀收益。<b>注意：现在战场难度 ×2</b>——所有敌人的血量和伤害都翻了一倍；<b>物价也 ×3</b>——武器、装具、战备、补给站和入场费全部是 3 倍价（<b>一万的白金典藏枪皮 / 刀皮和改枪台配件不涨价</b>），想买东西就得多在训练场答题赚白金。<b>两把新枪</b>：AA-12 连发散弹枪按住左键就能全自动连喷，一枪喷出六颗弹丸，贴脸最猛；M134 加特林弹链无限、<b>永不需要换弹</b>，射速拉满但单发伤害低、弹道偏散，适合中近距离一路压着打。<b>AWM「A 大」狙击枪</b>：栓动重狙，打中普通敌人<b>一枪一个</b>直接送走，但 <b>BOSS 打不死</b>——只会掉一大截血，拉栓慢，必须站稳了再瞄。<b>机龙暴台</b>是新增的顶级地图：发射场跑道开阔、掩体稀少、火力最猛，BOSS「枪火」盘踞在暴台控制中心，打倒它可拿 180 白金和 3 件稀缺物资，A 大在这里最好用。<b>蚕蚀反应堆 · 核辐射</b>是新增的地图：厂区地上铺着好几片发绿光的<b>核辐射区</b>——站进去会持续掉血，而且<b>护甲和减伤都挡不住</b>，只能绕开或者一口气冲过去；右上角小地图上也用绿圈标了位置；辐射圈里还额外埋着高价值物资箱，想拿就得进去扛几秒。厂区里有「反应堆控制室」「汽轮机房」「废料库」三间加锁房间，冷却水池也能钓鱼。<b>近战刀与武器外观</b>：军火库下面新加了「近战军械」和「武器外观」两块。近战刀进图后按 <b>1</b> 端枪、按 <b>2</b> 拔刀（手机点右下角「切刀 / 切枪」按钮，键盘 <b>Q</b> 也能快速切换）；<b>拔刀的那一刻，手里这把刀会被直接画在角色身上</b>，挥刀时还会扫出一道刀光。刀不用换弹、可以一直砍，但必须贴到敌人身边才够得着——开山砍刀一刀能去半管血，武士刀「鬼切」普通敌人一刀一个（BOSS 砍不死但吃满伤害），军用工兵铲扇形最宽、被围住时最好用；弹匣打空或者摸到敌人背后时，切刀比站着换弹划算。枪皮和刀皮买一次永久生效：装备哪款，进图后手里的枪和刀就是哪款涂装，点一下就能换。其中「花海」（只给 QBZ95-1）和「恶魔之眼」（只给 MP7）是孩子手绘的一万典藏专属皮，预览画的就是那把专属枪，不随黑市涨价；其余普通皮全枪全刀通用。<b>改枪台</b>在装备台：手电筒 / 前握把 / 枪托 / 激光指示器四类配件买一次永久生效——握把和激光让弹道更集中、枪托让射速更快、手电筒在黑夜模式里照得更远。<b>黑夜 · 断电城区</b>是新增夜战图：进场后整张图断电，视野只剩手电筒照出的那道扇形光，光随你转向、越远越暗；没装手电只有一支微弱基础手电，装了「战术手电筒」光束明显变远变亮，加「激光指示器」还能把光锥收窄照得更远。</div>
     </div>
   </section>
+  <section class="view" id="view-football">
+    <div class="panel">
+      <div class="panel-title"><span class="bar"></span>足球模式 · 白金国联赛<small>5 人制 · 含守门员</small></div>
+      <div class="fb-mode-grid">
+        <button class="fb-mode on" id="fbModeSolo" type="button"><b>⚽ 单人练习</b><span>你带蓝队，电脑带红队。按 Q / Tab 在 4 名队员和守门员之间来回切换。</span></button>
+        <button class="fb-mode" id="fbModeNet" type="button"><b>🌐 双人对战</b><span>各带一队：房主蓝队、队友红队。同一个 4 位房间码进同一场比赛。</span></button>
+      </div>
+      <div class="fb-dur" id="fbDur">比赛时长<button data-dur="120" type="button">2 分钟</button><button class="on" data-dur="180" type="button">3 分钟</button><button data-dur="300" type="button">5 分钟</button></div>
+      <div class="mp-box" id="fbNetBox" style="display:none">
+        <div class="mp-head"><b>双人对战 · 房间</b><span id="fbNetState">未连接</span></div>
+        <div id="fbNetLobby">
+          <div class="mp-row"><button class="mini-btn" id="btnFbHost" type="button">创建房间（我带蓝队）</button></div>
+          <div class="mp-row" style="margin-top:8px">
+            <input class="mp-code-in" id="fbCodeIn" maxlength="4" placeholder="房间码" autocomplete="off" autocapitalize="characters">
+            <button class="mini-btn ghost" id="btnFbJoin" type="button" style="flex:0 0 92px">加入</button>
+          </div>
+          <div class="mp-note">房主建房后把 <b>4 位房间码</b> 告诉对手；对手输码加入后，由<b>房主点「开球」</b>一起进场。房主蓝队先开球。</div>
+        </div>
+        <div class="mp-room" id="fbNetRoom" style="display:none">
+          <div class="mp-big-code" id="fbBigCode">----</div>
+          <div class="mp-peers" id="fbPeers"></div>
+          <div class="mp-row"><button class="mini-btn ghost" id="btnFbLeave" type="button" style="flex:0 0 110px">退出房间</button></div>
+        </div>
+      </div>
+      <button class="mini-btn" id="btnFbStart" style="width:100%;min-height:46px;font-size:14px">开球！</button>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span class="bar"></span>怎么玩<small>进攻 · 防守 · 切换</small></div>
+      <div class="radio-tip">
+        <b>电脑端</b>：<b>WASD</b> 跑动，<b>鼠标</b> 控制朝向，<b>空格 / 左键</b> 是智能键——自己带球就朝鼠标点踢（离球门远就是大脚长传），对手带球贴身就飞铲，脚下有散球就朝鼠标点解围；<b>F</b> 假动作晃开贴身防守（球不丢，还有一小段加速，1.1 秒冷却）；<b>右键 / J</b> 短传给队友，<b>Q 或 Tab</b> 在场上队员和守门员之间来回切换，<b>Esc</b> 暂停。<br>
+        <b>手机 / 平板</b>：左下角摇杆跑动，点球场右半边就是往那儿踢，右下角 <b>射门/铲球 / 假动作 / 传球 / 换人</b> 按钮；点球场右半边任意位置就是朝那里射门。<br>
+        <b>规则</b>：每队 4 名场上队员 + 1 名守门员，把球打进对方球门得 1 分；球出边线换对方发球，出底线由守方门将开球；门将只能守在自己禁区里，但你可以切换到他亲自扑救。<b>切换不丢球权，是当前控球的人继续带球</b>。时间到比分高的一方获胜。<br>
+        <b>踢球方向</b>：鼠标点哪里，球就往哪里踢——射门、解围都照着点击点走。<b>看球权</b>：脚下有白色光圈的是当前你控制的人；头顶有箭头的是你队伍里正控球的人。K 铲球会向前滑一段，贴身时断球成功率最高（1.4 秒冷却）。
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span class="bar"></span>联赛战绩</div>
+      <div class="stat-grid"><div class="stat"><b id="fbWin">0</b><span>胜场</span></div><div class="stat"><b id="fbDraw">0</b><span>平局</span></div><div class="stat"><b id="fbLose">0</b><span>负场</span></div><div class="stat"><b id="fbGoals">0</b><span>累计进球</span></div></div>
+      <div class="radio-tip">战绩存在本机浏览器里；单人练习和双人对战都算。</div>
+    </div>
+  </section>
+
   <div class="footnote">
     数据自动同步到你的资料库 · 也可点<a href="#" id="lnkBackup" style="color:var(--accent)">导出备份</a>
     · <a href="#" id="lnkClearDemo" style="color:var(--muted)">清空示例数据</a>
@@ -1533,6 +1621,28 @@ body{overscroll-behavior-y:contain}
     <div class="raid-over" id="raidOver" style="display:none"></div>
   </div>
 
+<div class="fb-stage" id="fbStage">
+  <canvas id="fbCanvas"></canvas>
+  <div class="fb-top">
+    <div class="fb-score"><span class="t-blue">蓝队</span><b id="fbScore">0 : 0</b><span class="t-red">红队</span></div>
+    <div class="fb-clock"><small>剩余</small><span id="fbClock">3:00</span></div>
+    <div class="fb-ctrl"><small>当前控制</small><span id="fbCtrlName">前锋</span></div>
+    <div class="fb-act"><button class="mini-btn ghost" id="btnFbPause" type="button">暂停</button></div>
+  </div>
+  <div class="fb-toast" id="fbToast"></div>
+  <div class="fb-bottom">
+    <div class="fb-hint" id="fbHint">WASD 跑动 · 点哪踢哪 · 空格/左键 射门·铲球 · F 假动作 · 右键传球 · Q 换人</div>
+    <div class="fb-act-row">
+        <button class="mini-btn" id="btnFbSwitch" type="button">换人 Q</button>
+        <button class="mini-btn" id="btnFbFeint" type="button">假动作 F</button>
+        <button class="mini-btn" id="btnFbPass" type="button">传球</button>
+        <button class="mini-btn go" id="btnFbShoot" type="button">射门/铲球</button>
+    </div>
+  </div>
+  <div class="fb-joy" id="fbJoy"><i></i></div>
+  <div class="fb-over" id="fbOver" style="display:none"></div>
+</div>
+
 <div class="play-lock" id="playLock" style="display:none"></div>
 <div class="play-lock" id="askLock" style="display:none;z-index:290"></div>
 <div class="play-lock" id="pinLock" style="display:none;z-index:300"></div>
@@ -1555,8 +1665,8 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '3.0.0';
-  var APP_DATE = '2026-12-12';
+  var APP_VER = '4.0.0';
+  var APP_DATE = '2026-12-19';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
   var LS_FORM = 'wb_mathdelta_form_v1';
@@ -1893,59 +2003,67 @@ body{overscroll-behavior-y:contain}
   }
 
   /* ================= 本地存储（按账号分槽） ================= */
+  function packLocal() {
+    return {
+      acct: curAcct(), profileRid: state.profileRid,
+      coin: state.coin, tickets: state.tickets, hintCredits: state.hintCredits,
+      combo: state.combo, bestCombo: state.bestCombo,
+      rightCount: state.rightCount, wrongCount: state.wrongCount,
+      todayCount: state.todayCount, todayDate: state.todayDate,
+      skin: state.skin, ownedSkins: state.ownedSkins, logs: state.logs,
+      skills: state.skills, eq: state.eq, opSkin: state.opSkin, hintDate: state.hintDate,
+      map: state.map, guns: state.guns, gun: state.gun,
+      armors: state.armors, armor: state.armor, sfx: state.sfx, assist: state.assist,
+      knives: state.knives, knife: state.knife,
+      gunSkins: state.gunSkins, gunSkin: state.gunSkin,
+      knifeSkins: state.knifeSkins, knifeSkin: state.knifeSkin,
+      atts: state.atts,
+      rod: state.rod, fish: state.fish,
+      raidStats: state.raidStats,
+      badges: state.badges,
+      wrongs: state.wrongs, loots: state.loots, seeded: state.seeded
+    };
+  }
   function saveLocal() {
     try {
-      var pack = {
-        acct: curAcct(), profileRid: state.profileRid,
-        coin: state.coin, tickets: state.tickets, hintCredits: state.hintCredits,
-        combo: state.combo, bestCombo: state.bestCombo,
-        rightCount: state.rightCount, wrongCount: state.wrongCount,
-        todayCount: state.todayCount, todayDate: state.todayDate,
-        skin: state.skin, ownedSkins: state.ownedSkins, logs: state.logs,
-        skills: state.skills, eq: state.eq, opSkin: state.opSkin, hintDate: state.hintDate,
-        map: state.map, guns: state.guns, gun: state.gun,
-        armors: state.armors, armor: state.armor, sfx: state.sfx, assist: state.assist,
-        knives: state.knives, knife: state.knife,
-        gunSkins: state.gunSkins, gunSkin: state.gunSkin,
-        knifeSkins: state.knifeSkins, knifeSkin: state.knifeSkin,
-        atts: state.atts,
-        rod: state.rod, fish: state.fish,
-        raidStats: state.raidStats,
-        badges: state.badges,
-        wrongs: state.wrongs, loots: state.loots, seeded: state.seeded
-      };
-      localStorage.setItem(lsKeyFor(curAcct()), JSON.stringify(pack));
+      localStorage.setItem(lsKeyFor(curAcct()), JSON.stringify(packLocal()));
     } catch (e) { /* 存储不可用时静默降级 */ }
+  }
+  /* 把一份存档包应用到当前 state —— 读本地存档 / 跨网址搬运都走这一个口子，避免两套字段逻辑跑偏。
+     opts.keepRid = true 时不接收包里的云端档案指针（搬运来的包属于另一个网址的云端记录） */
+  function applyPack(d, opts) {
+    if (!d || typeof d !== 'object') { return false; }
+    var keepRid = !!(opts && opts.keepRid);
+    state.coin = num(d.coin, state.coin);
+    state.tickets = num(d.tickets, state.tickets);
+    state.hintCredits = num(d.hintCredits, state.hintCredits);
+    state.combo = num(d.combo, 0);
+    state.bestCombo = num(d.bestCombo, 0);
+    state.rightCount = num(d.rightCount, 0);
+    state.wrongCount = num(d.wrongCount, 0);
+    state.todayCount = num(d.todayCount, 0);
+    state.todayDate = d.todayDate || '';
+    state.skin = d.skin || 'forest';
+    state.ownedSkins = d.ownedSkins && d.ownedSkins.length ? d.ownedSkins : ['forest'];
+    state.skills = d.skills && d.skills.length ? d.skills : ['knives', 'helmet'];
+    state.eq = d.eq && typeof d.eq === 'object' ? d.eq : { g: 'knives', c: '', v: '' };
+    if (!state.eq.g && !state.eq.c && !state.eq.v) { state.eq.g = 'knives'; }
+    state.opSkin = d.opSkin || 'standard';
+    state.hintDate = d.hintDate || '';
+    fixRaidState(d);
+    state.logs = d.logs || [];
+    state.wrongs = d.wrongs || [];
+    state.loots = d.loots || [];
+    state.seeded = !!d.seeded;
+    if (!keepRid) { state.profileRid = d.profileRid || ''; }
+    return true;
   }
   function loadLocal() {
     try {
       var raw = localStorage.getItem(lsKeyFor(curAcct()));
       if (!raw) { return false; }
       var d = JSON.parse(raw);
-      if (!d || typeof d !== 'object') { return false; }
-      state.coin = num(d.coin, state.coin);
-      state.tickets = num(d.tickets, state.tickets);
-      state.hintCredits = num(d.hintCredits, state.hintCredits);
-      state.combo = num(d.combo, 0);
-      state.bestCombo = num(d.bestCombo, 0);
-      state.rightCount = num(d.rightCount, 0);
-      state.wrongCount = num(d.wrongCount, 0);
-      state.todayCount = num(d.todayCount, 0);
-      state.todayDate = d.todayDate || '';
-      state.skin = d.skin || 'forest';
-      state.ownedSkins = d.ownedSkins && d.ownedSkins.length ? d.ownedSkins : ['forest'];
-      state.skills = d.skills && d.skills.length ? d.skills : ['knives', 'helmet'];
-      state.eq = d.eq && typeof d.eq === 'object' ? d.eq : { g: 'knives', c: '', v: '' };
-      if (!state.eq.g && !state.eq.c && !state.eq.v) { state.eq.g = 'knives'; }
-      state.opSkin = d.opSkin || 'standard';
-      state.hintDate = d.hintDate || '';
-      fixRaidState(d);
-      state.logs = d.logs || [];
-      state.wrongs = d.wrongs || [];
-      state.loots = d.loots || [];
-      state.seeded = !!d.seeded;
-      state.profileRid = d.profileRid || '';
-      return true;
+      return applyPack(d);
     } catch (e) { return false; }
   }
   function clearLocal() {
@@ -6770,8 +6888,46 @@ body{overscroll-behavior-y:contain}
   function curGun() { return gunById(state.gun); }
   function curArmor() { return armorById(state.armor); }
   function curKnife() { return knifeById(state.knife); }
-  function curGunSkin() { return gunSkinById(state.gunSkin); }
+  function curGunSkin() {
+    var sk = gunSkinById(state.gunSkin);
+    /* 绘制兜底：万一有哪条路让专属皮挂到了别的枪上，这里直接按原厂画 */
+    if (sk.forGun && sk.forGun !== state.gun) { return GUN_SKINS[0]; }
+    return sk;
+  }
   function curKnifeSkin() { return knifeSkinById(state.knifeSkin); }
+  /* ---- 专属枪皮绑定（v3.0.1）----
+     一万典藏皮（花海 / 恶魔之眼）只认它自己那把枪，不能套到别的枪上。
+     通用皮没有 forGun 字段，随便哪把枪都能用。 */
+  function gunSkinFits(sk) { return !sk || !sk.forGun || sk.forGun === state.gun; }
+  function gunSkinFitsId(id) { return gunSkinFits(gunSkinById(id)); }
+  /* 换枪时自动收拾：当前装的皮和新枪不匹配 → 回退原厂，并记住这把专属皮属于哪把枪，
+     等下次换回那把枪（且当前是原厂）时自动帮他装回去。记忆只在本次运行内，不写存档 */
+  var GUN_SKIN_MEM = {};
+  function noteGunSkinMem(id) {
+    var sk = gunSkinById(id);
+    if (sk && sk.forGun) { GUN_SKIN_MEM[sk.forGun] = sk.id; }
+  }
+  function fixGunSkinForGun() {
+    var sk = gunSkinById(state.gunSkin);
+    if (sk && sk.forGun && sk.forGun !== state.gun) {
+      GUN_SKIN_MEM[sk.forGun] = sk.id;
+      state.gunSkin = 'gs-std';
+      return { act: 'off', sk: sk };
+    }
+    /* 换到这把枪：手上是原厂、之前给它配过专属皮、且还拥有 → 自动装回去 */
+    var back = GUN_SKIN_MEM[state.gun];
+    if (state.gunSkin === 'gs-std' && back && state.gunSkins.indexOf(back) >= 0 && gunSkinFitsId(back)) {
+      state.gunSkin = back;
+      return { act: 'on', sk: gunSkinById(back) };
+    }
+    return null;
+  }
+  /* 换枪提示语：区分「卸下专属皮」和「装回专属皮」，别把话说反 */
+  function gunSkinChgTxt(chg) {
+    if (!chg) { return ''; }
+    if (chg.act === 'off') { return ' · 专属枪皮「' + chg.sk.name + '」已卸下（只适配 ' + gunById(chg.sk.forGun).code.split(' ')[0] + '）'; }
+    return ' · 枪皮已切回「' + chg.sk.name + '」';
+  }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function rlen(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return Math.sqrt(dx * dx + dy * dy); }
 
@@ -6981,11 +7137,17 @@ body{overscroll-behavior-y:contain}
   }
   /* 武器外观：枪皮 / 刀皮，买一次永久生效，全枪 / 全刀通用 */
   function buyGunSkin(sk) {
+    /* 专属皮只能用在它绑定的那把枪上：没装那把枪就不让买/装 */
+    if (sk.forGun && sk.forGun !== state.gun) {
+      toast('「' + sk.name + '」只适配 ' + gunById(sk.forGun).code + '，先把主武器换成它');
+      return;
+    }
     if (state.gunSkins.indexOf(sk.id) >= 0) { equipGunSkin(sk.id); return; }
     if (state.coin < sk.price) { toast('白金不足，还差 ' + (sk.price - state.coin) + ' 个'); return; }
     state.coin -= sk.price;
     state.gunSkins.push(sk.id);
     state.gunSkin = sk.id;
+    noteGunSkinMem(sk.id);
     addLog('采购枪皮「' + sk.name + '」');
     logExchange({ name: '枪皮 · ' + sk.name, cost: sk.price, id: 'gskin-' + sk.id });
     queueSync();
@@ -6994,7 +7156,13 @@ body{overscroll-behavior-y:contain}
   }
   function equipGunSkin(id) {
     if (state.gunSkins.indexOf(id) < 0) { toast('还没买这款枪皮，先在外观里采购'); return; }
+    var sk0 = gunSkinById(id);
+    if (sk0.forGun && sk0.forGun !== state.gun) {
+      toast('「' + sk0.name + '」只适配 ' + gunById(sk0.forGun).code + '，当前拿的是 ' + gunById(state.gun).code);
+      return;
+    }
     state.gunSkin = id;
+    noteGunSkinMem(id);
     queueSync();
     refreshAll();
     toast('枪皮已切换：' + gunSkinById(id).name);
@@ -7026,18 +7194,19 @@ body{overscroll-behavior-y:contain}
     }
     state.coin -= g.price;
     state.guns.push(g.id);
-    state.gun = g.id;
+    var gsChg1 = (function () { state.gun = g.id; return fixGunSkinForGun(); })();
     addLog('采购武器「' + g.code + '」入库并列装');
     logExchange({ name: '武器 · ' + g.code, cost: g.price, id: 'gun-' + g.id });
     queueSync();
     refreshAll();
-    toast('「' + g.code + '」已入库并列装');
+    toast('「' + g.code + '」已入库并列装' + gunSkinChgTxt(gsChg1));
   }
   function equipGun(id) {
     state.gun = id;
+    var gsChg = fixGunSkinForGun();
     queueSync();
     refreshAll();
-    toast('已列装 ' + gunById(id).code);
+    toast('已列装 ' + gunById(id).code + gunSkinChgTxt(gsChg));
   }
   function buyArmor(a) {
     if (hasArmor(a.id)) { equipArmor(a.id); return; }
@@ -7072,6 +7241,127 @@ body{overscroll-behavior-y:contain}
     refreshAll();
     toast(state.assist ? '瞄准辅助已开启（自动吸附附近敌人）' : '瞄准辅助已关闭，纯手动瞄准');
   }
+  /* ================= 存档搬运（跨网址一次性迁移） =================
+     资料库分享页在平台 iframe 里、zy 站是独立来源，两边 localStorage 天然不通，
+     本机也没法从外部写对方域的存储。所以用自己服务器做一次性的「信箱」：
+       A 端「导出」把当前存档打包上传 → 拿到 4 位码
+       B 端「导入」凭码取走 → 取走即销毁，10 分钟过期
+     只搬一次，之后两边各玩各的。 */
+  var XFER_API = 'https://zy.unclecai.cn/api/xfer';
+  var xferCode = '', xferAsk = '', xferBusy = false, xferMsgTxt = '';
+
+  function xferSay(msg) { xferMsgTxt = msg; setText('xferMsg', msg); }
+
+  function xferExport() {
+    if (xferBusy) { return; }
+    if (String(location.protocol) === 'file:') { xferSay('本地文件方式打开时无法搬运，请在网址上操作'); return; }
+    xferBusy = true;
+    xferSay('正在上传当前存档…');
+    var body = JSON.stringify({
+      pack: packLocal(), coin: state.coin, acct: curAcct(),
+      from: String(location.host || ''), at: Date.now()
+    });
+    window.fetch(XFER_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body
+    }).then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.code) { throw new Error('nocode'); }
+        xferCode = String(j.code).toUpperCase();
+        xferAsk = '';
+        renderXfer();
+        xferSay('上传成功！把这个码记下来，到 zy 那边点「导入」填进去（10 分钟内有效，用一次就作废）');
+        toast('搬运码：' + xferCode + '（到另一个网址导入）');
+      })
+      .catch(function () {
+        xferSay('上传失败：请检查网络后重试（白金 ' + state.coin + ' 不会受影响）');
+      })
+      .then(function () { xferBusy = false; });
+  }
+
+  function xferImport() {
+    if (xferBusy) { return; }
+    var inp = byId('xferIn');
+    var code = String((inp && inp.value) || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+    if (code.length !== 4) { xferSay('请填满 4 位搬运码'); return; }
+    if (xferAsk !== code) {
+      /* 二次确认：覆盖存档是不可逆操作，别让孩子手滑点掉 */
+      xferAsk = code;
+      renderXfer();
+      var i2 = byId('xferIn'); if (i2) { i2.value = code; }
+      xferSay('再点一次「确认导入」：会用码里的存档覆盖当前账号（白金 ' + state.coin + ' → 对方存档）');
+      return;
+    }
+    xferBusy = true;
+    xferSay('正在取回存档…');
+    window.fetch(XFER_API + '/' + code, { method: 'GET' })
+      .then(function (r) {
+        if (r.status === 404) { throw new Error('expired'); }
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || !j.pack) { throw new Error('empty'); }
+        var oldCoin = state.coin;
+        /* keepRid：搬运来的包属于另一个网址的云端记录，不能把档案指针也带过来 */
+        applyPack(j.pack, { keepRid: true });
+        xferCode = ''; xferAsk = '';
+        queueSync();
+        refreshAll();
+        renderChrome();
+        renderXfer();
+        xferSay('搬运完成：白金 ' + oldCoin + ' → ' + state.coin + '，进度已同步（本码已作废）');
+        toast('存档搬运完成：白金 ' + state.coin);
+      })
+      .catch(function (e) {
+        if (String(e && e.message) === 'expired') { xferSay('这个码无效或已用过（有效期 10 分钟），请回原网址重新导出'); }
+        else { xferSay('取回失败：请检查网络后重试'); }
+      })
+      .then(function () { xferBusy = false; });
+  }
+
+  function renderXfer() {
+    var box = byId('xferBox');
+    if (!box) { return; }
+    /* 重渲染时保留用户已经输入的码，别一边打字一边被刷掉 */
+    var prev = '';
+    var pin = byId('xferIn');
+    if (pin) { prev = pin.value || ''; }
+    clearNode(box);
+    box.appendChild(make('p', 'xt', '换网址玩？这里可以把这份存档<一次性>搬到另一个网址（' +
+      (String(location.host || '').indexOf('unclecai') >= 0 ? '资料库分享页' : 'zy.unclecai.cn') +
+      '）。白金、错题、技能、皮肤、配件会一起过去；搬完两边各玩各的。'));
+    if (xferCode) {
+      box.appendChild(make('span', 'xfer-code', xferCode));
+      var bc = make('button', 'mini-btn', '重新生成');
+      bc.type = 'button';
+      bc.onclick = function () { xferCode = ''; xferAsk = ''; renderXfer(); xferSay('可以重新导出了一份新码'); };
+      box.appendChild(bc);
+    } else {
+      var be = make('button', 'mini-btn', '导出：生成搬运码');
+      be.type = 'button';
+      be.onclick = xferExport;
+      box.appendChild(be);
+    }
+    var inp = make('input');
+    inp.id = 'xferIn';
+    inp.type = 'text';
+    inp.maxLength = 4;
+    inp.placeholder = '4 位码';
+    inp.autocomplete = 'off';
+    inp.inputMode = 'text';
+    if (xferAsk) { inp.value = xferAsk; } else if (prev) { inp.value = prev; }
+    box.appendChild(inp);
+    var bi = make('button', 'mini-btn' + (xferAsk ? '' : ' ghost'), xferAsk ? '确认导入（会覆盖）' : '导入：用码取回');
+    bi.type = 'button';
+    bi.onclick = xferImport;
+    box.appendChild(bi);
+    var msg = make('span', 'xt');
+    msg.id = 'xferMsg';
+    msg.textContent = xferMsgTxt;
+    box.appendChild(msg);
+  }
+
   function selectRaidMap(id) {
     state.map = id;
     queueSync();
@@ -7427,13 +7717,21 @@ body{overscroll-behavior-y:contain}
   function wskinCard(sk, kind) {
     var owned = kind === 'gun' ? (state.gunSkins.indexOf(sk.id) >= 0) : (state.knifeSkins.indexOf(sk.id) >= 0);
     var using = kind === 'gun' ? (state.gunSkin === sk.id) : (state.knifeSkin === sk.id);
-    var b = make('button', 'wskin' + (using ? ' on' : ''));
+    /* 专属枪皮 + 当前主武器不是它那把枪 → 锁定，不能买也不能装 */
+    var needGun = (kind === 'gun' && sk.forGun && sk.forGun !== state.gun) ? gunById(sk.forGun) : null;
+    var locked = !!needGun;
+    var b = make('button', 'wskin' + (using ? ' on' : '') + (locked ? ' lock' : ''));
     b.type = 'button';
     var th = make('div', 'th');
     th.appendChild(kind === 'gun' ? gunSkinThumb(sk, 72, 42) : knifeSkinThumb(sk, 72, 42));
     b.appendChild(th);
-    b.appendChild(make('span', '', sk.name + (sk.forGun ? (' · 限 ' + gunById(sk.forGun).code.split(' ')[0]) : '')));
-    b.appendChild(make('b', '', using ? '使用中' : (owned ? '点击装备' : (sk.price + ' 白金'))));
+    /* 锁定态只显示皮的名字（枪名已经在下面那行「先换 XXX」里说了，避免重复折行）；
+       名字里本来就带枪型的（花海 · QBZ95-1）不再重复标「限 XXX」 */
+    var gn = sk.forGun ? gunById(sk.forGun).code.split(' ')[0] : '';
+    var spanTxt = locked ? sk.name.replace(/\s*·.*$/, '')
+      : ((gn && sk.name.indexOf(gn) < 0) ? (sk.name + ' · 限 ' + gn) : sk.name);
+    b.appendChild(make('span', '', spanTxt));
+    b.appendChild(make('b', '', locked ? ('先换 ' + needGun.code.split(' ')[0]) : (using ? '使用中' : (owned ? '点击装备' : (sk.price + ' 白金')))));
     b.onclick = function () {
       if (kind === 'gun') { buyGunSkin(sk); } else { buyKnifeSkin(sk); }
     };
@@ -7621,6 +7919,7 @@ body{overscroll-behavior-y:contain}
       ba.onclick = toggleAssist;
       row.appendChild(ba);
     }
+    renderXfer();
   }
   function renderRaidMate() {
     var box = byId('raidMate');
@@ -8939,7 +9238,7 @@ body{overscroll-behavior-y:contain}
     if (g && g.id !== 'm9') {
       i = state.guns.indexOf(g.id);
       if (i >= 0) { state.guns.splice(i, 1); }
-      if (state.gun === g.id) { state.gun = 'm9'; }
+      if (state.gun === g.id) { state.gun = 'm9'; fixGunSkinForGun(); }
       lost.push('枪 · ' + g.code);
     }
     if (a && a.id !== 'none') {
@@ -13255,6 +13554,8 @@ body{overscroll-behavior-y:contain}
     if (state.gunSkins.indexOf('gs-std') < 0) { state.gunSkins.unshift('gs-std'); }
     state.gunSkin = gunSkinById(d.gunSkin || 'gs-std').id;
     if (state.gunSkins.indexOf(state.gunSkin) < 0) { state.gunSkin = 'gs-std'; }
+    /* 老存档可能存着「跟当前枪不匹配的专属皮」（以前没做绑定），读档时纠正回原厂 */
+    if (!gunSkinFitsId(state.gunSkin)) { state.gunSkin = 'gs-std'; }
     state.knifeSkins = (d.knifeSkins && d.knifeSkins.length) ? d.knifeSkins.slice(0) : ['ks-std'];
     if (state.knifeSkins.indexOf('ks-std') < 0) { state.knifeSkins.unshift('ks-std'); }
     state.knifeSkin = knifeSkinById(d.knifeSkin || 'ks-std').id;
@@ -13360,6 +13661,8 @@ body{overscroll-behavior-y:contain}
     document.addEventListener('keyup', function (e) { raidKey(e, false); }, false);
     /* 联机大厅：创建 / 加入 / 退出房间的按钮绑定 */
     mpBind();
+    /* 足球模式：大厅 / 玩法 / 联机按钮绑定 */
+    fbBind();
     /* 切走窗口时浏览器不会补发 keyup：不清键就会一直朝原来的方向飘，
        还和反向键互相抵消 —— 表现就是「A / D 突然动不了」 */
     window.addEventListener('blur', function () { raidClearKeys(); Raid.mdown = false; }, false);
@@ -13616,7 +13919,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 视图切换 ================= */
   function switchView(name) {
-    var views = ['home', 'train', 'badge', 'wrong', 'supply', 'raid', 'radio'], i;
+    var views = ['home', 'train', 'badge', 'wrong', 'supply', 'raid', 'radio', 'football'], i;
     for (i = 0; i < views.length; i++) {
       var sec = byId('view-' + views[i]);
       if (sec) { sec.className = 'view' + (views[i] === name ? ' on' : ''); }
@@ -13633,6 +13936,7 @@ body{overscroll-behavior-y:contain}
     if (name === 'supply') { renderSupply(); }
     if (name === 'raid') { renderRaid(); }
     if (name === 'badge') { renderBadge(); }
+    if (name === 'football') { fbLobby(); }
     if (window.scrollTo) { window.scrollTo(0, 0); }
   }
 
@@ -13912,6 +14216,962 @@ body{overscroll-behavior-y:contain}
         refreshAll();
       });
   }
+  /* ================= v4.0.0 足球模式（5 人制 / 含守门员 / 双人联机对战） =================
+     世界坐标 1400×900，蓝队从左到右进攻。房主权威跑完整模拟，队友只发输入、收快照。
+     所有状态集中在 Fb / FbN，和枪战 Raid / Mp 完全隔离，互不干扰。 */
+  var FB_W = 1400, FB_H = 900, FB_GY0 = 348, FB_GY1 = 552;
+  var FB_ROLE = ['门将', '后卫', '后卫', '中场', '前锋'];
+  var FB_SPD = [182, 210, 210, 232, 242];
+  var Fb = {
+    on: false, over: false, paused: false, net: false, role: '', mode: 'solo', dur: 180,
+    W: FB_W, H: FB_H, t: 180, score: [0, 0], ps: [], ctrl: [3, 8],
+    ball: { x: FB_W / 2, y: FB_H / 2, vx: 0, vy: 0, z: 0, vz: 0, owner: -1, last: -1, noPick: -1, noPickT: 0 },
+    keys: {}, mx: FB_W / 2, my: FB_H / 2, mdown: false, rdown: false,
+    joy: { on: false, id: -1, x: 0, y: 0, ox: 0, oy: 0 },
+    goalT: 0, goalBy: -1, toastT: 0, tip: '', fx: [],
+    cvs: null, ctx: null, dpr: 1, cw: 0, ch: 0, scale: 1, ox: 0, oy: 0,
+    raf: 0, last: 0, touch: false, hasAim: false, actQ: 0, actK: 0, actP: 0, actS: 0, actF: 0
+  };
+  var FbN = {
+    ws: null, connected: false, code: '', role: '', peer: false, peerName: '', err: '',
+    peerInput: null, peerInAt: 0, lastSnap: 0, lastIn: 0, swCd: 0
+  };
+  var FB_STAT_KEY = 'wb_mathops_fb_v1';
+  var fbStat = { win: 0, draw: 0, lose: 0, goal: 0 };
+  function fbLoadStat() {
+    try {
+      var s = JSON.parse(localStorage.getItem(FB_STAT_KEY) || 'null');
+      if (s && typeof s === 'object') {
+        fbStat.win = Math.max(0, Number(s.win) || 0); fbStat.draw = Math.max(0, Number(s.draw) || 0);
+        fbStat.lose = Math.max(0, Number(s.lose) || 0); fbStat.goal = Math.max(0, Number(s.goal) || 0);
+      }
+    } catch (e) { }
+  }
+  function fbSaveStat() { try { localStorage.setItem(FB_STAT_KEY, JSON.stringify(fbStat)); } catch (e) { } }
+  function fbRenderStat() {
+    setText('fbWin', fbStat.win); setText('fbDraw', fbStat.draw);
+    setText('fbLose', fbStat.lose); setText('fbGoals', fbStat.goal);
+  }
+  function fbClamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function fbDist(a, b) { return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
+
+  function fbMakePlayers() {
+    var a = [], i;
+    function mk(team, no, x, y) {
+      return { team: team, no: no, role: FB_ROLE[no], name: FB_ROLE[no], x: x, y: y, bx: x, by: y,
+        ang: team === 0 ? 0 : Math.PI, spd: FB_SPD[no], cd: 0, vx: 0, vy: 0,
+        feintCd: 0, feintT: 0, stun: 0, tackleCd: 0, tackleT: 0, step: Math.random() * 6 };
+    }
+    a.push(mk(0, 0, 78, 450), mk(0, 1, 280, 286), mk(0, 2, 280, 614), mk(0, 3, 520, 450), mk(0, 4, 710, 450));
+    a.push(mk(1, 0, FB_W - 78, 450), mk(1, 1, FB_W - 280, 286), mk(1, 2, FB_W - 280, 614),
+      mk(1, 3, FB_W - 520, 450), mk(1, 4, FB_W - 710, 450));
+    for (i = 0; i < a.length; i++) { a[i].i = i; }
+    return a;
+  }
+  function fbResetKickoff(team) {
+    Fb.ps = fbMakePlayers();
+    Fb.ctrl = [3, 8];
+    Fb.ball.x = FB_W / 2; Fb.ball.y = FB_H / 2;
+    Fb.ball.vx = 0; Fb.ball.vy = 0; Fb.ball.z = 0; Fb.ball.vz = 0;
+    Fb.ball.owner = -1; Fb.ball.last = -1; Fb.ball.noPick = -1; Fb.ball.noPickT = 0;
+    Fb.goalT = team === -1 ? 0 : 1.4; Fb.goalBy = team;
+    Fb.fx = [];
+  }
+  function fbSay(msg, dur) {
+    var el, t;
+    Fb.tip = msg; Fb.toastT = dur || 1.8;
+    el = byId('fbToast'); if (!el) { return; }
+    el.textContent = msg; el.className = 'fb-toast on';
+    t = Fb.toastT;
+  }
+  function fbKick(pl, power, ang, lift) {
+    var b = Fb.ball;
+    b.owner = -1; b.last = pl.team;
+    b.x = pl.x + Math.cos(ang) * 21; b.y = pl.y + Math.sin(ang) * 21;
+    b.vx = Math.cos(ang) * power; b.vy = Math.sin(ang) * power;
+    b.z = lift ? 3 : 0; b.vz = lift ? 165 : 0;
+    b.noPick = pl.i; b.noPickT = 0.22;
+    pl.cd = 0.32;
+    sfx('enemy');
+  }
+  function fbPass(pl) {
+    var mates = [], i, m, best = null, score;
+    for (i = 0; i < Fb.ps.length; i++) {
+      m = Fb.ps[i];
+      if (m.team !== pl.team || m === pl || m.no === 0) { continue; }
+      score = (pl.team === 0 ? (m.x - pl.x) : (pl.x - m.x)) - fbDist(pl, m) * 0.35;
+      mates.push({ m: m, s: score });
+    }
+    mates.sort(function (a, b) { return b.s - a.s; });
+    best = mates.length ? mates[0].m : null;
+    if (!best) { fbKick(pl, 620, pl.ang); return; }
+    var d = fbDist(pl, best), ang = Math.atan2(best.y - pl.y, best.x - pl.x);
+    fbKick(pl, fbClamp(d / 0.55, 380, 820), ang);
+    Fb.fx.push({ k: 'pass', x: best.x, y: best.y, t: 0.9 });
+  }
+  function fbSteal(pl, target) {
+    if (!target || target.cd > 0 || pl.cd > 0) { return false; }
+    var a = Math.atan2(target.y - pl.y, target.x - pl.x);
+    var da = Math.abs(Math.atan2(Math.sin(a - pl.ang), Math.cos(a - pl.ang)));
+    var chance = 0.58 - da * 0.22;
+    if (Math.random() < chance) {
+      var b = Fb.ball;
+      b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0;
+      target.cd = 0.85; pl.cd = 0.18;
+      Fb.fx.push({ k: 'steal', x: pl.x, y: pl.y, t: 0.6 });
+      sfx('pick');
+      return true;
+    }
+    pl.cd = 0.42;
+    return false;
+  }
+  /* 踢球方向：永远朝鼠标点（或手机最后触摸点）；没有有效点时用球员朝向兜底 */
+  function fbAimAng(pl) {
+    if (Fb.hasAim) {
+      var dx = Fb.mx - pl.x, dy = Fb.my - pl.y;
+      if (dx * dx + dy * dy > 64) { return Math.atan2(dy, dx); }
+    }
+    return pl.ang;
+  }
+  /* 铲球：朝鼠标点飞铲，滑行中对贴身持球者高概率断球，CD 1.4 秒 */
+  function fbTackle(pl) {
+    if (pl.tackleCd > 0 || pl.tackleT > 0) { return; }
+    pl.tackleCd = 1.4;
+    pl.tackleT = 0.34;
+    pl.ang = fbAimAng(pl);
+    Fb.fx.push({ k: 'tackle', x: pl.x, y: pl.y, t: 0.45 });
+    sfx('slash');
+    var b = Fb.ball, i, q, d;
+    for (i = 0; i < Fb.ps.length; i++) {
+      q = Fb.ps[i];
+      if (q.team === pl.team || b.owner !== i) { continue; }
+      d = fbDist(pl, q);
+      if (d < 96 && Math.random() < 0.78 - d * 0.0022) {
+        b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0;
+        q.cd = 0.9; q.stun = 0.5;
+        fbSay('铲球断下来了！', 1);
+        sfx('pick');
+        return;
+      }
+    }
+    fbSay('铲球！', 0.7);
+  }
+  function fbAct(pl, kind) {
+    if (!pl || Fb.over || Fb.goalT > 0) { return; }
+    var b = Fb.ball;
+    if (kind === 'shoot') {
+      if (b.owner === pl.i) {
+        var gx = pl.team === 0 ? FB_W : 0;
+        var dist = Math.abs(gx - pl.x);
+        var ang = pl.ang;
+        fbKick(pl, dist < 460 ? 960 : 800, ang, dist < 620);
+      } else if (fbDist(pl, b) < 58) {
+        fbKick(pl, 720, pl.ang, false);
+      }
+    } else if (kind === 'pass') {
+      if (b.owner === pl.i) { fbPass(pl); }
+    } else if (kind === 'tackle') {
+      fbTackle(pl);
+    } else if (kind === 'smart') {
+      /* 空格 / 左键一键：自己带球就朝鼠标点踢；对手带球贴身就铲球；脚下有散球就朝鼠标点解围 */
+      var aim = fbAimAng(pl);
+      if (b.owner === pl.i) {
+        var gx = pl.team === 0 ? FB_W : 0;
+        var dist = Math.abs(gx - pl.x);
+        fbKick(pl, dist < 460 ? 960 : 800, aim, dist < 620);
+      } else if (b.owner >= 0 && Fb.ps[b.owner].team !== pl.team && fbDist(pl, Fb.ps[b.owner]) < 84) {
+        fbTackle(pl);
+      } else if (b.owner < 0 && fbDist(pl, b) < 58) {
+        fbKick(pl, 720, aim, false);
+      } else {
+        fbSay('还没碰到球', 0.7);
+      }
+    } else if (kind === 'feint') {
+      /* F 假动作：原地做一次假射，把贴身防守者晃开一点、并给自己一小段加速。
+         球始终在脚下，CD 1.1 秒，不能连按刷。 */
+      if (b.owner !== pl.i || pl.feintCd > 0) { return; }
+      pl.feintCd = 1.1;
+      pl.feintT = 0.55;
+      var i, q, d;
+      for (i = 0; i < Fb.ps.length; i++) {
+        q = Fb.ps[i];
+        if (q.team === pl.team) { continue; }
+        d = fbDist(pl, q);
+        if (d < 92) {
+          q.stun = 0.85;
+          var a = Math.atan2(q.y - pl.y, q.x - pl.x);
+          fbMove(q, Math.cos(a) * 26, Math.sin(a) * 26);
+          q.cd = Math.max(q.cd, 0.4);
+        }
+      }
+      Fb.fx.push({ k: 'feint', x: pl.x, y: pl.y, t: 0.6 });
+      sfx('slash');
+      fbSay('假动作！晃开防守', 0.9);
+    }
+  }
+  function fbSwitch(team) {
+    var base = team === 0 ? 0 : 5, cur = Fb.ctrl[team] - base;
+    Fb.ctrl[team] = base + ((cur + 1) % 5);
+    if (Fb.net && Fb.role === 'guest' && team === 1) { /* 本地即时反馈，房主快照随后校正 */ }
+    fbSay('切换到 ' + Fb.ps[Fb.ctrl[team]].name, 0.9);
+  }
+  function fbMove(pl, dx, dy) {
+    var nx = fbClamp(pl.x + dx, 18, FB_W - 18), ny = fbClamp(pl.y + dy, 18, FB_H - 18);
+    if (pl.no === 0) {
+      nx = pl.team === 0 ? fbClamp(nx, 24, 190) : fbClamp(nx, FB_W - 190, FB_W - 24);
+      ny = fbClamp(ny, 322, 578);
+    }
+    pl.vx = (nx - pl.x); pl.vy = (ny - pl.y);
+    pl.x = nx; pl.y = ny;
+  }
+  function fbClosestTeam(team, x, y) {
+    var best = null, bd = 1e9, i, p, d;
+    for (i = 0; i < Fb.ps.length; i++) {
+      p = Fb.ps[i]; if (p.team !== team) { continue; }
+      d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
+      if (d < bd) { bd = d; best = p; }
+    }
+    return best;
+  }
+  function fbPressured(pl) {
+    var i, p, d;
+    for (i = 0; i < Fb.ps.length; i++) {
+      p = Fb.ps[i]; if (p.team === pl.team) { continue; }
+      d = fbDist(pl, p); if (d < 78) { return p; }
+    }
+    return null;
+  }
+  function fbAi(pl, dt) {
+    var b = Fb.ball, team = pl.team, atk = team === 0 ? 1 : -1;
+    var goalX = team === 0 ? FB_W : 0, ownX = team === 0 ? 0 : FB_W;
+    var owner = b.owner >= 0 ? Fb.ps[b.owner] : null;
+    var ownTeam = owner ? owner.team : -1;
+    var tx, ty, d, chase;
+    pl.cd = Math.max(0, pl.cd - dt);
+    pl.feintCd = Math.max(0, (pl.feintCd || 0) - dt);
+    pl.feintT = Math.max(0, (pl.feintT || 0) - dt);
+    if ((pl.stun || 0) > 0) { pl.stun = Math.max(0, pl.stun - dt); return; }
+    if (pl.no === 0) {
+      tx = team === 0 ? 82 : FB_W - 82;
+      ty = fbClamp(b.y, 350, 550);
+      if (Math.abs(b.x - ownX) < 290 && b.z < 40) {
+        tx = team === 0 ? fbClamp(b.x + 46, 26, 170) : fbClamp(b.x - 46, FB_W - 170, FB_W - 26);
+      }
+      if (owner === pl) { fbKick(pl, 660, atk > 0 ? -0.12 : Math.PI + 0.12); }
+    } else if (owner === pl) {
+      tx = goalX - atk * 60;
+      ty = fbClamp(450 + (pl.no - 2) * 28, 130, FB_H - 130);
+      d = Math.abs(goalX - pl.x);
+      if (d < 470 && Math.abs(pl.y - 450) < 190) {
+        fbKick(pl, 980, Math.atan2(450 - pl.y, goalX - pl.x), true);
+      } else if (fbPressured(pl) && pl.cd <= 0) {
+        fbPass(pl);
+      }
+    } else if (ownTeam === team) {
+      tx = fbClamp((owner ? owner.x : FB_W / 2) + atk * (120 + pl.no * 34), 70, FB_W - 70);
+      ty = fbClamp(120 + pl.no * 158 + (pl.i % 2 ? 54 : 0), 90, FB_H - 90);
+    } else {
+      chase = fbClosestTeam(team, b.x, b.y);
+      if (chase === pl) { tx = b.x; ty = b.y; }
+      else {
+        tx = fbClamp(b.x - atk * 120 + (pl.no - 2) * 26, 70, FB_W - 70);
+        ty = fbClamp(126 + pl.no * 152, 80, FB_H - 80);
+      }
+      if (owner && owner.team !== team && fbDist(pl, owner) < 56 && pl.cd <= 0 && Math.random() < dt * 2.4) {
+        fbSteal(pl, owner);
+      }
+    }
+    var dx = tx - pl.x, dy = ty - pl.y, len = Math.sqrt(dx * dx + dy * dy);
+    if (len > 8) {
+      var sp = pl.spd * (pl.no === 0 && Math.abs(b.x - ownX) < 260 ? 1.08 : 1);
+      fbMove(pl, dx / len * sp * dt, dy / len * sp * dt);
+      pl.ang = Math.atan2(dy, dx);
+    }
+  }
+  function fbInputVec() {
+    var k = Fb.keys, x = 0, y = 0;
+    if (k.a || k.A || k.ArrowLeft) { x -= 1; }
+    if (k.d || k.D || k.ArrowRight) { x += 1; }
+    if (k.w || k.W || k.ArrowUp) { y -= 1; }
+    if (k.s || k.S || k.ArrowDown) { y += 1; }
+    if (Fb.joy.on && (Math.abs(Fb.joy.x) > 0.16 || Math.abs(Fb.joy.y) > 0.16)) { x = Fb.joy.x; y = Fb.joy.y; }
+    var l = Math.sqrt(x * x + y * y);
+    if (l > 1) { x /= l; y /= l; }
+    return { x: x, y: y };
+  }
+  function fbHumanStep(dt) {
+    var pl = Fb.ps[Fb.ctrl[0]], v = fbInputVec();
+    pl.cd = Math.max(0, pl.cd - dt);
+    pl.feintCd = Math.max(0, (pl.feintCd || 0) - dt);
+    pl.feintT = Math.max(0, (pl.feintT || 0) - dt);
+    pl.tackleCd = Math.max(0, (pl.tackleCd || 0) - dt);
+    if (pl.tackleT > 0) {
+      pl.tackleT = Math.max(0, pl.tackleT - dt);
+      fbMove(pl, Math.cos(pl.ang) * 300 * dt, Math.sin(pl.ang) * 300 * dt);
+    }
+    if (v.x || v.y) {
+      var boost = pl.tackleT > 0 ? 0.4 : (pl.feintT > 0 ? 1.55 : 1);
+      fbMove(pl, v.x * pl.spd * boost * dt, v.y * pl.spd * boost * dt);
+    }
+    if (!Fb.touch) {
+      var dx = Fb.mx - pl.x, dy = Fb.my - pl.y;
+      if (dx * dx + dy * dy > 100) { pl.ang = Math.atan2(dy, dx); }
+    } else if (v.x || v.y) {
+      pl.ang = Math.atan2(v.y, v.x);
+    }
+    if (Fb.actQ) { fbSwitch(0); Fb.actQ = 0; }
+    if (Fb.actK) { fbAct(Fb.ps[Fb.ctrl[0]], 'tackle'); Fb.actK = 0; }
+    if (Fb.actP) { fbAct(Fb.ps[Fb.ctrl[0]], 'pass'); Fb.actP = 0; }
+    if (Fb.actF) { fbAct(Fb.ps[Fb.ctrl[0]], 'feint'); Fb.actF = 0; }
+    if (Fb.actS || Fb.mdown) { fbAct(Fb.ps[Fb.ctrl[0]], 'smart'); Fb.actS = 0; }
+  }
+  function fbPeerStep(dt) {
+    var inp = FbN.peerInput;
+    if (!inp || Date.now() - FbN.peerInAt > 1200) { inp = null; }
+    var pl;
+    if (inp) {
+      if (inp.sw && FbN.swCd <= 0) { fbSwitch(1); FbN.swCd = 0.28; }
+      FbN.swCd = Math.max(0, FbN.swCd - dt);
+      pl = Fb.ps[Fb.ctrl[1]];
+      pl.cd = Math.max(0, pl.cd - dt);
+      pl.feintCd = Math.max(0, (pl.feintCd || 0) - dt);
+      pl.feintT = Math.max(0, (pl.feintT || 0) - dt);
+      pl.tackleCd = Math.max(0, (pl.tackleCd || 0) - dt);
+      pl.ang = inp.a;
+      if (pl.tackleT > 0) {
+        pl.tackleT = Math.max(0, pl.tackleT - dt);
+        fbMove(pl, Math.cos(pl.ang) * 300 * dt, Math.sin(pl.ang) * 300 * dt);
+      }
+      if (inp.mx || inp.my) {
+        var pboost = pl.tackleT > 0 ? 0.4 : (pl.feintT > 0 ? 1.55 : 1);
+        fbMove(pl, inp.mx * pl.spd * pboost * dt, inp.my * pl.spd * pboost * dt);
+      }
+      if (inp.f & 1) { fbAct(Fb.ps[Fb.ctrl[1]], 'smart'); }
+      if (inp.f & 2) { fbAct(Fb.ps[Fb.ctrl[1]], 'pass'); }
+      if (inp.f & 4) { fbAct(Fb.ps[Fb.ctrl[1]], 'tackle'); }
+      if (inp.f & 8) { fbAct(Fb.ps[Fb.ctrl[1]], 'feint'); }
+    } else {
+      Fb.ps[Fb.ctrl[1]].cd = Math.max(0, Fb.ps[Fb.ctrl[1]].cd - dt);
+    }
+  }
+  function fbBallStep(dt) {
+    var b = Fb.ball, i, p;
+    b.noPickT = Math.max(0, b.noPickT - dt);
+    if (b.owner >= 0) {
+      p = Fb.ps[b.owner];
+      b.x = p.x + Math.cos(p.ang) * 20;
+      b.y = p.y + Math.sin(p.ang) * 20;
+      b.z = 0; b.vx = 0; b.vy = 0; b.vz = 0;
+      b.last = p.team;
+      return;
+    }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    var fr = Math.exp(-0.82 * dt);
+    b.vx *= fr; b.vy *= fr;
+    if (b.z > 0 || b.vz > 0) {
+      b.z += b.vz * dt; b.vz -= 430 * dt;
+      if (b.z <= 0) { b.z = 0; b.vz = 0; b.vx *= 0.86; b.vy *= 0.86; }
+    }
+    /* 上下边线不回弹：交给 fbCheckLines 判出界（否则永远看不到出界） */
+    if (b.z < 12 && b.noPickT <= 0) {
+      var best = null, bd = 27;
+      for (i = 0; i < Fb.ps.length; i++) {
+        p = Fb.ps[i];
+        if (p.no === 0 && b.owner < 0 && Math.abs(b.x - (p.team === 0 ? 78 : FB_W - 78)) < 110) {
+          /* 门将先不自动抱球，保留扑救空间 */
+        }
+        var d = fbDist(p, b);
+        if (d < bd) { bd = d; best = p; }
+      }
+      if (best) { b.owner = best.i; b.last = best.team; b.vx = 0; b.vy = 0; }
+    }
+  }
+  function fbCheckLines() {
+    var b = Fb.ball;
+    if (b.owner >= 0) { return; }
+    var inMouth = b.y > FB_GY0 && b.y < FB_GY1;
+    if (b.x > FB_W - 2 && inMouth) { fbGoal(0); return; }
+    if (b.x < 2 && inMouth) { fbGoal(1); return; }
+    if (b.y < -12 || b.y > FB_H + 12) {
+      var side = b.y < 0 ? 0 : FB_H;
+      var team = b.last === 0 ? 1 : 0;
+      var p = fbClosestTeam(team, b.x, side);
+      b.x = fbClamp(b.x, 70, FB_W - 70); b.y = fbClamp(side, 40, FB_H - 40);
+      b.vx = 0; b.vy = 0; b.owner = p ? p.i : -1; b.noPickT = 0;
+      fbSay((team === 0 ? '蓝队' : '红队') + '掷界外球', 1.1);
+    } else if (b.x < -12 || b.x > FB_W + 12) {
+      var def = b.x < 0 ? 0 : 1;
+      var gk = Fb.ps[def === 0 ? 0 : 5];
+      b.x = gk.x + (def === 0 ? 34 : -34); b.y = 450;
+      b.vx = 0; b.vy = 0; b.owner = gk.i; b.noPickT = 0;
+      fbSay((def === 0 ? '蓝队' : '红队') + '门将开球', 1.1);
+    }
+  }
+  function fbGoal(team) {
+    Fb.score[team]++;
+    if (Fb.net && Fb.role === 'host') { fbNetSend({ k: 'fbgoal', s: Fb.score }); }
+    fbSay((team === 0 ? '蓝队' : '红队') + '进球！  ' + Fb.score[0] + ' : ' + Fb.score[1], 1.8);
+    Fb.fx.push({ k: 'goal', x: team === 0 ? FB_W : 0, y: 450, t: 1.6 });
+    fbResetKickoff(team === 0 ? 1 : 0);
+    sfx('extract');
+  }
+  function fbFinish(reason) {
+    if (Fb.over) { return; }
+    Fb.over = true; Fb.on = false; Fb.paused = false;
+    window.cancelAnimationFrame(Fb.raf);
+    var a = Fb.score[0], b = Fb.score[1], me = Fb.role === 'guest' ? 1 : 0;
+    var my = me === 0 ? a : b, opp = me === 0 ? b : a;
+    var res = my > opp ? 'win' : (my === opp ? 'draw' : 'lose');
+    fbStat[res]++; fbStat.goal += my; fbSaveStat(); fbRenderStat();
+    fbPauseMenu(false);
+    var ov = byId('fbOver'), box;
+    if (ov) {
+      clearNode(ov);
+      box = make('div', 'fb-res', res === 'win' ? '🏆 你赢了！' : (res === 'draw' ? '🤝 平局' : '💥 你输了'));
+      ov.appendChild(box);
+      box = make('div', 'fb-sub', '蓝队 ' + a + ' : ' + b + ' 红队' + (reason ? ' · ' + reason : ''));
+      ov.appendChild(box);
+      box = make('button', 'mini-btn', Fb.net && Fb.role === 'guest' ? '等房主再来一场' : '再来一场'); box.type = 'button';
+      box.onclick = function () {
+        if (Fb.net && Fb.role === 'guest') { toast('等房主开球'); return; }
+        fbHideOver(); fbBegin(Fb.net, Fb.role, Fb.dur);
+        if (Fb.net) { fbNetSend({ k: 'fbstart', dur: Fb.dur, name: mpMyName() }); }
+      };
+      ov.appendChild(box);
+      box = make('button', 'mini-btn ghost', '返回大厅'); box.type = 'button';
+      box.onclick = function () {
+        fbHideOver(); fbShow(false);
+        if (Fb.net && Fb.role === 'host' && FbN.peer) { fbNetSend({ k: 'fbend', s: Fb.score, why: '房主返回大厅' }); }
+        switchView('football'); fbLobby();
+      };
+      ov.appendChild(box);
+      ov.style.display = 'flex';
+    }
+    window.cancelAnimationFrame(Fb.raf);
+  }
+  function fbHideOver() { var ov = byId('fbOver'); if (ov) { ov.style.display = 'none'; clearNode(ov); } }
+  function fbPauseMenu(on) {
+    var st = byId('fbStage'), old;
+    if (!st) { return; }
+    old = byId('fbPauseMenu');
+    if (old) { old.parentNode.removeChild(old); }
+    if (!on) { return; }
+    var box = make('div', 'fb-over'); box.id = 'fbPauseMenu'; box.style.zIndex = '5';
+    var t = make('div', 'fb-res', '暂停'); box.appendChild(t);
+    var sub = make('div', 'fb-sub', Fb.net && Fb.role === 'guest' ? '联机比赛等房主继续' : (Fb.score[0] + ' : ' + Fb.score[1] + ' · ' + Math.ceil(Fb.t) + ' 秒')); box.appendChild(sub);
+    var b1 = make('button', 'mini-btn', '继续比赛'); b1.type = 'button';
+    b1.onclick = function () { Fb.paused = false; fbPauseMenu(false); fbHud(); };
+    box.appendChild(b1);
+    var b2 = make('button', 'mini-btn ghost', '退出比赛'); b2.type = 'button';
+    b2.onclick = function () {
+      Fb.paused = false; fbPauseMenu(false);
+      if (Fb.net && Fb.role === 'host' && FbN.peer) { fbNetSend({ k: 'fbend', s: Fb.score, why: '房主退出比赛' }); }
+      Fb.over = true; Fb.on = false;
+      fbShow(false); switchView('football'); fbLobby();
+      toast('已退出比赛');
+    };
+    box.appendChild(b2);
+    st.appendChild(box);
+  }
+  function fbStep(dt) {
+    var i, p;
+    if (Fb.goalT > 0) {
+      Fb.goalT -= dt;
+      for (i = 0; i < Fb.fx.length; i++) { Fb.fx[i].t -= dt; }
+      Fb.fx = Fb.fx.filter(function (f) { return f.t > 0; });
+      if (Fb.toastT > 0) { Fb.toastT -= dt; if (Fb.toastT <= 0) { var el = byId('fbToast'); if (el) { el.className = 'fb-toast'; } } }
+      return;
+    }
+    Fb.t -= dt;
+    if (Fb.t <= 0) {
+      Fb.t = 0;
+      if (!Fb.net || Fb.role === 'host') { fbNetSend({ k: 'fbend', s: Fb.score, why: '时间到' }); fbFinish('时间到'); }
+      return;
+    }
+    for (i = 0; i < Fb.fx.length; i++) { Fb.fx[i].t -= dt; }
+    Fb.fx = Fb.fx.filter(function (f) { return f.t > 0; });
+    if (Fb.toastT > 0) { Fb.toastT -= dt; if (Fb.toastT <= 0) { var el2 = byId('fbToast'); if (el2) { el2.className = 'fb-toast'; } } }
+    for (i = 0; i < Fb.ps.length; i++) {
+      p = Fb.ps[i];
+      /* 门将每帧兜底：不管谁控制，都不能离开本方小禁区 */
+      if (p.no === 0) {
+        p.x = p.team === 0 ? fbClamp(p.x, 24, 190) : fbClamp(p.x, FB_W - 190, FB_W - 24);
+        p.y = fbClamp(p.y, 322, 578);
+      }
+      if (i === Fb.ctrl[0] && (!Fb.net || Fb.role === 'host')) { continue; }
+      if (i === Fb.ctrl[1] && Fb.net) { continue; }
+      fbAi(p, dt);
+    }
+    if (!Fb.net || Fb.role === 'host') { fbHumanStep(dt); }
+    if (Fb.net && Fb.role === 'host') { fbPeerStep(dt); }
+    fbBallStep(dt);
+    fbCheckLines();
+    if (Fb.net && Fb.role === 'host') { fbNetTick(); }
+    if (Fb.net && Fb.role === 'guest') { fbGuestInputTick(); }
+  }
+  function fbBegin(net, role, dur) {
+    Fb.on = true; Fb.over = false; Fb.paused = false;
+    Fb.net = !!net; Fb.role = role || ''; Fb.dur = dur || 180; Fb.t = Fb.dur;
+    Fb.score = [0, 0]; Fb.keys = {}; Fb.mdown = false; Fb.rdown = false;
+    Fb.joy.on = false; Fb.joy.x = 0; Fb.joy.y = 0;
+    Fb.actQ = 0; Fb.actK = 0; Fb.actP = 0; Fb.actS = 0; Fb.actF = 0;
+    fbResetKickoff(-1);
+    Fb.touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    fbHideOver();
+    fbShow(true);
+    Fb.last = 0;
+    window.cancelAnimationFrame(Fb.raf);
+    Fb.raf = window.requestAnimationFrame(fbFrame);
+  }
+  function fbShow(on) {
+    var st = byId('fbStage');
+    if (st) { st.className = 'fb-stage' + (on ? ' on' : '') + (Fb.touch ? ' touch' : ''); }
+    if (on) {
+      Fb.cvs = byId('fbCanvas'); Fb.ctx = Fb.cvs ? Fb.cvs.getContext('2d') : null;
+      fbResize();
+      fbHud();
+    }
+  }
+  function fbResize() {
+    var cvs = Fb.cvs;
+    if (!cvs) { return; }
+    var w = cvs.clientWidth || window.innerWidth, h = cvs.clientHeight || window.innerHeight;
+    Fb.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cvs.width = Math.round(w * Fb.dpr); cvs.height = Math.round(h * Fb.dpr);
+    Fb.cw = w; Fb.ch = h;
+    if (Fb.ctx) { Fb.ctx.setTransform(Fb.dpr, 0, 0, Fb.dpr, 0, 0); }
+    Fb.scale = Math.min(w / FB_W, h / FB_H);
+    Fb.ox = (w - FB_W * Fb.scale) / 2; Fb.oy = (h - FB_H * Fb.scale) / 2;
+  }
+  function fbFrame(ts) {
+    if (!Fb.on) { return; }
+    if (!Fb.last) { Fb.last = ts; }
+    var dt = (ts - Fb.last) / 1000;
+    Fb.last = ts;
+    if (dt > 0.05) { dt = 0.05; }
+    if (dt < 0) { dt = 0; }
+    if (!Fb.paused) {
+      if (Fb.net && Fb.role === 'guest') { fbGuestTick(dt); }
+      else { fbStep(dt); }
+    }
+    fbDraw(); fbHud();
+    Fb.raf = window.requestAnimationFrame(fbFrame);
+  }
+  function fbHud() {
+    var m = Math.max(0, Math.ceil(Fb.t));
+    setText('fbScore', Fb.score[0] + ' : ' + Fb.score[1]);
+    setText('fbClock', Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2));
+    setText('fbCtrlName', (Fb.role === 'guest' ? '红队 · ' : '蓝队 · ') + Fb.ps[Fb.ctrl[Fb.role === 'guest' ? 1 : 0]].name);
+    var b = byId('btnFbPause'); if (b) { b.textContent = Fb.paused ? '继续' : '暂停'; }
+  }
+  function fbDraw() {
+    var c = Fb.ctx, s = Fb.scale, i, j, p, b = Fb.ball;
+    if (!c) { return; }
+    c.save();
+    c.fillStyle = '#07120c'; c.fillRect(0, 0, Fb.cw, Fb.ch);
+    c.translate(Fb.ox, Fb.oy); c.scale(s, s);
+    /* 草皮条纹 */
+    for (i = 0; i < 14; i++) {
+      c.fillStyle = i % 2 ? '#1f6b3a' : '#247842';
+      c.fillRect(i * FB_W / 14, 0, FB_W / 14 + 1, FB_H);
+    }
+    /* 草纹 */
+    c.globalAlpha = 0.07; c.strokeStyle = '#d9ffe4'; c.lineWidth = 1;
+    for (i = 0; i < FB_W; i += 22) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, FB_H); c.stroke(); }
+    c.globalAlpha = 1;
+    /* 白线 */
+    c.strokeStyle = 'rgba(238,255,240,.86)'; c.lineWidth = 2.6;
+    c.strokeRect(4, 4, FB_W - 8, FB_H - 8);
+    c.beginPath(); c.moveTo(FB_W / 2, 4); c.lineTo(FB_W / 2, FB_H - 4); c.stroke();
+    c.beginPath(); c.arc(FB_W / 2, FB_H / 2, 92, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(FB_W / 2, FB_H / 2, 4, 0, Math.PI * 2); c.fillStyle = '#eef'; c.fill();
+    /* 禁区 / 球门区 */
+    c.strokeRect(4, 246, 168, 408); c.strokeRect(4, 330, 66, 240);
+    c.strokeRect(FB_W - 172, 246, 168, 408); c.strokeRect(FB_W - 70, 330, 66, 240);
+    c.fillStyle = '#eef';
+    c.beginPath(); c.arc(122, 450, 3.4, 0, 6.3); c.fill();
+    c.beginPath(); c.arc(FB_W - 122, 450, 3.4, 0, 6.3); c.fill();
+    /* 球门 */
+    c.fillStyle = 'rgba(230,245,235,.20)'; c.strokeStyle = 'rgba(240,255,245,.9)'; c.lineWidth = 3;
+    c.fillRect(-16, FB_GY0, 20, FB_GY1 - FB_GY0); c.strokeRect(-16, FB_GY0, 20, FB_GY1 - FB_GY0);
+    c.fillRect(FB_W - 4, FB_GY0, 20, FB_GY1 - FB_GY0); c.strokeRect(FB_W - 4, FB_GY0, 20, FB_GY1 - FB_GY0);
+    /* 特效 */
+    for (i = 0; i < Fb.fx.length; i++) {
+      var f = Fb.fx[i];
+      if (f.k === 'goal') {
+        c.globalAlpha = Math.min(1, f.t) * 0.4;
+        c.fillStyle = f.x < FB_W / 2 ? '#ff7a66' : '#6fc0ff';
+        c.fillRect(0, 0, FB_W, FB_H); c.globalAlpha = 1;
+      } else if (f.k === 'tackle') {
+        c.globalAlpha = Math.min(1, f.t * 2.2);
+        c.strokeStyle = '#ffd0a0'; c.lineWidth = 4;
+        c.beginPath(); c.arc(f.x, f.y, 12 + (0.45 - f.t) * 70, -0.9, 0.9); c.stroke();
+        c.globalAlpha = 1;
+      } else if (f.k === 'feint') {
+        c.globalAlpha = Math.min(1, f.t * 1.6);
+        c.strokeStyle = '#ffe27a'; c.lineWidth = 2.4;
+        c.beginPath(); c.arc(f.x, f.y, 22 + (0.6 - f.t) * 60, -0.6, 1.1); c.stroke();
+        c.beginPath(); c.arc(f.x, f.y, 22 + (0.6 - f.t) * 60, Math.PI - 0.6, Math.PI + 1.1); c.stroke();
+        c.globalAlpha = 1;
+      } else {
+        c.globalAlpha = Math.min(1, f.t); c.strokeStyle = '#fff'; c.lineWidth = 2;
+        c.beginPath(); c.arc(f.x, f.y, 16 + (1 - f.t) * 24, 0, 6.3); c.stroke(); c.globalAlpha = 1;
+      }
+    }
+    /* 球员 */
+    for (i = 0; i < Fb.ps.length; i++) {
+      p = Fb.ps[i];
+      var mine = p.team === (Fb.role === 'guest' ? 1 : 0);
+      var col = p.team === 0 ? '#59b0ff' : '#ff7460';
+      var ctrl = i === Fb.ctrl[p.team];
+      if (b.owner === i) {
+        c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2.2;
+        c.beginPath(); c.arc(p.x, p.y, 20, 0, 6.3); c.stroke();
+      }
+      c.globalAlpha = 0.25; c.fillStyle = '#000';
+      c.beginPath(); c.ellipse(p.x + 3, p.y + 6, 13, 5, 0, 0, 6.3); c.fill(); c.globalAlpha = 1;
+      c.fillStyle = col;
+      if (p.tackleT > 0) { c.beginPath(); c.ellipse(p.x, p.y, 18, 9, p.ang, 0, 6.3); c.fill(); }
+      else { c.beginPath(); c.arc(p.x, p.y, 14, 0, 6.3); c.fill(); }
+      c.strokeStyle = mine ? '#fff' : 'rgba(255,255,255,.4)'; c.lineWidth = mine ? 2.4 : 1.2;
+      c.beginPath();
+      if (p.tackleT > 0) { c.ellipse(p.x, p.y, 18, 9, p.ang, 0, 6.3); }
+      else { c.arc(p.x, p.y, 14, 0, 6.3); }
+      c.stroke();
+      c.fillStyle = 'rgba(0,0,0,.72)';
+      c.beginPath(); c.moveTo(p.x + Math.cos(p.ang) * 13, p.y + Math.sin(p.ang) * 13);
+      c.lineTo(p.x + Math.cos(p.ang + 2.5) * 9, p.y + Math.sin(p.ang + 2.5) * 9);
+      c.lineTo(p.x + Math.cos(p.ang - 2.5) * 9, p.y + Math.sin(p.ang - 2.5) * 9); c.closePath(); c.fill();
+      c.fillStyle = '#fff'; c.font = 'bold 11px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(String(p.no === 0 ? 'G' : p.no), p.x, p.y - 0.5);
+      if (ctrl) {
+        c.fillStyle = '#ffe27a';
+        c.beginPath(); c.moveTo(p.x, p.y - 24); c.lineTo(p.x - 6, p.y - 33); c.lineTo(p.x + 6, p.y - 33); c.closePath(); c.fill();
+      }
+      if (!mine) { c.fillStyle = 'rgba(255,255,255,.72)'; c.font = '10px system-ui'; c.fillText(p.name, p.x, p.y - 24); }
+    }
+    /* 球 */
+    var by = b.y - b.z * 0.55;
+    c.globalAlpha = 0.3; c.fillStyle = '#000';
+    c.beginPath(); c.ellipse(b.x + 2, b.y + 5, 8 - b.z * 0.01, 3.2, 0, 0, 6.3); c.fill(); c.globalAlpha = 1;
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x, by, 7.6, 0, 6.3); c.fill();
+    c.fillStyle = '#1b2b22';
+    c.beginPath(); c.arc(b.x - 2, by - 1, 2.1, 0, 6.3); c.fill();
+    c.beginPath(); c.arc(b.x + 3, by + 2, 1.6, 0, 6.3); c.fill();
+    if (Fb.paused) {
+      c.fillStyle = 'rgba(4,10,6,.7)'; c.fillRect(0, 0, FB_W, FB_H);
+      c.fillStyle = '#eaf3ea'; c.font = 'bold 46px system-ui'; c.textAlign = 'center';
+      c.fillText('已暂停', FB_W / 2, FB_H / 2);
+    }
+    c.restore();
+  }
+  /* ---------- 联机：房间 / 收发 ---------- */
+  function fbNetSend(d) { if (FbN.ws && FbN.connected) { try { FbN.ws.send(JSON.stringify({ t: 'relay', d: d })); } catch (e) { } } }
+  function fbNetClose() {
+    if (FbN.ws) { try { FbN.ws.onclose = null; FbN.ws.close(); } catch (e) { } }
+    FbN.ws = null; FbN.connected = false;
+  }
+  function fbNetClear() {
+    FbN.code = ''; FbN.role = ''; FbN.peer = false; FbN.peerName = ''; FbN.peerInput = null;
+  }
+  function fbNetConnect(cb) {
+    if (FbN.ws && FbN.connected) { if (cb) { cb(); } return; }
+    fbNetClose();
+    var ws;
+    try { ws = new WebSocket(mpUrl()); } catch (e) { FbN.err = 'ws'; fbNetUi(); toast('足球联机不可用'); return; }
+    FbN.ws = ws;
+    ws.onopen = function () { FbN.connected = true; FbN.err = ''; fbNetUi(); if (cb) { cb(); } };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (!m) { return; }
+      if (m.t === 'created') { FbN.code = m.code; FbN.role = 'host'; fbNetUi(); return; }
+      if (m.t === 'joined') {
+        FbN.code = m.code; FbN.role = 'guest'; FbN.peer = true; fbNetUi();
+        fbNetSend({ k: 'fbhello', name: mpMyName(), ver: APP_VER }); return;
+      }
+      if (m.t === 'peer') { FbN.peer = true; fbNetUi(); fbNetSend({ k: 'fbhello', name: mpMyName(), ver: APP_VER }); return; }
+      if (m.t === 'peer-left') {
+        FbN.peer = false; fbNetUi();
+        if (Fb.on && Fb.net) { fbOnPeerLeft(); }
+        else { toast('对手离开了房间'); }
+        return;
+      }
+      if (m.t === 'err') { toast(m.msg || '联机出错'); FbN.err = m.msg || ''; fbNetUi(); return; }
+      if (m.t === 'relay') { fbOnNet(m.d); }
+    };
+    ws.onclose = function () {
+      FbN.connected = false;
+      if (Fb.on && Fb.net) { fbOnPeerLeft(); }
+      else if (FbN.code) { fbNetClear(); fbNetUi(); toast('足球联机断开'); }
+    };
+    ws.onerror = function () { };
+  }
+  function fbOnNet(d) {
+    if (!d || typeof d.k !== 'string') { return; }
+    if (d.k === 'fbhello') { FbN.peerName = d.name || '对手'; fbNetUi(); return; }
+    if (d.k === 'fbstart') {
+      if (Fb.on) { return; }
+      Fb.dur = d.dur || 180;
+      fbBegin(true, 'guest', Fb.dur);
+      fbSay('对手：' + (FbN.peerName || '红队') + ' · 你带红队', 2);
+      return;
+    }
+    if (d.k === 'fbgoal') { if (d.s) { Fb.score = d.s; } return; }
+    if (d.k === 'fbend') {
+      if (d.s) { Fb.score = d.s; }
+      if (Fb.on) { fbFinish(d.why || '对手结束比赛'); }
+      return;
+    }
+    if (d.k === 'fbsnap') { fbApplySnap(d); return; }
+    if (d.k === 'fbin') { FbN.peerInput = d; FbN.peerInAt = Date.now(); return; }
+  }
+  function fbApplySnap(d) {
+    if (!Fb.on || !Fb.net || Fb.role !== 'guest') { return; }
+    Fb.t = d.t; Fb.score = d.s; Fb.ctrl = d.c;
+    var i, a = d.p || [], q;
+    for (i = 0; i < Fb.ps.length && i < a.length; i++) {
+      q = a[i];
+      Fb.ps[i].x = q[0]; Fb.ps[i].y = q[1]; Fb.ps[i].ang = q[2];
+    }
+    var bb = d.b || [];
+    Fb.ball.x = bb[0]; Fb.ball.y = bb[1]; Fb.ball.z = bb[2] || 0;
+    Fb.ball.owner = bb[3] >= 0 ? bb[3] : -1; Fb.ball.last = bb[4] >= 0 ? bb[4] : -1;
+    if (d.g === 1 && Fb.goalT <= 0) { }
+  }
+  /* 队友端：只跑自己的输入与预测，场上物理完全听房主的快照 */
+  function fbGuestTick(dt) {
+    var i;
+    for (i = 0; i < Fb.fx.length; i++) { Fb.fx[i].t -= dt; }
+    Fb.fx = Fb.fx.filter(function (f) { return f.t > 0; });
+    if (Fb.toastT > 0) {
+      Fb.toastT -= dt;
+      if (Fb.toastT <= 0) { var el = byId('fbToast'); if (el) { el.className = 'fb-toast'; } }
+    }
+    if (Fb.goalT > 0) { Fb.goalT -= dt; }
+    fbGuestInputTick();
+  }
+  function fbNetTick() {
+    var now = Date.now();
+    if (now - FbN.lastSnap < 40) { return; }
+    FbN.lastSnap = now;
+    var i, a = [], p, b = Fb.ball;
+    for (i = 0; i < Fb.ps.length; i++) {
+      p = Fb.ps[i]; a.push([Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.ang * 100) / 100]);
+    }
+    fbNetSend({ k: 'fbsnap', t: Math.round(Fb.t * 10) / 10, s: Fb.score, c: Fb.ctrl,
+      p: a, b: [Math.round(b.x), Math.round(b.y), Math.round(b.z), b.owner, b.last], g: Fb.goalT > 0 ? 1 : 0 });
+  }
+  function fbGuestInputTick() {
+    var now = Date.now();
+    if (now - FbN.lastIn < 50) { return; }
+    FbN.lastIn = now;
+    var pl = Fb.ps[Fb.ctrl[1]], v = fbInputVec(), f = 0;
+    if (Fb.actS || Fb.mdown) { f |= 1; Fb.actS = 0; }
+    if (Fb.actP || Fb.rdown) { f |= 2; Fb.actP = 0; }
+    if (Fb.actK) { f |= 4; Fb.actK = 0; }
+    if (Fb.actF) { f |= 8; Fb.actF = 0; }
+    if (!Fb.touch) {
+      var dx = Fb.mx - pl.x, dy = Fb.my - pl.y;
+      if (dx * dx + dy * dy > 100) { pl.ang = Math.atan2(dy, dx); }
+    } else if (v.x || v.y) {
+      pl.ang = Math.atan2(v.y, v.x);
+    }
+    fbNetSend({ k: 'fbin', mx: Math.round(v.x * 100) / 100, my: Math.round(v.y * 100) / 100,
+      a: Math.round(pl.ang * 100) / 100, f: f, sw: Fb.actQ ? 1 : 0 });
+    if (Fb.actQ) { Fb.actQ = 0; }
+    /* 队友本地预测：只推自己控制的人，快照随后校正，手感不发飘 */
+    if (v.x || v.y) { fbMove(pl, v.x * pl.spd * 0.05, v.y * pl.spd * 0.05); }
+  }
+  function fbOnPeerLeft() {
+    if (!Fb.on) { return; }
+    if (Fb.role === 'host') { fbNetSend({ k: 'fbend', s: Fb.score, why: '对手掉线' }); }
+    fbFinish('对手掉线');
+    toast('对手离开了比赛');
+  }
+  function fbNetUi() {
+    var st = byId('fbNetState'), lobby = byId('fbNetLobby'), room = byId('fbNetRoom'), b;
+    if (!st || !lobby || !room) { return; }
+    var txt = '未连接', cls = '';
+    if (FbN.peer) { txt = '对手已就位'; cls = 'ok'; }
+    else if (FbN.code) { txt = '等待对手'; cls = 'warn'; }
+    else if (FbN.connected) { txt = '已连接'; cls = 'ok'; }
+    else if (FbN.err) { txt = '连接失败'; cls = 'warn'; }
+    st.textContent = txt; st.className = cls;
+    lobby.style.display = FbN.code ? 'none' : '';
+    room.style.display = FbN.code ? '' : 'none';
+    if (FbN.code) {
+      setText('fbBigCode', FbN.code);
+      var pe = byId('fbPeers');
+      if (pe) {
+        clearNode(pe);
+        var l1 = make('div', ''); l1.appendChild(document.createTextNode((FbN.role === 'host' ? '👑 ' : '🎯 ') + mpMyName() + (FbN.role === 'host' ? '（蓝队）' : '（红队）')));
+        var l2 = make('div', ''); l2.appendChild(document.createTextNode(FbN.peer ? ('对手：' + (FbN.peerName || '已加入') + (FbN.role === 'host' ? '（红队）' : '（蓝队）')) : '对手：等待加入…'));
+        pe.appendChild(l1); pe.appendChild(l2);
+      }
+    }
+    b = byId('btnFbStart');
+    if (b) {
+      if (Fb.mode === 'net') {
+        if (FbN.role === 'guest') { b.textContent = '等房主开球'; b.disabled = true; b.className = 'mini-btn lack'; }
+        else if (FbN.code && !FbN.peer) { b.textContent = '等对手加入…'; b.disabled = true; b.className = 'mini-btn lack'; }
+        else { b.textContent = '开球！'; b.disabled = false; b.className = 'mini-btn'; }
+      } else { b.textContent = '开球！'; b.disabled = false; b.className = 'mini-btn'; }
+    }
+  }
+  function fbLobby() {
+    fbLoadStat(); fbRenderStat(); fbNetUi();
+    var s = byId('fbModeSolo'), n = byId('fbModeNet'), box = byId('fbNetBox');
+    if (s) { s.className = 'fb-mode' + (Fb.mode === 'solo' ? ' on' : ''); }
+    if (n) { n.className = 'fb-mode' + (Fb.mode === 'net' ? ' on' : ''); }
+    if (box) { box.style.display = Fb.mode === 'net' ? '' : 'none'; }
+  }
+  function fbBind() {
+    var b, i;
+    b = byId('fbModeSolo'); if (b) { b.onclick = function () { Fb.mode = 'solo'; fbLobby(); }; }
+    b = byId('fbModeNet'); if (b) { b.onclick = function () { Fb.mode = 'net'; fbLobby(); }; }
+    var ds = byId('fbDur');
+    if (ds) {
+      var bs = ds.getElementsByTagName('button');
+      for (i = 0; i < bs.length; i++) {
+        bs[i].onclick = function () {
+          Fb.dur = Number(this.getAttribute('data-dur')) || 180;
+          var all = ds.getElementsByTagName('button'), j;
+          for (j = 0; j < all.length; j++) { all[j].className = all[j] === this ? 'on' : ''; }
+        };
+      }
+    }
+    b = byId('btnFbHost'); if (b) { b.onclick = function () {
+      FbN.err = ''; fbNetConnect(function () { if (FbN.ws) { try { FbN.ws.send(JSON.stringify({ t: 'create' })); } catch (e) { } } });
+    }; }
+    b = byId('btnFbJoin'); if (b) { b.onclick = function () {
+      var inp = byId('fbCodeIn');
+      var code = ((inp && inp.value) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      if (code.length < 4) { toast('请输入 4 位房间码'); return; }
+      FbN.err = '';
+      fbNetConnect(function () { if (FbN.ws) { try { FbN.ws.send(JSON.stringify({ t: 'join', code: code })); } catch (e) { } } });
+    }; }
+    b = byId('btnFbLeave'); if (b) { b.onclick = function () {
+      if (Fb.on && Fb.net) { fbNetSend({ k: 'fbend', s: Fb.score, why: '对手退出房间' }); fbFinish('退出比赛'); }
+      fbNetClose(); fbNetClear(); fbNetUi();
+      var inp = byId('fbCodeIn'); if (inp) { inp.value = ''; }
+      toast('已退出房间');
+    }; }
+    b = byId('btnFbStart'); if (b) { b.onclick = function () {
+      if (Fb.mode === 'net') {
+        if (FbN.role !== 'host' || !FbN.peer) { toast(FbN.role === 'guest' ? '等房主开球' : '等对手加入房间'); return; }
+        fbBegin(true, 'host', Fb.dur);
+        fbNetSend({ k: 'fbstart', dur: Fb.dur, name: mpMyName() });
+        fbSay('你带蓝队 · 对手 ' + (FbN.peerName || '红队'), 2);
+      } else { fbBegin(false, '', Fb.dur); }
+    }; }
+    b = byId('btnFbPause'); if (b) { b.onclick = function () {
+      if (!Fb.on) { return; }
+      if (Fb.net && Fb.role === 'guest') { toast('联机比赛由房主暂停'); return; }
+      Fb.paused = !Fb.paused;
+      fbPauseMenu(Fb.paused);
+      fbHud();
+    }; }
+    b = byId('btnFbSwitch'); if (b) { b.onclick = function () { Fb.actQ = 1; }; }
+    b = byId('btnFbFeint'); if (b) { b.onclick = function () { Fb.actF = 1; }; }
+    b = byId('btnFbPass'); if (b) { b.onclick = function () { Fb.actP = 1; }; }
+    b = byId('btnFbShoot'); if (b) { b.onclick = function () { Fb.actS = 1; }; }
+    var cvs = byId('fbCanvas');
+    if (cvs) {
+      cvs.addEventListener('mousemove', function (e) {
+        var r = cvs.getBoundingClientRect();
+        Fb.mx = (e.clientX - r.left - Fb.ox) / Fb.scale;
+        Fb.my = (e.clientY - r.top - Fb.oy) / Fb.scale;
+        Fb.hasAim = true;
+      }, false);
+      cvs.addEventListener('mousedown', function (e) {
+        var rr = cvs.getBoundingClientRect();
+        Fb.mx = (e.clientX - rr.left - Fb.ox) / Fb.scale;
+        Fb.my = (e.clientY - rr.top - Fb.oy) / Fb.scale;
+        Fb.hasAim = true;
+        if (!Fb.on || Fb.paused) { return; }
+        if (e.button === 2) { Fb.actP = 1; } else { Fb.actS = 1; Fb.mdown = true; }
+      }, false);
+      cvs.addEventListener('mouseup', function () { Fb.mdown = false; }, false);
+      cvs.addEventListener('mouseleave', function () { Fb.mdown = false; }, false);
+      cvs.addEventListener('contextmenu', function (e) { if (e.preventDefault) { e.preventDefault(); } }, false);
+      cvs.addEventListener('touchstart', function (e) {
+        if (!Fb.on || Fb.paused) { return; }
+        var r = cvs.getBoundingClientRect(), t;
+        for (var k = 0; k < e.changedTouches.length; k++) {
+          t = e.changedTouches[k];
+          if (t.clientX - r.left < r.width * 0.42) { continue; }
+          Fb.mx = (t.clientX - r.left - Fb.ox) / Fb.scale;
+          Fb.my = (t.clientY - r.top - Fb.oy) / Fb.scale;
+          Fb.hasAim = true;
+          Fb.actS = 1;
+        }
+        if (e.preventDefault) { e.preventDefault(); }
+      }, false);
+    }
+    var joy = byId('fbJoy');
+    if (joy) {
+      joy.addEventListener('touchstart', function (e) {
+        var t = e.changedTouches[0], r = joy.getBoundingClientRect();
+        Fb.joy.on = true; Fb.joy.id = t.identifier;
+        Fb.joy.ox = r.left + r.width / 2; Fb.joy.oy = r.top + r.height / 2;
+        fbJoyMove(t); if (e.preventDefault) { e.preventDefault(); }
+      }, false);
+      joy.addEventListener('touchmove', function (e) {
+        for (var k = 0; k < e.changedTouches.length; k++) {
+          if (e.changedTouches[k].identifier === Fb.joy.id) { fbJoyMove(e.changedTouches[k]); }
+        }
+        if (e.preventDefault) { e.preventDefault(); }
+      }, false);
+      var end = function (e) {
+        for (var k = 0; k < e.changedTouches.length; k++) {
+          if (e.changedTouches[k].identifier === Fb.joy.id) { Fb.joy.on = false; Fb.joy.id = -1; Fb.joy.x = 0; Fb.joy.y = 0; fbJoyDraw(); }
+        }
+      };
+      joy.addEventListener('touchend', end, false);
+      joy.addEventListener('touchcancel', end, false);
+    }
+    document.addEventListener('keydown', function (e) { fbKey(e, true); }, false);
+    document.addEventListener('keyup', function (e) { fbKey(e, false); }, false);
+    window.addEventListener('blur', function () { Fb.keys = {}; Fb.mdown = false; }, false);
+    window.addEventListener('resize', function () { if (Fb.on) { fbResize(); } }, false);
+    fbLobby();
+  }
+  function fbJoyMove(t) {
+    var dx = t.clientX - Fb.joy.ox, dy = t.clientY - Fb.joy.oy;
+    var len = Math.sqrt(dx * dx + dy * dy), max = 42;
+    if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+    Fb.joy.x = dx / max; Fb.joy.y = dy / max;
+    fbJoyDraw();
+  }
+  function fbJoyDraw() {
+    var joy = byId('fbJoy'); if (!joy || !joy.firstChild) { return; }
+    joy.firstChild.style.transform = 'translate(' + (Fb.joy.x * 32) + 'px,' + (Fb.joy.y * 32) + 'px)';
+  }
+  function fbKey(e, down) {
+    if (!Fb.on) { return; }
+    var k = e.key, code = e.code || '';
+    if (k === 'Escape') {
+      if (down && !e.repeat) {
+        if (Fb.net && Fb.role === 'guest') { toast('联机比赛由房主暂停'); }
+        else { Fb.paused = !Fb.paused; fbPauseMenu(Fb.paused); fbHud(); }
+      }
+      return;
+    }
+    if (k === 'q' || k === 'Q' || k === 'Tab') {
+      if (down && !e.repeat) { Fb.actQ = 1; if (e.preventDefault) { e.preventDefault(); } }
+      return;
+    }
+    if (k === 'k' || k === 'K') { if (down && !e.repeat) { Fb.actK = 1; } return; }
+    if (k === 'j' || k === 'J') { if (down && !e.repeat) { Fb.actP = 1; } return; }
+    if (k === 'f' || k === 'F') { if (down && !e.repeat) { Fb.actF = 1; } return; }
+    if (k === ' ') { if (down && !e.repeat) { Fb.actS = 1; } if (e.preventDefault) { e.preventDefault(); } return; }
+    if (k === 'w' || k === 'W' || k === 'a' || k === 'A' || k === 's' || k === 'S' || k === 'd' || k === 'D' ||
+      k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
+      Fb.keys[k] = down;
+      if (code.indexOf('Arrow') === 0 && e.preventDefault) { e.preventDefault(); }
+    }
+  }
+
   /* ---- 调试钩子：只有地址栏带 ?debug=1 时才挂到 window 上（真机自检脚本用），
      正常游玩完全不生效、也不占开销 ---- */
   if (typeof location !== 'undefined' && location && String(location.search || '').indexOf('debug=1') >= 0) {
@@ -13921,12 +15181,20 @@ body{overscroll-behavior-y:contain}
       MAPS: MAPS, RADIATION_DEFS: RADIATION_DEFS, ACT_KEYS: ACT_KEYS, SKILLS: SKILLS, POND_DEFS: POND_DEFS,
       GUNS: GUNS, GUN_SKINS: GUN_SKINS, KNIFE_SKINS: KNIFE_SKINS, ATTACHMENTS: ATTACHMENTS,
       attById: attById, attVal: attVal, attOwn: attOwn, buyAtt: buyAtt,
+      gunSkinById: gunSkinById, gunSkinFits: gunSkinFits, gunSkinFitsId: gunSkinFitsId,
+      fixGunSkinForGun: fixGunSkinForGun, equipGunSkin: equipGunSkin, buyGunSkin: buyGunSkin,
+      equipGun: equipGun, buyGun: buyGun, curGunSkin: curGunSkin, renderWeaponSkins: renderWeaponSkins,
+      packLocal: packLocal, applyPack: applyPack, xferExport: xferExport, xferImport: xferImport,
+      renderXfer: renderXfer, get xferCode() { return xferCode; }, get xferMsg() { return xferMsgTxt; },
       actKey: actKey, actKeyTxt: actKeyTxt, actKeyTxts: actKeyTxts, curActs: curActs,
       startRaid: startRaid, exitRaid: exitRaid, selectRaidMap: selectRaidMap, refreshAll: refreshAll,
       raidActUse: raidActUse, raidHud: raidHud, raidDraw: raidDraw, radZoneAt: radZoneAt,
       raidRadStep: raidRadStep, switchView: switchView, curOp: curOp, byId: byId,
       Mp: Mp, mpCreate: mpCreate, mpJoin: mpJoin, mpSend: mpSend, mpUi: mpUi,
-      mpSendSnap: mpSendSnap, mpSendScene: mpSendScene, mpEndMp: mpEndMp
+      mpSendSnap: mpSendSnap, mpSendScene: mpSendScene, mpEndMp: mpEndMp,
+      Fb: Fb, FbN: FbN, fbBegin: fbBegin, fbStep: fbStep, fbDraw: fbDraw, fbGoal: fbGoal,
+      fbKick: fbKick, fbAct: fbAct, fbSwitch: fbSwitch, fbFinish: fbFinish, fbLobby: fbLobby,
+      fbNetSend: fbNetSend, fbOnNet: fbOnNet, fbApplySnap: fbApplySnap, fbInputVec: fbInputVec
     };
   }
   /* ================= v2.2.0 主屏 App（PWA）================= */

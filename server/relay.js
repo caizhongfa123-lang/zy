@@ -89,12 +89,86 @@ const server = http.createServer((req, res) => {
   // 健康检查，方便确认服务活着
   if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ ok: true, rooms: rooms.size, up: process.uptime() }));
+    res.end(JSON.stringify({ ok: true, rooms: rooms.size, up: process.uptime(), xfers: xfers.size }));
     return;
   }
+  if (req.url.indexOf('/api/xfer') === 0) { handleXfer(req, res); return; }
   res.writeHead(404);
   res.end('relay only');
 });
+
+/* ---------- 存档搬运：跨网址一次性中转 ----------
+   资料库分享页与 zy 站点是两个来源，localStorage 天然隔离。
+   这里只做「A 端放进来、B 端凭 4 位码取走」的一次性信箱，取走即销毁，10 分钟过期。
+   不落盘、不做业务判断，服务重启就清空（本来就是一次性用途）。 */
+const XFER_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const XFER_TTL = 10 * 60 * 1000;
+const XFER_MAX = 2 * 1024 * 1024; // 单个存档包上限 2MB
+/** code -> { pack, at } */
+const xfers = new Map();
+
+function xferCode() {
+  for (let i = 0; i < 200; i++) {
+    let s = '';
+    for (let k = 0; k < 4; k++) { s += XFER_CHARS[Math.floor(Math.random() * XFER_CHARS.length)]; }
+    if (!xfers.has(s)) { return s; }
+  }
+  return 'Z' + Date.now().toString(36).slice(-3).toUpperCase();
+}
+function cors(res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Max-Age', '600');
+}
+function jsonOut(res, status, obj) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(obj));
+}
+function handleXfer(req, res) {
+  cors(res);
+  if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
+
+  if (req.method === 'POST' && req.url === '/api/xfer') {
+    const chunks = [];
+    let size = 0, over = false;
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > XFER_MAX) { over = true; return; } // 继续读空，但不再缓存
+      chunks.push(c);
+    });
+    req.on('end', () => {
+      if (over) { return jsonOut(res, 413, { err: 'too large' }); }
+      let body;
+      try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { return jsonOut(res, 400, { err: 'bad json' }); }
+      if (!body || !body.pack) { return jsonOut(res, 400, { err: 'no pack' }); }
+      const code = xferCode();
+      xfers.set(code, { pack: body.pack, at: Date.now() });
+      console.log('[xfer] out code=' + code + ' coin=' + body.coin + ' from=' + (body.from || '?') + ' size=' + size);
+      jsonOut(res, 200, { code, ttl: XFER_TTL });
+    });
+    return;
+  }
+
+  const m = req.url.match(/^\/api\/xfer\/([A-Za-z0-9]{4})$/);
+  if (req.method === 'GET' && m) {
+    const code = m[1].toUpperCase();
+    const it = xfers.get(code);
+    if (!it) { return jsonOut(res, 404, { err: 'expired' }); }
+    xfers.delete(code); // 取走即销毁，只能用一次
+    console.log('[xfer] in  code=' + code);
+    return jsonOut(res, 200, { pack: it.pack });
+  }
+  jsonOut(res, 404, { err: 'not found' });
+}
+
+// 过期清理
+setInterval(() => {
+  const now = Date.now();
+  for (const [code, it] of xfers) {
+    if (now - it.at > XFER_TTL) { xfers.delete(code); }
+  }
+}, 60 * 1000);
 
 const wss = new WebSocketServer({ server, maxPayload: 2 * 1024 * 1024 });
 
