@@ -1520,7 +1520,7 @@ body{overscroll-behavior-y:contain}
   </section>
   <section class="view" id="view-basketball">
     <div class="panel">
-      <div class="panel-title"><span class="bar"></span>篮球模式 · 白金国街球赛<small>3v3 · 2.5D 火柴人</small></div>
+      <div class="panel-title"><span class="bar"></span>篮球模式 · 白金国街球赛<small>3v3 · 2.5D 卡通小人</small></div>
       <div class="fb-mode-grid">
         <button class="fb-mode on" id="fbModeSolo" type="button"><b>🏀 单人练习</b><span>你带蓝队，电脑带红队。按 Q / Tab 在控卫、分卫、中锋之间来回切换。</span></button>
         <button class="fb-mode" id="fbModeNet" type="button"><b>🌐 双人对战</b><span>各带一队：房主蓝队、队友红队。同一个 4 位房间码进同一场比赛。</span></button>
@@ -1665,7 +1665,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '4.1.0';
+  var APP_VER = '4.2.0';
   var APP_DATE = '2026-12-20';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
@@ -14216,7 +14216,7 @@ body{overscroll-behavior-y:contain}
         refreshAll();
       });
   }
-  /* ================= v4.1.0 篮球模式（3v3 / 2.5D 火柴人 / 双人联机对战） =================
+  /* ================= v4.2.0 篮球模式（3v3 / 2.5D 卡通小人 / 双人联机对战） =================
      世界坐标 1200×700，2.5D 透视投影；蓝队攻右筐、红队攻左筐。
      房主权威跑完整模拟，队友只发输入、收快照。状态集中在 Bb / BbN，与枪战 Raid / Mp 完全隔离。 */
   var BB_W = 1200, BB_H = 700;
@@ -14230,7 +14230,7 @@ body{overscroll-behavior-y:contain}
     keys: {}, mx: BB_W / 2, my: BB_H / 2, hasAim: false,
     joy: { on: false, id: -1, x: 0, y: 0, ox: 0, oy: 0 },
     space: { down: false, t: 0 }, actQ: 0, actP: 0, actQuick: 0, actLong: 0,
-    goalT: 0, toastT: 0, tip: '', fx: [],
+    goalT: 0, toastT: 0, tip: '', fx: [], animT: 0,
     cvs: null, ctx: null, dpr: 1, cw: 0, ch: 0, scale: 1, ox: 0, oy: 0,
     raf: 0, last: 0, touch: false
   };
@@ -14266,7 +14266,8 @@ body{overscroll-behavior-y:contain}
     function mk(team, no, x, y) {
       return { team: team, no: no, role: BB_ROLE[no], name: BB_ROLE[no], x: x, y: y, bx: x, by: y,
         ang: team === 0 ? 0 : Math.PI, spd: BB_SPD[no], cd: 0, elbowCd: 0, blockCd: 0,
-        downT: 0, stun: 0, step: Math.random() * 6 };
+        downT: 0, stun: 0, step: Math.random() * 6,
+        run: 0, shootT: 0, elbowT: 0, blockT: 0 };
     }
     a.push(mk(0, 0, 300, 248), mk(0, 1, 300, 452), mk(0, 2, 430, 350));
     a.push(mk(1, 0, BB_W - 300, 248), mk(1, 1, BB_W - 300, 452), mk(1, 2, BB_W - 430, 350));
@@ -14295,6 +14296,7 @@ body{overscroll-behavior-y:contain}
     var nx = bbClamp(pl.x + dx, 26, BB_W - 26), ny = bbClamp(pl.y + dy, 26, BB_H - 26);
     pl.vx = nx - pl.x; pl.vy = ny - pl.y; pl.x = nx; pl.y = ny;
     pl.step += (Math.abs(dx) + Math.abs(dy)) * 0.055;
+    pl.run = Math.min(1, (pl.run || 0) + Math.abs(dx) + Math.abs(dy) * 0.02);
   }
   function bbPressured(pl) {
     var i, p, d;
@@ -14327,7 +14329,7 @@ body{overscroll-behavior-y:contain}
   /* 肘击：把贴身对手击倒并冻结 2 秒，被肘击者若持球则球脱手 */
   function bbElbow(pl) {
     if (pl.elbowCd > 0 || pl.downT > 0) { return; }
-    pl.elbowCd = 1.2;
+    pl.elbowCd = 1.2; pl.elbowT = 0.34;
     Bb.fx.push({ k: 'elbow', x: pl.x, y: pl.y, t: 0.5 });
     var i, q, d, a, hit = 0;
     for (i = 0; i < Bb.ps.length; i++) {
@@ -14393,14 +14395,14 @@ body{overscroll-behavior-y:contain}
     b.owner = -1; b.last = pl.team; b.noPickT = 0.4;
     b.flight = { from: { x: pl.x, y: pl.y }, to: { x: hoop.x, y: hoop.y }, t: 0,
       dur: 0.66 + d / 1300, good: good, pts: pts, shooter: pl.i, arc: 105 + d * 0.12 };
-    pl.cd = 0.5; pl.ang = Math.atan2(hoop.y - pl.y, hoop.x - pl.x);
+    pl.cd = 0.5; pl.shootT = 0.55; pl.ang = Math.atan2(hoop.y - pl.y, hoop.x - pl.x);
     Bb.fx.push({ k: 'shot', x: pl.x, y: pl.y, t: 0.5 });
     sfx('enemy');
     bbSay(good ? (pts + ' 分出手！') : '出手！', 0.8);
   }
   function bbBlock(pl) {
     if (pl.blockCd > 0) { return; }
-    pl.blockCd = 1.0;
+    pl.blockCd = 1.0; pl.blockT = 0.45;
     Bb.fx.push({ k: 'block', x: pl.x, y: pl.y, t: 0.6 });
     var b = Bb.ball;
     if (b.flight) {
@@ -14665,9 +14667,18 @@ body{overscroll-behavior-y:contain}
     Bb.last = ts;
     if (dt > 0.05) { dt = 0.05; }
     if (dt < 0) { dt = 0; }
+    Bb.animT += dt;
     if (!Bb.paused) {
       if (Bb.net && Bb.role === 'guest') { bbGuestTick(dt); }
       else { bbStep(dt); }
+      var _i, _p;
+      for (_i = 0; _i < Bb.ps.length; _i++) {
+        _p = Bb.ps[_i];
+        _p.shootT = Math.max(0, (_p.shootT || 0) - dt);
+        _p.elbowT = Math.max(0, (_p.elbowT || 0) - dt);
+        _p.blockT = Math.max(0, (_p.blockT || 0) - dt);
+        _p.run = Math.max(0, (_p.run || 0) - dt * 2.4);
+      }
     }
     bbDraw(); bbHud();
     Bb.raf = window.requestAnimationFrame(bbFrame);
@@ -14683,63 +14694,136 @@ body{overscroll-behavior-y:contain}
     var a = bbProj(x1, y1), b = bbProj(x2, y2);
     c.moveTo(a.x, a.y); c.lineTo(b.x, b.y);
   }
+  /* 2.5D 卡通小人：圆头 + 发型 + 五官 + 球衣 + 短裤 + 球鞋，四肢随步态和动作实时摆动 */
   function bbDrawStick(c, p) {
     var g = bbProj(p.x, p.y), sf = bbPersp(p.y);
     var mine = p.team === (Bb.role === 'guest' ? 1 : 0);
-    var col = p.team === 0 ? '#6fc0ff' : '#ff7a66';
+    var blue = p.team === 0;
     var ctrl = p.i === Bb.ctrl[p.team];
-    var i;
+    var skin = ['#f6c9a0', '#e8b58a', '#d39a6a'][p.no] || '#f6c9a0';
+    var hair = ['#3a2a22', '#5a3a28', '#2b2320'][p.no] || '#3a2a22';
+    var jersey = blue ? '#4a9be8' : '#f07a63';
+    var jerseyDark = blue ? '#2f6fb4' : '#c4553f';
+    var shorts = blue ? '#243a5e' : '#5e2a35';
+    var face = Math.cos(p.ang || 0) >= 0 ? 1 : -1;
+    var run = p.run || 0;
+    var rp = (Bb.animT || 0) * 9 + p.i * 1.3;
+    var sw = Math.sin(rp) * run, swB = Math.sin(rp + Math.PI) * run;
+    var charging = Bb.space.down && Bb.ball.owner === p.i && p.i === Bb.ctrl[Bb.role === 'guest' ? 1 : 0];
+    var shoot = (p.shootT || 0) > 0 || charging;
+    var block = (p.blockT || 0) > 0;
+    var elbow = (p.elbowT || 0) > 0;
+    var bob = Math.abs(Math.sin(rp)) * run * 2 * sf;
+
+    function limb(x1, y1, x2, y2, w, col) {
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    }
+    /* 地面阴影 */
     c.globalAlpha = 0.34; c.fillStyle = '#000';
     c.beginPath(); c.ellipse(g.x + 2, g.y + 4, 16 * sf, 6 * sf, 0, 0, 6.3); c.fill(); c.globalAlpha = 1;
     if (ctrl) {
       c.strokeStyle = 'rgba(255,226,122,.95)'; c.lineWidth = 2.2;
       c.beginPath(); c.ellipse(g.x, g.y, 23 * sf, 9 * sf, 0, 0, 6.3); c.stroke();
     }
-    c.lineCap = 'round'; c.lineJoin = 'round';
+
     if (p.downT > 0) {
-      var dx = Math.cos(p.ang), dy = Math.sin(p.ang) * 0.45;
-      var hx = g.x - dx * 20 * sf, hy = g.y - dy * 20 * sf - 5 * sf;
-      c.strokeStyle = col; c.lineWidth = 5 * sf;
-      c.beginPath(); c.moveTo(g.x, g.y - 5 * sf); c.lineTo(hx, hy); c.stroke();
-      c.fillStyle = col; c.beginPath(); c.arc(hx, hy, 7.5 * sf, 0, 6.3); c.fill();
-      c.strokeStyle = '#fff'; c.lineWidth = 1.4 * sf;
+      /* 倒地：横躺的小人 + X 眼 */
+      c.save(); c.translate(g.x, g.y - 7 * sf); c.rotate(face * 0.08);
+      limb(-13 * sf, 2 * sf, 11 * sf, 1 * sf, 8 * sf, jersey);
+      limb(-12 * sf, 4 * sf, -24 * sf, 9 * sf, 6 * sf, shorts);
+      limb(-12 * sf, -1 * sf, -22 * sf, -6 * sf, 6 * sf, shorts);
+      limb(10 * sf, 1 * sf, 10 * sf, -10 * sf, 5 * sf, skin);
+      c.fillStyle = skin; c.beginPath(); c.arc(16 * sf, 0, 10 * sf, 0, 6.3); c.fill();
+      c.fillStyle = hair; c.beginPath(); c.arc(16 * sf, -1 * sf, 10 * sf, Math.PI * 1.02, Math.PI * 1.98); c.fill();
+      c.strokeStyle = '#8a2c2c'; c.lineWidth = 1.8 * sf;
       c.beginPath();
-      c.moveTo(hx - 3 * sf, hy - 2 * sf); c.lineTo(hx + 3 * sf, hy + 2 * sf);
-      c.moveTo(hx + 3 * sf, hy - 2 * sf); c.lineTo(hx - 3 * sf, hy + 2 * sf);
-      c.stroke();
+      c.moveTo(12 * sf, -3 * sf); c.lineTo(17 * sf, 2 * sf);
+      c.moveTo(17 * sf, -3 * sf); c.lineTo(12 * sf, 2 * sf); c.stroke();
+      c.restore();
       c.fillStyle = '#ffd0a0'; c.font = 'bold ' + Math.round(10 * sf) + 'px system-ui'; c.textAlign = 'center';
       c.fillText('倒地 ' + Math.ceil(p.downT) + 's', g.x, g.y - 34 * sf);
     } else {
-      var sw = Math.sin(p.step) * 7 * sf;
-      c.strokeStyle = col; c.lineWidth = 4.4 * sf;
+      var hipY = g.y - 27 * sf - bob, shoY = g.y - 50 * sf - bob;
+      /* 腿：跑步时前后摆动 */
+      var hipLx = g.x - 6 * sf, hipRx = g.x + 6 * sf;
+      var kneeLx = hipLx + sw * 9 * sf, kneeRx = hipRx + swB * 9 * sf;
+      var footLx = hipLx + sw * 16 * sf, footRx = hipRx + swB * 16 * sf;
+      limb(hipLx, hipY, kneeLx, g.y - 13 * sf - bob, 6.5 * sf, skin);
+      limb(kneeLx, g.y - 13 * sf - bob, footLx, g.y - 1 * sf, 5.5 * sf, skin);
+      limb(hipRx, hipY, kneeRx, g.y - 13 * sf - bob, 6.5 * sf, skin);
+      limb(kneeRx, g.y - 13 * sf - bob, footRx, g.y - 1 * sf, 5.5 * sf, skin);
+      /* 球鞋 */
+      c.fillStyle = '#f4f7ff';
+      c.beginPath(); c.ellipse(footLx + face * 3 * sf, g.y - 1 * sf, 7 * sf, 3.4 * sf, 0, 0, 6.3); c.fill();
+      c.beginPath(); c.ellipse(footRx + face * 3 * sf, g.y - 1 * sf, 7 * sf, 3.4 * sf, 0, 0, 6.3); c.fill();
+      c.strokeStyle = jerseyDark; c.lineWidth = 1 * sf; c.stroke();
+      /* 短裤 */
+      c.fillStyle = shorts;
       c.beginPath();
-      c.moveTo(g.x, g.y - 19 * sf); c.lineTo(g.x - 10 * sf + sw, g.y);
-      c.moveTo(g.x, g.y - 19 * sf); c.lineTo(g.x + 10 * sf - sw, g.y);
-      c.moveTo(g.x, g.y - 19 * sf); c.lineTo(g.x, g.y - 40 * sf);
-      c.stroke();
-      var armUp = (Bb.ball.owner === p.i) ? 8 * sf : 0;
-      c.lineWidth = 3.4 * sf;
+      c.moveTo(g.x - 11 * sf, hipY - 5 * sf); c.lineTo(g.x + 11 * sf, hipY - 5 * sf);
+      c.lineTo(g.x + 11 * sf, hipY + 5 * sf); c.lineTo(g.x + 2 * sf, hipY + 5 * sf);
+      c.lineTo(g.x, hipY - 2 * sf); c.lineTo(g.x - 2 * sf, hipY + 5 * sf);
+      c.lineTo(g.x - 11 * sf, hipY + 5 * sf); c.closePath(); c.fill();
+      /* 球衣躯干 */
+      c.fillStyle = jersey;
       c.beginPath();
-      c.moveTo(g.x, g.y - 35 * sf); c.lineTo(g.x - 12 * sf, g.y - 25 * sf - armUp);
-      c.moveTo(g.x, g.y - 35 * sf); c.lineTo(g.x + 12 * sf, g.y - 25 * sf + armUp * 0.4);
-      c.stroke();
-      c.fillStyle = col; c.beginPath(); c.arc(g.x, g.y - 49 * sf, 7.6 * sf, 0, 6.3); c.fill();
-      c.strokeStyle = mine ? '#fff' : 'rgba(255,255,255,.55)'; c.lineWidth = 1.5 * sf; c.stroke();
+      c.moveTo(g.x - 11 * sf, hipY - 4 * sf);
+      c.lineTo(g.x - 12 * sf, shoY + 3 * sf);
+      c.quadraticCurveTo(g.x, shoY - 4 * sf, g.x + 12 * sf, shoY + 3 * sf);
+      c.lineTo(g.x + 11 * sf, hipY - 4 * sf); c.closePath(); c.fill();
+      c.strokeStyle = jerseyDark; c.lineWidth = 1.2 * sf; c.stroke();
+      c.fillStyle = '#fff'; c.font = 'bold ' + Math.round(11 * sf) + 'px system-ui'; c.textAlign = 'center';
+      c.fillText(String(p.no + 1), g.x, shoY + 15 * sf);
+      /* 手臂：默认反向摆动；投篮 / 盖帽举手、肘击挥臂、持球护球 */
+      var hxL = g.x - 12 * sf + swB * 10 * sf, hyL = shoY + 16 * sf - Math.abs(swB) * 4 * sf;
+      var hxR = g.x + 12 * sf + sw * 10 * sf, hyR = shoY + 16 * sf - Math.abs(sw) * 4 * sf;
+      if (shoot || block) {
+        hxL = g.x - 10 * sf; hyL = shoY - 25 * sf;
+        hxR = g.x + 10 * sf; hyR = shoY - 25 * sf;
+        if (block) { hxL = g.x - 14 * sf; hyL = shoY - 30 * sf; }
+      } else if (elbow) {
+        hxR = g.x + face * 26 * sf; hyR = shoY + 2 * sf;
+        hxL = g.x - 10 * sf; hyL = shoY + 14 * sf;
+      } else if (Bb.ball.owner === p.i) {
+        hxR = g.x + 14 * sf; hyR = shoY + 6 * sf;
+      }
+      limb(g.x - 11 * sf, shoY + 3 * sf, hxL, hyL + 5 * sf, 6 * sf, jersey);
+      limb(hxL, hyL + 5 * sf, hxL, hyL, 5 * sf, skin);
+      limb(g.x + 11 * sf, shoY + 3 * sf, hxR, hyR + 5 * sf, 6 * sf, jersey);
+      limb(hxR, hyR + 5 * sf, hxR, hyR, 5 * sf, skin);
+      c.fillStyle = skin;
+      c.beginPath(); c.arc(hxL, hyL, 3.4 * sf, 0, 6.3); c.fill();
+      c.beginPath(); c.arc(hxR, hyR, 3.4 * sf, 0, 6.3); c.fill();
+      /* 头：大圆脸 + 头发 + 眼睛 + 嘴 */
+      var headY = shoY - 15 * sf;
+      c.fillStyle = skin; c.beginPath(); c.arc(g.x, headY, 10.5 * sf, 0, 6.3); c.fill();
+      c.strokeStyle = 'rgba(80,50,30,.35)'; c.lineWidth = 1 * sf; c.stroke();
+      c.fillStyle = hair; c.beginPath(); c.arc(g.x, headY - 1.5 * sf, 10.5 * sf, Math.PI * 1.02, Math.PI * 1.98); c.fill();
+      c.fillStyle = '#fff';
+      c.beginPath(); c.ellipse(g.x + face * 2 * sf - 3.6 * sf, headY - 1 * sf, 2.2 * sf, 2.6 * sf, 0, 0, 6.3); c.fill();
+      c.beginPath(); c.ellipse(g.x + face * 2 * sf + 3.6 * sf, headY - 1 * sf, 2.2 * sf, 2.6 * sf, 0, 0, 6.3); c.fill();
+      c.fillStyle = '#20222e';
+      c.beginPath(); c.arc(g.x + face * 2.5 * sf - 3.6 * sf, headY - 1 * sf, 1.2 * sf, 0, 6.3); c.fill();
+      c.beginPath(); c.arc(g.x + face * 2.5 * sf + 3.6 * sf, headY - 1 * sf, 1.2 * sf, 0, 6.3); c.fill();
+      c.strokeStyle = '#a9583f'; c.lineWidth = 1.3 * sf; c.lineCap = 'round';
+      c.beginPath(); c.arc(g.x + face * 2 * sf, headY + 2.5 * sf, 3 * sf, 0.15, Math.PI - 0.15); c.stroke();
       if (p.stun > 0) {
         c.fillStyle = '#ffe27a'; c.font = 'bold ' + Math.round(12 * sf) + 'px system-ui'; c.textAlign = 'center';
-        c.fillText('✦', g.x, g.y - 62 * sf);
+        c.fillText('✦', g.x, headY - 18 * sf);
       }
     }
-    c.fillStyle = '#fff'; c.font = 'bold ' + Math.round(10 * sf) + 'px system-ui'; c.textAlign = 'center';
-    c.fillText(String(p.no + 1), g.x, g.y - 64 * sf);
+    /* 控制标识 / 号码 / 名字 */
+    c.fillStyle = 'rgba(255,255,255,.9)'; c.font = 'bold ' + Math.round(10 * sf) + 'px system-ui'; c.textAlign = 'center';
+    if (!ctrl) { c.fillText(String(p.no + 1), g.x, g.y - 80 * sf); }
     if (ctrl) {
       c.fillStyle = '#ffe27a';
-      c.beginPath(); c.moveTo(g.x, g.y - 72 * sf); c.lineTo(g.x - 6 * sf, g.y - 82 * sf);
-      c.lineTo(g.x + 6 * sf, g.y - 82 * sf); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(g.x, g.y - 74 * sf); c.lineTo(g.x - 6 * sf, g.y - 84 * sf);
+      c.lineTo(g.x + 6 * sf, g.y - 84 * sf); c.closePath(); c.fill();
     }
     if (!mine) {
-      c.fillStyle = 'rgba(255,255,255,.75)'; c.font = Math.round(10 * sf) + 'px system-ui';
-      c.fillText(p.name, g.x, g.y - 88 * sf);
+      c.fillStyle = 'rgba(255,255,255,.78)'; c.font = Math.round(10 * sf) + 'px system-ui';
+      c.fillText(p.name, g.x, g.y - 90 * sf);
     }
   }
   function bbDraw() {
@@ -14890,6 +14974,7 @@ body{overscroll-behavior-y:contain}
     for (i = 0; i < Bb.ps.length && i < a.length; i++) {
       q = a[i];
       Bb.ps[i].x = q[0]; Bb.ps[i].y = q[1]; Bb.ps[i].ang = q[2]; Bb.ps[i].downT = q[3] || 0;
+      Bb.ps[i].run = q[4] || 0; Bb.ps[i].shootT = q[5] || 0; Bb.ps[i].elbowT = q[6] || 0; Bb.ps[i].blockT = q[7] || 0;
     }
     var bb = d.b || [];
     Bb.ball.x = bb[0]; Bb.ball.y = bb[1]; Bb.ball.z = bb[2] || 0;
@@ -14910,7 +14995,8 @@ body{overscroll-behavior-y:contain}
     var i, a = [], p, b = Bb.ball;
     for (i = 0; i < Bb.ps.length; i++) {
       p = Bb.ps[i];
-      a.push([Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.ang * 100) / 100, Math.round((p.downT || 0) * 10) / 10]);
+      a.push([Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.ang * 100) / 100, Math.round((p.downT || 0) * 10) / 10,
+        Math.round((p.run || 0) * 100) / 100, Math.round((p.shootT || 0) * 100) / 100, Math.round((p.elbowT || 0) * 100) / 100, Math.round((p.blockT || 0) * 100) / 100]);
     }
     bbNetSend({ k: 'bbsnap', t: Math.round(Bb.t * 10) / 10, s: Bb.score, c: Bb.ctrl, p: a,
       b: [Math.round(b.x), Math.round(b.y), Math.round(b.z), b.owner, b.last,
@@ -15212,7 +15298,7 @@ body{overscroll-behavior-y:contain}
       Mp: Mp, mpCreate: mpCreate, mpJoin: mpJoin, mpSend: mpSend, mpUi: mpUi,
       mpSendSnap: mpSendSnap, mpSendScene: mpSendScene, mpEndMp: mpEndMp,
       Bb: Bb, BbN: BbN, bbProj: bbProj, bbUnproj: bbUnproj, bbBegin: bbBegin, bbStep: bbStep,
-      bbDraw: bbDraw, bbShoot: bbShoot, bbElbow: bbElbow, bbQuick: bbQuick, bbLong: bbLong,
+      bbDraw: bbDraw, bbDrawStick: bbDrawStick, bbShoot: bbShoot, bbElbow: bbElbow, bbQuick: bbQuick, bbLong: bbLong,
       bbBlock: bbBlock, bbSteal: bbSteal, bbPass: bbPass, bbBallStep: bbBallStep, bbScore: bbScore,
       bbSwitch: bbSwitch, bbHoldStart: bbHoldStart, bbHoldEnd: bbHoldEnd, bbFinish: bbFinish, bbLobby: bbLobby,
       bbNetSend: bbNetSend, bbOnNet: bbOnNet, bbApplySnap: bbApplySnap, bbInputVec: bbInputVec
