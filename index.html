@@ -1668,7 +1668,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '4.4.1';
+  var APP_VER = '4.4.2';
   var APP_DATE = '2026-12-20';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
@@ -14219,7 +14219,7 @@ body{overscroll-behavior-y:contain}
         refreshAll();
       });
   }
-  /* ================= v4.4.1 篮球模式（2.5D 立体侧视街机 / 真实投篮物理 / 空接 / 跳投保护 / 双人联机 / 失球答题 / 轻松难度） =================
+  /* ================= v4.4.2 篮球模式（2.5D 立体侧视街机 / 双击暴扣 / 真实投篮物理 / 空接 / 跳投保护 / 双人联机 / 失球答题 / 轻松难度） =================
      侧视世界：x 横向 0..BB_W，z 为离地高度（地面 0），屏幕 sy = BB_GROUND - z。
      投篮走真实抛物线 + 篮筐/篮板碰撞（空心 / 擦框 / 打板 / 弹框），力度靠蓄力条控制。
      房主权威跑完整物理，队友只发输入、收快照。状态集中在 Bb / BbN，与枪战 Raid / Mp 完全隔离。 */
@@ -14236,7 +14236,7 @@ body{overscroll-behavior-y:contain}
     ball: { x: BB_W / 2, z: 40, vx: 0, vz: 0, owner: -1, last: -1, flight: null, noPickT: 0, spin: 0 },
     keys: {}, mx: 0, my: 0, hasAim: false,
     joy: { on: false, id: -1, x: 0, y: 0, ox: 0, oy: 0 },
-    space: { down: false, t: 0 }, actQ: 0, actP: 0, actQuick: 0, actLong: 0, actAlley: 0, actCross: 0,
+    space: { down: false, t: 0, quickAt: 0 }, actQ: 0, actP: 0, actQuick: 0, actLong: 0, actAlley: 0, actCross: 0, actDunk: 0,
     goalT: 0, toastT: 0, tip: '', fx: [], animT: 0, quiz: null,
     cvs: null, ctx: null, dpr: 1, cw: 0, ch: 0, scale: 1, ox: 0, oy: 0,
     raf: 0, last: 0, touch: false
@@ -14269,7 +14269,7 @@ body{overscroll-behavior-y:contain}
   function bbClearInput() {
     Bb.keys = {};
     Bb.actQ = 0; Bb.actP = 0; Bb.actQuick = 0; Bb.actLong = 0; Bb.actAlley = 0; Bb.actCross = 0; Bb.actJump = 0;
-    Bb.space.down = false; Bb.space.t = 0;
+    Bb.space.down = false; Bb.space.t = 0; Bb.space.quickAt = 0; Bb.actDunk = 0;
     Bb.joy.x = 0; Bb.joy.y = 0;
   }
   /* 跳投保护：蓄力 → 起跳 → 出手前不可被肘击/抢断/近身盖帽打断；球出手后（飞行中）仍可被盖帽 */
@@ -14480,6 +14480,25 @@ body{overscroll-behavior-y:contain}
     Bb.fx.push({ k: 'pass', x: pl.x, z: 58, t: 0.7 });
     sfx('enemy'); bbSay('空接！' + mate.name + ' 起跳！', 1.2);
   }
+  /* 双击空格：持球且靠近篮筐时起跳飞扣（必进 2 分，起跳后不可被打断） */
+  function bbDunk(pl) {
+    if (!pl || pl.downT > 0 || pl.stun > 0) { return false; }
+    var b = Bb.ball;
+    if (b.owner !== pl.i) { bbSay('先拿到球再扣！', 0.7); return false; }
+    var hoop = BB_HOOP[pl.team === 0 ? 1 : 0];
+    var dx = Math.abs(hoop.x - pl.x);
+    if (dx > 175) { bbSay('离篮筐太远，靠近点再双击！', 1.1); return false; }
+    var dir = hoop.x >= pl.x ? 1 : -1;
+    pl.dir = dir; pl.cd = 0.75; pl.dunkT = 0.62; pl.shootT = 0;
+    pl.airborne = true; pl.vz = 450;
+    b.owner = -1; b.last = pl.team; b.noPickT = 0.85; b.flight = null;
+    b.flight = { kind: 'dunk', team: pl.team, shooter: pl.i,
+      from: { x: pl.x, z: 58 + (pl.z || 0) }, to: { x: hoop.x, z: RIM_Z + 14 },
+      t: 0, dur: 0.5, pts: 2 };
+    Bb.fx.push({ k: 'dunk', x: hoop.x, z: RIM_Z, t: 0.9 });
+    sfx('enemy'); bbSay('双手暴扣！', 1.2);
+    return true;
+  }
   function bbBlock(pl) {
     if (pl.blockCd > 0) { return; }
     pl.blockCd = 1.0; pl.blockT = 0.45; bbJump(pl);
@@ -14639,6 +14658,18 @@ body{overscroll-behavior-y:contain}
   function bbBallStep(dt) {
     var b = Bb.ball, i, p;
     b.noPickT = Math.max(0, b.noPickT - dt);
+    if (b.flight && b.flight.kind === 'dunk') {
+      var fdk = b.flight; fdk.t += dt;
+      var kd = Math.min(1, fdk.t / fdk.dur);
+      b.x = fdk.from.x + (fdk.to.x - fdk.from.x) * kd;
+      b.z = fdk.from.z + (fdk.to.z - fdk.from.z) * kd + Math.sin(Math.PI * kd) * 20;
+      if (kd >= 1) {
+        b.flight = null; b.x = BB_HOOP[fdk.team === 0 ? 1 : 0].x; b.z = RIM_Z - 10;
+        bbScore(fdk.team, { pts: 2 });
+        Bb.fx.push({ k: 'dunk', x: b.x, z: RIM_Z, t: 0.9 });
+      }
+      return;
+    }
     if (b.flight && b.flight.kind === 'alley') {
       var fl = b.flight; fl.t += dt;
       var k = Math.min(1, fl.t / fl.dur);
@@ -14782,6 +14813,8 @@ body{overscroll-behavior-y:contain}
   }
   function bbHoldStart() {
     if (!Bb.on || Bb.paused || Bb.space.down) { return; }
+    var _n = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    if (Bb.space.quickAt && _n < Bb.space.quickAt) { Bb.space.quickAt = 0; Bb.actDunk = 1; }
     Bb.space.down = true; Bb.space.t = 0;
   }
   function bbHoldEnd() {
@@ -14789,7 +14822,8 @@ body{overscroll-behavior-y:contain}
     var t = Bb.space.t;
     Bb.space.down = false; Bb.space.t = 0;
     if (!Bb.on || Bb.paused) { return; }
-    if (t >= 0.2) { Bb.actLong = t; } else { Bb.actQuick = 1; }
+    if (t >= 0.2) { Bb.actLong = t; }
+    else { Bb.space.quickAt = ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) + 170; }
   }
   function bbPhysStep(pl, dt) {
     pl.cd = Math.max(0, pl.cd - dt);
@@ -14812,6 +14846,7 @@ body{overscroll-behavior-y:contain}
     if (Bb.actJump) { bbJump(pl); Bb.actJump = 0; }
     if (Bb.actQ) { bbSwitch(0); Bb.actQ = 0; }
     if (Bb.actP) { bbPass(pl); Bb.actP = 0; }
+    if (Bb.actDunk) { bbDunk(pl); Bb.actDunk = 0; }
     if (Bb.actQuick) { bbQuick(pl); Bb.actQuick = 0; }
     if (Bb.actLong) { bbLong(pl, Bb.actLong); Bb.actLong = 0; }
     if (Bb.actAlley) { bbAlley(pl); Bb.actAlley = 0; }
@@ -14833,6 +14868,7 @@ body{overscroll-behavior-y:contain}
       if (inp.f & 4) { bbPass(pl); }
       if (inp.f & 8) { bbAlley(pl); }
       if (inp.f & 16) { bbCrossover(pl); }
+      if (inp.f & 32) { bbDunk(pl); }
     } else { bbPhysStep(pl, dt); }
   }
   function bbSwitch(team) {
@@ -14915,6 +14951,8 @@ body{overscroll-behavior-y:contain}
     if (dt < 0) { dt = 0; }
     Bb.animT += dt;
     if (!Bb.paused && !Bb.quiz) {
+      var _qn = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      if (Bb.space.quickAt && _qn >= Bb.space.quickAt) { Bb.space.quickAt = 0; Bb.actQuick = 1; }
       if (Bb.net && Bb.role === 'guest') { bbGuestTick(dt); }
       else { bbStep(dt); }
       var _i, _p;
@@ -15293,6 +15331,7 @@ body{overscroll-behavior-y:contain}
     if (Bb.actP) { f |= 4; Bb.actP = 0; }
     if (Bb.actAlley) { f |= 8; Bb.actAlley = 0; }
     if (Bb.actCross) { f |= 16; Bb.actCross = 0; }
+    if (Bb.actDunk) { f |= 32; Bb.actDunk = 0; }
     var jp = Bb.actJump ? 1 : 0; Bb.actJump = 0;
     bbNetSend({ k: 'bbin', mv: Math.round(mv * 100) / 100, jp: jp, f: f, h: Math.round(h * 100) / 100, sw: Bb.actQ ? 1 : 0, hd: Bb.space.down ? 1 : 0 });
     if (Bb.actQ) { Bb.actQ = 0; }
@@ -15574,7 +15613,7 @@ body{overscroll-behavior-y:contain}
       bbSwitch: bbSwitch, bbHoldStart: bbHoldStart, bbHoldEnd: bbHoldEnd, bbFinish: bbFinish, bbLobby: bbLobby,
       bbNetSend: bbNetSend, bbOnNet: bbOnNet, bbApplySnap: bbApplySnap, bbInputVec: bbInputVec,
       bbNetTick: bbNetTick, bbPeerStep: bbPeerStep, bbAi: bbAi, bbBallStep: bbBallStep,
-      bbShooting: bbShooting, bbKeyName: bbKeyName, bbClearInput: bbClearInput
+      bbShooting: bbShooting, bbKeyName: bbKeyName, bbClearInput: bbClearInput, bbDunk: bbDunk
     };
   }
   /* ================= v2.2.0 主屏 App（PWA）================= */
