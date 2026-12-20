@@ -1092,7 +1092,7 @@ body{overscroll-behavior-y:contain}
 .fb-dur button{padding:6px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .fb-dur button.on{background:var(--accent);color:#10140e;border-color:var(--accent)}
 .fb-stage{display:none}
-.fb-stage.on{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:200;background:#07120c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.fb-stage.on{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:200;background:#0b0d16;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .fb-stage canvas{display:block;width:100%;height:100%}
 .fb-top{position:absolute;left:0;right:0;top:0;display:flex;gap:7px;align-items:flex-start;justify-content:space-between;padding:calc(7px + env(safe-area-inset-top)) 9px 0;pointer-events:none}
 .fb-score{display:flex;align-items:center;gap:8px;background:rgba(6,16,10,.88);border:1px solid var(--line);border-radius:10px;padding:5px 11px;color:#eaf3ea;font-weight:800;font-size:19px}
@@ -1203,7 +1203,7 @@ body{overscroll-behavior-y:contain}
     <button class="tab" data-view="supply"><svg viewBox="0 0 24 24"><path d="M4 9.5h16v10.4H4z"/><path d="M4 9.5 12 3l8 6.5M9.5 19.9v-6.3h5v6.3"/></svg>补给站</button>
     <button class="tab" data-view="raid"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 1.6v4M12 18.4v4M1.6 12h4M18.4 12h4M12 8.6v6.8M8.6 12h6.8"/></svg>行动</button>
     <button class="tab" data-view="radio"><svg viewBox="0 0 24 24"><rect x="3.6" y="7.4" width="16.8" height="11.4" rx="1.6"/><path d="M8.6 7.4V5.2h6.8v2.2"/><path d="M3.6 12.4h16.8"/></svg>装备台</button>
-    <button class="tab" data-view="football"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m12 7.2 3.3 2.4-1.3 3.9H10l-1.3-3.9zM6.2 10.2 3.6 8.4M17.8 10.2l2.6-1.8M9.4 17l-1.6 3M14.6 17l1.6 3"/></svg>足球</button>
+    <button class="tab" data-view="basketball"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4v17.2M5.8 5.8c3.5 3 3.5 9.4 0 12.4M18.2 5.8c-3.5 3-3.5 9.4 0 12.4"/></svg>篮球</button>
   </nav>
 
 <main class="wrap">
@@ -1518,11 +1518,11 @@ body{overscroll-behavior-y:contain}
       <div class="radio-tip">进场要交白金入场费。<b>阵亡惩罚</b>：阵亡时带进图的<b>枪和防弹衣都会当场掉落丢失</b>（自动退回 M9 手枪和战术背心），想再带就得回军火库重新采购；而<b>成功撤离或主动撤离只结算物资、装备能保住</b>，所以血少了就果断往绿色撤离点跑。焦土前线是无限复活模式，阵亡不掉装备。地图里散布物资箱，站上去会自动开箱；打死的敌人也会掉东西。把物资背到绿色「撤离点」站满 3 秒才算成功带走；阵亡或超时，这一趟的物资全部丢失。<b>蜂林谷的河道与攻击艇</b>：「蜂林谷」地图中间横着一条蓝色的「长弓溪」，<b>涉水移动会变慢</b>（大约七成速度），水面上有三座褐色木桥，走桥上不减速；溪边停着一艘<b>攻击艇</b>——走到艇旁按 E（手机端点右下角「上艇」）登艇，WASD 驾驶，艇只能在溪水里开、上不了岸；按住左键 / 空格发射<b>舰炮</b>，炮弹是<b>范围伤害</b>，一发就能轰掉一小片敌人，弹舱 6 发、打空按 R（或点「换弹」）装填。敌人打你时先掉艇的血，艇被打爆会把你掀进水里并掉一点血，所以别硬顶着火力往前冲；想下艇随时按 E。<b>钓鱼赚币（河边找老渔夫拿鱼竿）</b>：在「蜂林谷」沿着河道走，河岸边站着一位特殊 NPC「<b>老渔夫</b>」——走到他旁边按 E（手机点右下角「和 老渔夫 交谈」）聊两句，他会送你一根<b>鱼竿</b>（每个账号只需拿一次，永久有效）。有了鱼竿，站在<b>任何水边</b>——长弓溪的河边，或者<b>每张地图都有的小水塘</b>边——按 F 就能抛竿（手机点「钓 N 条」按钮）；鱼漂沉下去的那一瞬间<b>再按一次 F 提竿</b>，手慢了鱼就跑了。抛竿的时候<b>别走动、别开枪</b>，不然会惊跑鱼。钓上来的鱼会直接放进补给站的「<b>渔获鱼篓</b>」，不会因为阵亡丢失，去补给站点「一键卖光鱼篓」就能换成白金。鱼的档次跟着地图难度走：白坝哨站多是鲫鱼，机龙暴台容易上大青鱼、金鳞锦鲤（一条值 620）。每次行动最多钓 6 条。<b>刷卡房间</b>：每张地图有金色描边的上锁房间（白坝哨站 1 间、蜂林谷 2 间、蚕蚀旧城 3 间、囚矿区 3 间、机龙暴台 3 间、蚕蚀反应堆 3 间），门卡可以直接开（击倒敌人、开箱子有概率掉门卡）；没有门卡就在门口答对 5 道数学题应急解锁，答错的题自动录入错题本。房间可能是惊喜物资库，也可能是陷阱或伏兵。电脑端走到门口按 E 开门。<b>焦土前线</b>是占领模式：没有物资箱、没有刷卡房间，站到 A / B / C 三个蓝色据点圈里、把敌人清出圈外就能推进占领；占领一个据点 +40 白金，并且它就成了你的复活点——阵亡后 3 秒原地满血复活，无限次不结束，抢下全部 3 个据点即获胜（入场 180 白金）。出发前可以在上面选一个「搭档账号」，它会作为强力队友和你一起作战；还没有第二个账号的话，点「＋ 立即新建搭档账号」一键建一个就行。<b>战备技能</b>：去「装备台 · 战备技能树」用白金解锁技能节点——<b>主动技</b>装 G / C 槽、<b>大招</b>装 V 槽，进图后按对应键释放（手机点右下角三个技能按钮），放完进冷却；<b>被动节点</b>（好头 / 刀皮 / 蓄电池 / 精制钢铁 / 挖矿）解锁即永久生效、可以叠加，汇总成你的战备属性：生命上限、减伤、移速、击杀收益。<b>注意：现在战场难度 ×2</b>——所有敌人的血量和伤害都翻了一倍；<b>物价也 ×3</b>——武器、装具、战备、补给站和入场费全部是 3 倍价（<b>一万的白金典藏枪皮 / 刀皮和改枪台配件不涨价</b>），想买东西就得多在训练场答题赚白金。<b>两把新枪</b>：AA-12 连发散弹枪按住左键就能全自动连喷，一枪喷出六颗弹丸，贴脸最猛；M134 加特林弹链无限、<b>永不需要换弹</b>，射速拉满但单发伤害低、弹道偏散，适合中近距离一路压着打。<b>AWM「A 大」狙击枪</b>：栓动重狙，打中普通敌人<b>一枪一个</b>直接送走，但 <b>BOSS 打不死</b>——只会掉一大截血，拉栓慢，必须站稳了再瞄。<b>机龙暴台</b>是新增的顶级地图：发射场跑道开阔、掩体稀少、火力最猛，BOSS「枪火」盘踞在暴台控制中心，打倒它可拿 180 白金和 3 件稀缺物资，A 大在这里最好用。<b>蚕蚀反应堆 · 核辐射</b>是新增的地图：厂区地上铺着好几片发绿光的<b>核辐射区</b>——站进去会持续掉血，而且<b>护甲和减伤都挡不住</b>，只能绕开或者一口气冲过去；右上角小地图上也用绿圈标了位置；辐射圈里还额外埋着高价值物资箱，想拿就得进去扛几秒。厂区里有「反应堆控制室」「汽轮机房」「废料库」三间加锁房间，冷却水池也能钓鱼。<b>近战刀与武器外观</b>：军火库下面新加了「近战军械」和「武器外观」两块。近战刀进图后按 <b>1</b> 端枪、按 <b>2</b> 拔刀（手机点右下角「切刀 / 切枪」按钮，键盘 <b>Q</b> 也能快速切换）；<b>拔刀的那一刻，手里这把刀会被直接画在角色身上</b>，挥刀时还会扫出一道刀光。刀不用换弹、可以一直砍，但必须贴到敌人身边才够得着——开山砍刀一刀能去半管血，武士刀「鬼切」普通敌人一刀一个（BOSS 砍不死但吃满伤害），军用工兵铲扇形最宽、被围住时最好用；弹匣打空或者摸到敌人背后时，切刀比站着换弹划算。枪皮和刀皮买一次永久生效：装备哪款，进图后手里的枪和刀就是哪款涂装，点一下就能换。其中「花海」（只给 QBZ95-1）和「恶魔之眼」（只给 MP7）是孩子手绘的一万典藏专属皮，预览画的就是那把专属枪，不随黑市涨价；其余普通皮全枪全刀通用。<b>改枪台</b>在装备台：手电筒 / 前握把 / 枪托 / 激光指示器四类配件买一次永久生效——握把和激光让弹道更集中、枪托让射速更快、手电筒在黑夜模式里照得更远。<b>黑夜 · 断电城区</b>是新增夜战图：进场后整张图断电，视野只剩手电筒照出的那道扇形光，光随你转向、越远越暗；没装手电只有一支微弱基础手电，装了「战术手电筒」光束明显变远变亮，加「激光指示器」还能把光锥收窄照得更远。</div>
     </div>
   </section>
-  <section class="view" id="view-football">
+  <section class="view" id="view-basketball">
     <div class="panel">
-      <div class="panel-title"><span class="bar"></span>足球模式 · 白金国联赛<small>5 人制 · 含守门员</small></div>
+      <div class="panel-title"><span class="bar"></span>篮球模式 · 白金国街球赛<small>3v3 · 2.5D 火柴人</small></div>
       <div class="fb-mode-grid">
-        <button class="fb-mode on" id="fbModeSolo" type="button"><b>⚽ 单人练习</b><span>你带蓝队，电脑带红队。按 Q / Tab 在 4 名队员和守门员之间来回切换。</span></button>
+        <button class="fb-mode on" id="fbModeSolo" type="button"><b>🏀 单人练习</b><span>你带蓝队，电脑带红队。按 Q / Tab 在控卫、分卫、中锋之间来回切换。</span></button>
         <button class="fb-mode" id="fbModeNet" type="button"><b>🌐 双人对战</b><span>各带一队：房主蓝队、队友红队。同一个 4 位房间码进同一场比赛。</span></button>
       </div>
       <div class="fb-dur" id="fbDur">比赛时长<button data-dur="120" type="button">2 分钟</button><button class="on" data-dur="180" type="button">3 分钟</button><button data-dur="300" type="button">5 分钟</button></div>
@@ -1534,7 +1534,7 @@ body{overscroll-behavior-y:contain}
             <input class="mp-code-in" id="fbCodeIn" maxlength="4" placeholder="房间码" autocomplete="off" autocapitalize="characters">
             <button class="mini-btn ghost" id="btnFbJoin" type="button" style="flex:0 0 92px">加入</button>
           </div>
-          <div class="mp-note">房主建房后把 <b>4 位房间码</b> 告诉对手；对手输码加入后，由<b>房主点「开球」</b>一起进场。房主蓝队先开球。</div>
+          <div class="mp-note">房主建房后把 <b>4 位房间码</b> 告诉对手；对手输码加入后，由<b>房主点「开球」</b>一起进场。房主蓝队先持球。</div>
         </div>
         <div class="mp-room" id="fbNetRoom" style="display:none">
           <div class="mp-big-code" id="fbBigCode">----</div>
@@ -1547,15 +1547,15 @@ body{overscroll-behavior-y:contain}
     <div class="panel">
       <div class="panel-title"><span class="bar"></span>怎么玩<small>进攻 · 防守 · 切换</small></div>
       <div class="radio-tip">
-        <b>电脑端</b>：<b>WASD</b> 跑动，<b>鼠标</b> 控制朝向，<b>空格 / 左键</b> 是智能键——自己带球就朝鼠标点踢（离球门远就是大脚长传），对手带球贴身就飞铲，脚下有散球就朝鼠标点解围；<b>F</b> 假动作晃开贴身防守（球不丢，还有一小段加速，1.1 秒冷却）；<b>右键 / J</b> 短传给队友，<b>Q 或 Tab</b> 在场上队员和守门员之间来回切换，<b>Esc</b> 暂停。<br>
-        <b>手机 / 平板</b>：左下角摇杆跑动，点球场右半边就是往那儿踢，右下角 <b>射门/铲球 / 假动作 / 传球 / 换人</b> 按钮；点球场右半边任意位置就是朝那里射门。<br>
-        <b>规则</b>：每队 4 名场上队员 + 1 名守门员，把球打进对方球门得 1 分；球出边线换对方发球，出底线由守方门将开球；门将只能守在自己禁区里，但你可以切换到他亲自扑救。<b>切换不丢球权，是当前控球的人继续带球</b>。时间到比分高的一方获胜。<br>
-        <b>踢球方向</b>：鼠标点哪里，球就往哪里踢——射门、解围都照着点击点走。<b>看球权</b>：脚下有白色光圈的是当前你控制的人；头顶有箭头的是你队伍里正控球的人。K 铲球会向前滑一段，贴身时断球成功率最高（1.4 秒冷却）。
+        <b>电脑端</b>：<b>WASD</b> 跑动，<b>鼠标</b> 控制朝向。<b>空格短按</b>——自己持球就是<b>肘击</b>，把贴身对手击倒 2 秒；对手持球就是<b>抢断</b>；脚下有散球就捡起来。<b>空格长按</b>——自己持球<b>蓄力投篮</b>（头顶蓄力环越接近满格越准，三分线外算 3 分），对手出手或持球时是<b>盖帽</b>，散球时抢篮板。投篮按住 0.3~1.1 秒，离篮筐越远要按得越久。<b>右键 / J</b> 传球，<b>Q 或 Tab</b> 换人，<b>Esc</b> 暂停。<br>
+        <b>手机 / 平板</b>：左下摇杆跑动，点球场右半边瞄准；右下角「投篮/盖帽」按钮<b>按住蓄力、松手出手</b>，轻点就是肘击/抢球。<br>
+        <b>规则</b>：每队 3 人（控卫 / 分卫 / 中锋），没有守门员。把球投进对方篮筐得分，三分线外 3 分、线内 2 分。被肘击倒地 2 秒内不能移动、不能动作，倒地时若持球球会脱手。时间到比分高的一方获胜。<br>
+        <b>看球权</b>：脚下有白色光圈的是你当前控制的人；头顶有箭头的是你队里持球的人。橙色小球是篮球，投篮时会划出 2.5D 抛物线。
       </div>
     </div>
     <div class="panel">
-      <div class="panel-title"><span class="bar"></span>联赛战绩</div>
-      <div class="stat-grid"><div class="stat"><b id="fbWin">0</b><span>胜场</span></div><div class="stat"><b id="fbDraw">0</b><span>平局</span></div><div class="stat"><b id="fbLose">0</b><span>负场</span></div><div class="stat"><b id="fbGoals">0</b><span>累计进球</span></div></div>
+      <div class="panel-title"><span class="bar"></span>街球战绩</div>
+      <div class="stat-grid"><div class="stat"><b id="fbWin">0</b><span>胜场</span></div><div class="stat"><b id="fbDraw">0</b><span>平局</span></div><div class="stat"><b id="fbLose">0</b><span>负场</span></div><div class="stat"><b id="fbGoals">0</b><span>累计得分</span></div></div>
       <div class="radio-tip">战绩存在本机浏览器里；单人练习和双人对战都算。</div>
     </div>
   </section>
@@ -1626,17 +1626,17 @@ body{overscroll-behavior-y:contain}
   <div class="fb-top">
     <div class="fb-score"><span class="t-blue">蓝队</span><b id="fbScore">0 : 0</b><span class="t-red">红队</span></div>
     <div class="fb-clock"><small>剩余</small><span id="fbClock">3:00</span></div>
-    <div class="fb-ctrl"><small>当前控制</small><span id="fbCtrlName">前锋</span></div>
+    <div class="fb-ctrl"><small>当前控制</small><span id="fbCtrlName">中锋</span></div>
     <div class="fb-act"><button class="mini-btn ghost" id="btnFbPause" type="button">暂停</button></div>
   </div>
   <div class="fb-toast" id="fbToast"></div>
   <div class="fb-bottom">
-    <div class="fb-hint" id="fbHint">WASD 跑动 · 点哪踢哪 · 空格/左键 射门·铲球 · F 假动作 · 右键传球 · Q 换人</div>
+    <div class="fb-hint" id="fbHint">WASD 跑动 · 空格短按 肘击/抢球 · 长按 投篮/盖帽 · J 传球 · Q 换人</div>
     <div class="fb-act-row">
         <button class="mini-btn" id="btnFbSwitch" type="button">换人 Q</button>
-        <button class="mini-btn" id="btnFbFeint" type="button">假动作 F</button>
+        <button class="mini-btn" id="btnFbFeint" type="button">肘击/抢球</button>
         <button class="mini-btn" id="btnFbPass" type="button">传球</button>
-        <button class="mini-btn go" id="btnFbShoot" type="button">射门/铲球</button>
+        <button class="mini-btn go" id="btnFbShoot" type="button">投篮/盖帽（长按）</button>
     </div>
   </div>
   <div class="fb-joy" id="fbJoy"><i></i></div>
@@ -1665,8 +1665,8 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '4.0.0';
-  var APP_DATE = '2026-12-19';
+  var APP_VER = '4.1.0';
+  var APP_DATE = '2026-12-20';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
   var LS_FORM = 'wb_mathdelta_form_v1';
@@ -13662,7 +13662,7 @@ body{overscroll-behavior-y:contain}
     /* 联机大厅：创建 / 加入 / 退出房间的按钮绑定 */
     mpBind();
     /* 足球模式：大厅 / 玩法 / 联机按钮绑定 */
-    fbBind();
+    bbBind();
     /* 切走窗口时浏览器不会补发 keyup：不清键就会一直朝原来的方向飘，
        还和反向键互相抵消 —— 表现就是「A / D 突然动不了」 */
     window.addEventListener('blur', function () { raidClearKeys(); Raid.mdown = false; }, false);
@@ -13919,7 +13919,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 视图切换 ================= */
   function switchView(name) {
-    var views = ['home', 'train', 'badge', 'wrong', 'supply', 'raid', 'radio', 'football'], i;
+    var views = ['home', 'train', 'badge', 'wrong', 'supply', 'raid', 'radio', 'basketball'], i;
     for (i = 0; i < views.length; i++) {
       var sec = byId('view-' + views[i]);
       if (sec) { sec.className = 'view' + (views[i] === name ? ' on' : ''); }
@@ -13936,7 +13936,7 @@ body{overscroll-behavior-y:contain}
     if (name === 'supply') { renderSupply(); }
     if (name === 'raid') { renderRaid(); }
     if (name === 'badge') { renderBadge(); }
-    if (name === 'football') { fbLobby(); }
+    if (name === 'basketball') { bbLobby(); }
     if (window.scrollTo) { window.scrollTo(0, 0); }
   }
 
@@ -14216,414 +14216,768 @@ body{overscroll-behavior-y:contain}
         refreshAll();
       });
   }
-  /* ================= v4.0.0 足球模式（5 人制 / 含守门员 / 双人联机对战） =================
-     世界坐标 1400×900，蓝队从左到右进攻。房主权威跑完整模拟，队友只发输入、收快照。
-     所有状态集中在 Fb / FbN，和枪战 Raid / Mp 完全隔离，互不干扰。 */
-  var FB_W = 1400, FB_H = 900, FB_GY0 = 348, FB_GY1 = 552;
-  var FB_ROLE = ['门将', '后卫', '后卫', '中场', '前锋'];
-  var FB_SPD = [182, 210, 210, 232, 242];
-  var Fb = {
+  /* ================= v4.1.0 篮球模式（3v3 / 2.5D 火柴人 / 双人联机对战） =================
+     世界坐标 1200×700，2.5D 透视投影；蓝队攻右筐、红队攻左筐。
+     房主权威跑完整模拟，队友只发输入、收快照。状态集中在 Bb / BbN，与枪战 Raid / Mp 完全隔离。 */
+  var BB_W = 1200, BB_H = 700;
+  var BB_ROLE = ['控卫', '分卫', '中锋'];
+  var BB_SPD = [252, 260, 230];
+  var BB_HOOP = [{ x: 92, y: 350 }, { x: BB_W - 92, y: 350 }];
+  var Bb = {
     on: false, over: false, paused: false, net: false, role: '', mode: 'solo', dur: 180,
-    W: FB_W, H: FB_H, t: 180, score: [0, 0], ps: [], ctrl: [3, 8],
-    ball: { x: FB_W / 2, y: FB_H / 2, vx: 0, vy: 0, z: 0, vz: 0, owner: -1, last: -1, noPick: -1, noPickT: 0 },
-    keys: {}, mx: FB_W / 2, my: FB_H / 2, mdown: false, rdown: false,
+    W: BB_W, H: BB_H, t: 180, score: [0, 0], ps: [], ctrl: [2, 5],
+    ball: { x: BB_W / 2, y: BB_H / 2, z: 0, vx: 0, vy: 0, owner: -1, last: -1, flight: null, noPickT: 0 },
+    keys: {}, mx: BB_W / 2, my: BB_H / 2, hasAim: false,
     joy: { on: false, id: -1, x: 0, y: 0, ox: 0, oy: 0 },
-    goalT: 0, goalBy: -1, toastT: 0, tip: '', fx: [],
+    space: { down: false, t: 0 }, actQ: 0, actP: 0, actQuick: 0, actLong: 0,
+    goalT: 0, toastT: 0, tip: '', fx: [],
     cvs: null, ctx: null, dpr: 1, cw: 0, ch: 0, scale: 1, ox: 0, oy: 0,
-    raf: 0, last: 0, touch: false, hasAim: false, actQ: 0, actK: 0, actP: 0, actS: 0, actF: 0
+    raf: 0, last: 0, touch: false
   };
-  var FbN = {
+  var BbN = {
     ws: null, connected: false, code: '', role: '', peer: false, peerName: '', err: '',
     peerInput: null, peerInAt: 0, lastSnap: 0, lastIn: 0, swCd: 0
   };
-  var FB_STAT_KEY = 'wb_mathops_fb_v1';
-  var fbStat = { win: 0, draw: 0, lose: 0, goal: 0 };
-  function fbLoadStat() {
+  var BB_STAT_KEY = 'wb_mathops_bb_v1';
+  var bbStat = { win: 0, draw: 0, lose: 0, pts: 0 };
+  function bbLoadStat() {
     try {
-      var s = JSON.parse(localStorage.getItem(FB_STAT_KEY) || 'null');
+      var s = JSON.parse(localStorage.getItem(BB_STAT_KEY) || 'null');
       if (s && typeof s === 'object') {
-        fbStat.win = Math.max(0, Number(s.win) || 0); fbStat.draw = Math.max(0, Number(s.draw) || 0);
-        fbStat.lose = Math.max(0, Number(s.lose) || 0); fbStat.goal = Math.max(0, Number(s.goal) || 0);
+        bbStat.win = Math.max(0, Number(s.win) || 0); bbStat.draw = Math.max(0, Number(s.draw) || 0);
+        bbStat.lose = Math.max(0, Number(s.lose) || 0); bbStat.pts = Math.max(0, Number(s.pts) || 0);
       }
     } catch (e) { }
   }
-  function fbSaveStat() { try { localStorage.setItem(FB_STAT_KEY, JSON.stringify(fbStat)); } catch (e) { } }
-  function fbRenderStat() {
-    setText('fbWin', fbStat.win); setText('fbDraw', fbStat.draw);
-    setText('fbLose', fbStat.lose); setText('fbGoals', fbStat.goal);
+  function bbSaveStat() { try { localStorage.setItem(BB_STAT_KEY, JSON.stringify(bbStat)); } catch (e) { } }
+  function bbRenderStat() {
+    setText('fbWin', bbStat.win); setText('fbDraw', bbStat.draw);
+    setText('fbLose', bbStat.lose); setText('fbGoals', bbStat.pts);
   }
-  function fbClamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
-  function fbDist(a, b) { return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
+  function bbClamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function bbDist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+  function bbPersp(y) { return 0.78 + 0.22 * (bbClamp(y, 0, BB_H) / BB_H); }
+  /* 2.5D：远端窄、近端宽；屏幕坐标由世界坐标投影而来 */
+  function bbProj(x, y) { var p = bbPersp(y); return { x: BB_W / 2 + (x - BB_W / 2) * p, y: 44 + y * 0.88 }; }
+  function bbUnproj(sx, sy) { var y = bbClamp((sy - 44) / 0.88, 0, BB_H); var p = bbPersp(y); return { x: BB_W / 2 + (sx - BB_W / 2) / p, y: y }; }
 
-  function fbMakePlayers() {
+  function bbMakePlayers() {
     var a = [], i;
     function mk(team, no, x, y) {
-      return { team: team, no: no, role: FB_ROLE[no], name: FB_ROLE[no], x: x, y: y, bx: x, by: y,
-        ang: team === 0 ? 0 : Math.PI, spd: FB_SPD[no], cd: 0, vx: 0, vy: 0,
-        feintCd: 0, feintT: 0, stun: 0, tackleCd: 0, tackleT: 0, step: Math.random() * 6 };
+      return { team: team, no: no, role: BB_ROLE[no], name: BB_ROLE[no], x: x, y: y, bx: x, by: y,
+        ang: team === 0 ? 0 : Math.PI, spd: BB_SPD[no], cd: 0, elbowCd: 0, blockCd: 0,
+        downT: 0, stun: 0, step: Math.random() * 6 };
     }
-    a.push(mk(0, 0, 78, 450), mk(0, 1, 280, 286), mk(0, 2, 280, 614), mk(0, 3, 520, 450), mk(0, 4, 710, 450));
-    a.push(mk(1, 0, FB_W - 78, 450), mk(1, 1, FB_W - 280, 286), mk(1, 2, FB_W - 280, 614),
-      mk(1, 3, FB_W - 520, 450), mk(1, 4, FB_W - 710, 450));
+    a.push(mk(0, 0, 300, 248), mk(0, 1, 300, 452), mk(0, 2, 430, 350));
+    a.push(mk(1, 0, BB_W - 300, 248), mk(1, 1, BB_W - 300, 452), mk(1, 2, BB_W - 430, 350));
     for (i = 0; i < a.length; i++) { a[i].i = i; }
     return a;
   }
-  function fbResetKickoff(team) {
-    Fb.ps = fbMakePlayers();
-    Fb.ctrl = [3, 8];
-    Fb.ball.x = FB_W / 2; Fb.ball.y = FB_H / 2;
-    Fb.ball.vx = 0; Fb.ball.vy = 0; Fb.ball.z = 0; Fb.ball.vz = 0;
-    Fb.ball.owner = -1; Fb.ball.last = -1; Fb.ball.noPick = -1; Fb.ball.noPickT = 0;
-    Fb.goalT = team === -1 ? 0 : 1.4; Fb.goalBy = team;
-    Fb.fx = [];
+  function bbResetPoss(team) {
+    Bb.ps = bbMakePlayers(); Bb.ctrl = [2, 5];
+    var b = Bb.ball;
+    b.x = BB_W / 2; b.y = BB_H / 2; b.z = 0; b.vx = 0; b.vy = 0; b.flight = null; b.noPickT = 0;
+    if (team < 0) { b.owner = -1; b.last = -1; Bb.goalT = 0; }
+    else {
+      var taker = team === 0 ? Bb.ps[2] : Bb.ps[5];
+      b.owner = taker.i; b.last = team; Bb.goalT = 1.2;
+    }
+    Bb.fx = [];
   }
-  function fbSay(msg, dur) {
-    var el, t;
-    Fb.tip = msg; Fb.toastT = dur || 1.8;
+  function bbSay(msg, dur) {
+    var el;
+    Bb.tip = msg; Bb.toastT = dur || 1.8;
     el = byId('fbToast'); if (!el) { return; }
     el.textContent = msg; el.className = 'fb-toast on';
-    t = Fb.toastT;
   }
-  function fbKick(pl, power, ang, lift) {
-    var b = Fb.ball;
-    b.owner = -1; b.last = pl.team;
-    b.x = pl.x + Math.cos(ang) * 21; b.y = pl.y + Math.sin(ang) * 21;
-    b.vx = Math.cos(ang) * power; b.vy = Math.sin(ang) * power;
-    b.z = lift ? 3 : 0; b.vz = lift ? 165 : 0;
-    b.noPick = pl.i; b.noPickT = 0.22;
-    pl.cd = 0.32;
-    sfx('enemy');
+  function bbMove(pl, dx, dy) {
+    if (!pl || pl.downT > 0 || pl.stun > 0) { return; }
+    var nx = bbClamp(pl.x + dx, 26, BB_W - 26), ny = bbClamp(pl.y + dy, 26, BB_H - 26);
+    pl.vx = nx - pl.x; pl.vy = ny - pl.y; pl.x = nx; pl.y = ny;
+    pl.step += (Math.abs(dx) + Math.abs(dy)) * 0.055;
   }
-  function fbPass(pl) {
-    var mates = [], i, m, best = null, score;
-    for (i = 0; i < Fb.ps.length; i++) {
-      m = Fb.ps[i];
-      if (m.team !== pl.team || m === pl || m.no === 0) { continue; }
-      score = (pl.team === 0 ? (m.x - pl.x) : (pl.x - m.x)) - fbDist(pl, m) * 0.35;
-      mates.push({ m: m, s: score });
+  function bbPressured(pl) {
+    var i, p, d;
+    for (i = 0; i < Bb.ps.length; i++) {
+      p = Bb.ps[i]; if (p.team === pl.team || p.downT > 0) { continue; }
+      d = bbDist(pl, p); if (d < 64) { return p; }
     }
-    mates.sort(function (a, b) { return b.s - a.s; });
-    best = mates.length ? mates[0].m : null;
-    if (!best) { fbKick(pl, 620, pl.ang); return; }
-    var d = fbDist(pl, best), ang = Math.atan2(best.y - pl.y, best.x - pl.x);
-    fbKick(pl, fbClamp(d / 0.55, 380, 820), ang);
-    Fb.fx.push({ k: 'pass', x: best.x, y: best.y, t: 0.9 });
+    return null;
   }
-  function fbSteal(pl, target) {
-    if (!target || target.cd > 0 || pl.cd > 0) { return false; }
-    var a = Math.atan2(target.y - pl.y, target.x - pl.x);
-    var da = Math.abs(Math.atan2(Math.sin(a - pl.ang), Math.cos(a - pl.ang)));
-    var chance = 0.58 - da * 0.22;
-    if (Math.random() < chance) {
-      var b = Fb.ball;
-      b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0;
-      target.cd = 0.85; pl.cd = 0.18;
-      Fb.fx.push({ k: 'steal', x: pl.x, y: pl.y, t: 0.6 });
-      sfx('pick');
-      return true;
-    }
-    pl.cd = 0.42;
-    return false;
-  }
-  /* 踢球方向：永远朝鼠标点（或手机最后触摸点）；没有有效点时用球员朝向兜底 */
-  function fbAimAng(pl) {
-    if (Fb.hasAim) {
-      var dx = Fb.mx - pl.x, dy = Fb.my - pl.y;
-      if (dx * dx + dy * dy > 64) { return Math.atan2(dy, dx); }
-    }
-    return pl.ang;
-  }
-  /* 铲球：朝鼠标点飞铲，滑行中对贴身持球者高概率断球，CD 1.4 秒 */
-  function fbTackle(pl) {
-    if (pl.tackleCd > 0 || pl.tackleT > 0) { return; }
-    pl.tackleCd = 1.4;
-    pl.tackleT = 0.34;
-    pl.ang = fbAimAng(pl);
-    Fb.fx.push({ k: 'tackle', x: pl.x, y: pl.y, t: 0.45 });
-    sfx('slash');
-    var b = Fb.ball, i, q, d;
-    for (i = 0; i < Fb.ps.length; i++) {
-      q = Fb.ps[i];
-      if (q.team === pl.team || b.owner !== i) { continue; }
-      d = fbDist(pl, q);
-      if (d < 96 && Math.random() < 0.78 - d * 0.0022) {
-        b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0;
-        q.cd = 0.9; q.stun = 0.5;
-        fbSay('铲球断下来了！', 1);
-        sfx('pick');
-        return;
-      }
-    }
-    fbSay('铲球！', 0.7);
-  }
-  function fbAct(pl, kind) {
-    if (!pl || Fb.over || Fb.goalT > 0) { return; }
-    var b = Fb.ball;
-    if (kind === 'shoot') {
-      if (b.owner === pl.i) {
-        var gx = pl.team === 0 ? FB_W : 0;
-        var dist = Math.abs(gx - pl.x);
-        var ang = pl.ang;
-        fbKick(pl, dist < 460 ? 960 : 800, ang, dist < 620);
-      } else if (fbDist(pl, b) < 58) {
-        fbKick(pl, 720, pl.ang, false);
-      }
-    } else if (kind === 'pass') {
-      if (b.owner === pl.i) { fbPass(pl); }
-    } else if (kind === 'tackle') {
-      fbTackle(pl);
-    } else if (kind === 'smart') {
-      /* 空格 / 左键一键：自己带球就朝鼠标点踢；对手带球贴身就铲球；脚下有散球就朝鼠标点解围 */
-      var aim = fbAimAng(pl);
-      if (b.owner === pl.i) {
-        var gx = pl.team === 0 ? FB_W : 0;
-        var dist = Math.abs(gx - pl.x);
-        fbKick(pl, dist < 460 ? 960 : 800, aim, dist < 620);
-      } else if (b.owner >= 0 && Fb.ps[b.owner].team !== pl.team && fbDist(pl, Fb.ps[b.owner]) < 84) {
-        fbTackle(pl);
-      } else if (b.owner < 0 && fbDist(pl, b) < 58) {
-        fbKick(pl, 720, aim, false);
-      } else {
-        fbSay('还没碰到球', 0.7);
-      }
-    } else if (kind === 'feint') {
-      /* F 假动作：原地做一次假射，把贴身防守者晃开一点、并给自己一小段加速。
-         球始终在脚下，CD 1.1 秒，不能连按刷。 */
-      if (b.owner !== pl.i || pl.feintCd > 0) { return; }
-      pl.feintCd = 1.1;
-      pl.feintT = 0.55;
-      var i, q, d;
-      for (i = 0; i < Fb.ps.length; i++) {
-        q = Fb.ps[i];
-        if (q.team === pl.team) { continue; }
-        d = fbDist(pl, q);
-        if (d < 92) {
-          q.stun = 0.85;
-          var a = Math.atan2(q.y - pl.y, q.x - pl.x);
-          fbMove(q, Math.cos(a) * 26, Math.sin(a) * 26);
-          q.cd = Math.max(q.cd, 0.4);
-        }
-      }
-      Fb.fx.push({ k: 'feint', x: pl.x, y: pl.y, t: 0.6 });
-      sfx('slash');
-      fbSay('假动作！晃开防守', 0.9);
-    }
-  }
-  function fbSwitch(team) {
-    var base = team === 0 ? 0 : 5, cur = Fb.ctrl[team] - base;
-    Fb.ctrl[team] = base + ((cur + 1) % 5);
-    if (Fb.net && Fb.role === 'guest' && team === 1) { /* 本地即时反馈，房主快照随后校正 */ }
-    fbSay('切换到 ' + Fb.ps[Fb.ctrl[team]].name, 0.9);
-  }
-  function fbMove(pl, dx, dy) {
-    var nx = fbClamp(pl.x + dx, 18, FB_W - 18), ny = fbClamp(pl.y + dy, 18, FB_H - 18);
-    if (pl.no === 0) {
-      nx = pl.team === 0 ? fbClamp(nx, 24, 190) : fbClamp(nx, FB_W - 190, FB_W - 24);
-      ny = fbClamp(ny, 322, 578);
-    }
-    pl.vx = (nx - pl.x); pl.vy = (ny - pl.y);
-    pl.x = nx; pl.y = ny;
-  }
-  function fbClosestTeam(team, x, y) {
+  function bbClosestTeam(team, x, y) {
     var best = null, bd = 1e9, i, p, d;
-    for (i = 0; i < Fb.ps.length; i++) {
-      p = Fb.ps[i]; if (p.team !== team) { continue; }
+    for (i = 0; i < Bb.ps.length; i++) {
+      p = Bb.ps[i]; if (p.team !== team || p.downT > 0) { continue; }
       d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
       if (d < bd) { bd = d; best = p; }
     }
     return best;
   }
-  function fbPressured(pl) {
-    var i, p, d;
-    for (i = 0; i < Fb.ps.length; i++) {
-      p = Fb.ps[i]; if (p.team === pl.team) { continue; }
-      d = fbDist(pl, p); if (d < 78) { return p; }
-    }
-    return null;
+  /* 短按空格：持球肘击 / 对手持球抢断 / 散球捡起 */
+  function bbQuick(pl) {
+    if (pl.downT > 0 || pl.stun > 0) { return; }
+    var b = Bb.ball;
+    if (b.owner === pl.i) { bbElbow(pl); }
+    else if (b.owner >= 0 && Bb.ps[b.owner].team !== pl.team && bbDist(pl, Bb.ps[b.owner]) < 80) {
+      bbSteal(pl, Bb.ps[b.owner]);
+    } else if (b.owner < 0 && !b.flight && bbDist(pl, b) < 52) {
+      b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0; b.noPickT = 0; sfx('pick'); bbSay('捡起球！', 0.7);
+    } else { bbSay('没碰到球', 0.7); }
   }
-  function fbAi(pl, dt) {
-    var b = Fb.ball, team = pl.team, atk = team === 0 ? 1 : -1;
-    var goalX = team === 0 ? FB_W : 0, ownX = team === 0 ? 0 : FB_W;
-    var owner = b.owner >= 0 ? Fb.ps[b.owner] : null;
-    var ownTeam = owner ? owner.team : -1;
-    var tx, ty, d, chase;
+  /* 肘击：把贴身对手击倒并冻结 2 秒，被肘击者若持球则球脱手 */
+  function bbElbow(pl) {
+    if (pl.elbowCd > 0 || pl.downT > 0) { return; }
+    pl.elbowCd = 1.2;
+    Bb.fx.push({ k: 'elbow', x: pl.x, y: pl.y, t: 0.5 });
+    var i, q, d, a, hit = 0;
+    for (i = 0; i < Bb.ps.length; i++) {
+      q = Bb.ps[i];
+      if (q.team === pl.team || q.downT > 0) { continue; }
+      d = bbDist(pl, q);
+      if (d < 76) {
+        q.stun = 0; q.cd = 1;
+        a = Math.atan2(q.y - pl.y, q.x - pl.x);
+        bbMove(q, Math.cos(a) * 24, Math.sin(a) * 24);
+        q.downT = 2;
+        if (Bb.ball.owner === q.i) {
+          Bb.ball.owner = -1; Bb.ball.last = q.team;
+          Bb.ball.vx = Math.cos(a) * 130; Bb.ball.vy = Math.sin(a) * 130; Bb.ball.noPickT = 0.35;
+        }
+        Bb.fx.push({ k: 'down', x: q.x, y: q.y, t: 0.8 });
+        hit++;
+      }
+    }
+    sfx('slash');
+    bbSay(hit ? ('肘击！' + hit + ' 人倒地 2 秒') : '肘击！', 1);
+  }
+  function bbSteal(pl, target) {
+    if (!target || target.cd > 0 || target.downT > 0 || pl.cd > 0) { return false; }
+    var a = Math.atan2(target.y - pl.y, target.x - pl.x);
+    var da = Math.abs(Math.atan2(Math.sin(a - pl.ang), Math.cos(a - pl.ang)));
+    if (Math.random() < 0.62 - da * 0.2) {
+      var b = Bb.ball;
+      b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0; b.flight = null;
+      target.cd = 0.8; target.stun = 0.35; pl.cd = 0.18;
+      Bb.fx.push({ k: 'steal', x: pl.x, y: pl.y, t: 0.6 });
+      sfx('pick'); bbSay('抢断成功！', 0.9);
+      return true;
+    }
+    pl.cd = 0.42;
+    bbSay('没断到…', 0.6);
+    return false;
+  }
+  /* 长按空格：持球投篮 / 对方投篮或持球时盖帽 / 散球抢篮板 */
+  function bbLong(pl, hold) {
+    if (pl.downT > 0 || pl.stun > 0) { return; }
+    var b = Bb.ball;
+    if (b.owner === pl.i) { bbShoot(pl, hold); }
+    else if (b.flight) { bbBlock(pl); }
+    else if (b.owner >= 0 && Bb.ps[b.owner].team !== pl.team && bbDist(pl, Bb.ps[b.owner]) < 112) { bbBlock(pl); }
+    else if (b.owner < 0 && bbDist(pl, b) < 76) {
+      b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0; b.noPickT = 0;
+      sfx('pick'); bbSay('篮板球！', 0.9);
+    } else { Bb.fx.push({ k: 'jump', x: pl.x, y: pl.y, t: 0.45 }); bbSay('跳起！', 0.6); }
+  }
+  /* 投篮：蓄力越接近所需时长越准；被贴身干扰会大幅降低命中 */
+  function bbShoot(pl, hold) {
+    var b = Bb.ball;
+    if (b.owner !== pl.i) { return; }
+    var hoop = BB_HOOP[pl.team === 0 ? 1 : 0];
+    var d = bbDist(pl, hoop);
+    var pts = d > 330 ? 3 : 2;
+    var need = 0.30 + d / 1500;
+    var good = Math.abs(hold - need) < 0.24;
+    var press = bbPressured(pl);
+    if (press && Math.random() < 0.62) { good = false; }
+    if (pl.stun > 0) { good = false; }
+    b.owner = -1; b.last = pl.team; b.noPickT = 0.4;
+    b.flight = { from: { x: pl.x, y: pl.y }, to: { x: hoop.x, y: hoop.y }, t: 0,
+      dur: 0.66 + d / 1300, good: good, pts: pts, shooter: pl.i, arc: 105 + d * 0.12 };
+    pl.cd = 0.5; pl.ang = Math.atan2(hoop.y - pl.y, hoop.x - pl.x);
+    Bb.fx.push({ k: 'shot', x: pl.x, y: pl.y, t: 0.5 });
+    sfx('enemy');
+    bbSay(good ? (pts + ' 分出手！') : '出手！', 0.8);
+  }
+  function bbBlock(pl) {
+    if (pl.blockCd > 0) { return; }
+    pl.blockCd = 1.0;
+    Bb.fx.push({ k: 'block', x: pl.x, y: pl.y, t: 0.6 });
+    var b = Bb.ball;
+    if (b.flight) {
+      var fl = b.flight, sh = Bb.ps[fl.shooter];
+      if (bbDist(pl, sh) < 108 || bbDist(pl, b) < 92) {
+        if (Math.random() < 0.74) { fl.good = false; bbSay('盖帽！', 1.2); sfx('pick'); }
+        else bbSay('跳起封盖！', 0.8);
+      }
+    } else if (b.owner >= 0) {
+      var o = Bb.ps[b.owner];
+      if (o.team !== pl.team && bbDist(pl, o) < 84 && Math.random() < 0.46) {
+        b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vy = 0; b.flight = null;
+        o.cd = 0.6; o.stun = 0.3; bbSay('盖帽抢断！', 1); sfx('pick');
+      }
+    }
+  }
+  /* 传球：找前方最空的队友 */
+  function bbPass(pl) {
+    if (Bb.ball.owner !== pl.i || pl.downT > 0 || pl.stun > 0) { return; }
+    var i, m, best = null, bs = -1e9, sc;
+    for (i = 0; i < Bb.ps.length; i++) {
+      m = Bb.ps[i];
+      if (m.team !== pl.team || m.i === pl.i || m.downT > 0) { continue; }
+      sc = (pl.team === 0 ? m.x - pl.x : pl.x - m.x) - bbDist(pl, m) * 0.3 + (bbPressured(m) ? -260 : 0);
+      if (sc > bs) { bs = sc; best = m; }
+    }
+    if (!best) { bbSay('没人可传', 0.7); return; }
+    var b = Bb.ball, a = Math.atan2(best.y - pl.y, best.x - pl.x), sp = 660;
+    b.owner = -1; b.last = pl.team; b.noPickT = 0.28; b.flight = null;
+    b.x = pl.x + Math.cos(a) * 18; b.y = pl.y + Math.sin(a) * 18;
+    b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp;
+    pl.cd = 0.35;
+    Bb.fx.push({ k: 'pass', x: best.x, y: best.y, t: 0.8 });
+    sfx('pick');
+  }
+  function bbScore(team, fl) {
+    Bb.score[team] += fl.pts;
+    if (Bb.net && Bb.role === 'host') { bbNetSend({ k: 'bbscore', s: Bb.score }); }
+    bbSay((team === 0 ? '蓝队' : '红队') + ' +' + fl.pts + '！  ' + Bb.score[0] + ' : ' + Bb.score[1], 1.8);
+    Bb.fx.push({ k: 'score', x: BB_HOOP[team === 0 ? 1 : 0].x, y: BB_HOOP[0].y, t: 1.6 });
+    bbResetPoss(1 - team);
+    sfx('extract');
+  }
+  function bbBallStep(dt) {
+    var b = Bb.ball, i, p, fl;
+    b.noPickT = Math.max(0, b.noPickT - dt);
+    if (b.flight) {
+      fl = b.flight; fl.t += dt;
+      var k = Math.min(1, fl.t / fl.dur);
+      b.x = fl.from.x + (fl.to.x - fl.from.x) * k;
+      b.y = fl.from.y + (fl.to.y - fl.from.y) * k;
+      b.z = Math.sin(Math.PI * k) * fl.arc;
+      if (k >= 1) {
+        b.flight = null; b.z = 0;
+        if (fl.good) { bbScore(Bb.ps[fl.shooter].team, fl); }
+        else {
+          b.x = fl.to.x + (fl.to.x < BB_W / 2 ? 52 : -52); b.y = fl.to.y;
+          b.vx = (Math.random() - 0.5) * 180; b.vy = (Math.random() - 0.5) * 180;
+          b.noPickT = 0.32; b.owner = -1;
+          Bb.fx.push({ k: 'miss', x: fl.to.x, y: fl.to.y, t: 0.9 });
+          bbSay('不中！抢篮板', 1);
+        }
+      }
+      return;
+    }
+    if (b.owner >= 0) {
+      p = Bb.ps[b.owner];
+      b.x = p.x + Math.cos(p.ang) * 17; b.y = p.y + Math.sin(p.ang) * 17; b.z = 0;
+      b.vx = 0; b.vy = 0; b.last = p.team;
+      return;
+    }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    var fr = Math.exp(-1.35 * dt); b.vx *= fr; b.vy *= fr;
+    if (b.x < 24) { b.x = 24; b.vx = Math.abs(b.vx) * 0.55; }
+    if (b.x > BB_W - 24) { b.x = BB_W - 24; b.vx = -Math.abs(b.vx) * 0.55; }
+    if (b.y < 24) { b.y = 24; b.vy = Math.abs(b.vy) * 0.55; }
+    if (b.y > BB_H - 24) { b.y = BB_H - 24; b.vy = -Math.abs(b.vy) * 0.55; }
+    if (b.noPickT <= 0) {
+      var bd = 34; p = null;
+      for (i = 0; i < Bb.ps.length; i++) {
+        if (Bb.ps[i].downT > 0) { continue; }
+        var d = bbDist(Bb.ps[i], b);
+        if (d < bd) { bd = d; p = Bb.ps[i]; }
+      }
+      if (p) { b.owner = p.i; b.last = p.team; b.vx = 0; b.vy = 0; }
+    }
+  }
+  function bbAi(pl, dt) {
+    var b = Bb.ball, team = pl.team, dir = team === 0 ? 1 : -1;
+    var hoop = BB_HOOP[team === 0 ? 1 : 0], ownHoop = BB_HOOP[team];
+    var owner = b.owner >= 0 ? Bb.ps[b.owner] : null;
     pl.cd = Math.max(0, pl.cd - dt);
-    pl.feintCd = Math.max(0, (pl.feintCd || 0) - dt);
-    pl.feintT = Math.max(0, (pl.feintT || 0) - dt);
-    if ((pl.stun || 0) > 0) { pl.stun = Math.max(0, pl.stun - dt); return; }
-    if (pl.no === 0) {
-      tx = team === 0 ? 82 : FB_W - 82;
-      ty = fbClamp(b.y, 350, 550);
-      if (Math.abs(b.x - ownX) < 290 && b.z < 40) {
-        tx = team === 0 ? fbClamp(b.x + 46, 26, 170) : fbClamp(b.x - 46, FB_W - 170, FB_W - 26);
-      }
-      if (owner === pl) { fbKick(pl, 660, atk > 0 ? -0.12 : Math.PI + 0.12); }
-    } else if (owner === pl) {
-      tx = goalX - atk * 60;
-      ty = fbClamp(450 + (pl.no - 2) * 28, 130, FB_H - 130);
-      d = Math.abs(goalX - pl.x);
-      if (d < 470 && Math.abs(pl.y - 450) < 190) {
-        fbKick(pl, 980, Math.atan2(450 - pl.y, goalX - pl.x), true);
-      } else if (fbPressured(pl) && pl.cd <= 0) {
-        fbPass(pl);
-      }
-    } else if (ownTeam === team) {
-      tx = fbClamp((owner ? owner.x : FB_W / 2) + atk * (120 + pl.no * 34), 70, FB_W - 70);
-      ty = fbClamp(120 + pl.no * 158 + (pl.i % 2 ? 54 : 0), 90, FB_H - 90);
+    pl.elbowCd = Math.max(0, pl.elbowCd - dt);
+    pl.blockCd = Math.max(0, pl.blockCd - dt);
+    pl.stun = Math.max(0, pl.stun - dt);
+    if (pl.downT > 0) { pl.downT = Math.max(0, pl.downT - dt); return; }
+    var tx, ty;
+    if (owner === pl) {
+      tx = hoop.x - dir * 70; ty = hoop.y + (pl.no - 1) * 46;
+      var d = bbDist(pl, hoop);
+      if (d < 320 && pl.cd <= 0) { bbShoot(pl, 0.30 + d / 1500 + (Math.random() - 0.5) * 0.1); }
+      else if (bbPressured(pl) && pl.cd <= 0 && Math.random() < dt * 2.2) { bbPass(pl); }
+      else if (bbPressured(pl) && pl.elbowCd <= 0 && Math.random() < dt * 1.4) { bbElbow(pl); }
+    } else if (owner && owner.team === team) {
+      tx = bbClamp(owner.x + dir * (130 + pl.no * 46), 90, BB_W - 90);
+      ty = bbClamp(hoop.y + (pl.no - 1) * 150, 60, BB_H - 60);
+    } else if (b.flight) {
+      tx = bbClamp(b.x, 60, BB_W - 60); ty = bbClamp(b.y, 60, BB_H - 60);
+      if (pl.blockCd <= 0 && bbDist(pl, b) < 74) { bbBlock(pl); }
+    } else if (!owner) {
+      tx = b.x; ty = b.y;
     } else {
-      chase = fbClosestTeam(team, b.x, b.y);
-      if (chase === pl) { tx = b.x; ty = b.y; }
+      var chase = bbClosestTeam(team, owner.x, owner.y);
+      if (chase === pl) { tx = owner.x; ty = owner.y; }
       else {
-        tx = fbClamp(b.x - atk * 120 + (pl.no - 2) * 26, 70, FB_W - 70);
-        ty = fbClamp(126 + pl.no * 152, 80, FB_H - 80);
+        tx = bbClamp(owner.x - dir * 120, 80, BB_W - 80);
+        ty = bbClamp(hoop.y + (pl.no - 1) * 130, 60, BB_H - 60);
       }
-      if (owner && owner.team !== team && fbDist(pl, owner) < 56 && pl.cd <= 0 && Math.random() < dt * 2.4) {
-        fbSteal(pl, owner);
-      }
+      if (bbDist(pl, owner) < 70 && pl.cd <= 0 && Math.random() < dt * 2.6) { bbSteal(pl, owner); }
+      else if (bbDist(pl, owner) < 60 && pl.elbowCd <= 0 && Math.random() < dt * 0.8) { bbElbow(pl); }
     }
     var dx = tx - pl.x, dy = ty - pl.y, len = Math.sqrt(dx * dx + dy * dy);
-    if (len > 8) {
-      var sp = pl.spd * (pl.no === 0 && Math.abs(b.x - ownX) < 260 ? 1.08 : 1);
-      fbMove(pl, dx / len * sp * dt, dy / len * sp * dt);
+    if (len > 9) {
+      var sp = pl.spd * (owner === pl ? 0.86 : 1);
+      bbMove(pl, dx / len * sp * dt, dy / len * sp * dt);
       pl.ang = Math.atan2(dy, dx);
     }
   }
-  function fbInputVec() {
-    var k = Fb.keys, x = 0, y = 0;
+  function bbInputVec() {
+    var k = Bb.keys, x = 0, y = 0;
     if (k.a || k.A || k.ArrowLeft) { x -= 1; }
     if (k.d || k.D || k.ArrowRight) { x += 1; }
     if (k.w || k.W || k.ArrowUp) { y -= 1; }
     if (k.s || k.S || k.ArrowDown) { y += 1; }
-    if (Fb.joy.on && (Math.abs(Fb.joy.x) > 0.16 || Math.abs(Fb.joy.y) > 0.16)) { x = Fb.joy.x; y = Fb.joy.y; }
+    if (Bb.joy.on && (Math.abs(Bb.joy.x) > 0.16 || Math.abs(Bb.joy.y) > 0.16)) { x = Bb.joy.x; y = Bb.joy.y; }
     var l = Math.sqrt(x * x + y * y);
     if (l > 1) { x /= l; y /= l; }
     return { x: x, y: y };
   }
-  function fbHumanStep(dt) {
-    var pl = Fb.ps[Fb.ctrl[0]], v = fbInputVec();
+  function bbHoldStart() {
+    if (!Bb.on || Bb.paused || Bb.space.down) { return; }
+    Bb.space.down = true; Bb.space.t = 0;
+  }
+  function bbHoldEnd() {
+    if (!Bb.space.down) { return; }
+    var t = Bb.space.t;
+    Bb.space.down = false; Bb.space.t = 0;
+    if (!Bb.on || Bb.paused) { return; }
+    if (t >= 0.25) { Bb.actLong = t; } else { Bb.actQuick = 1; }
+  }
+  function bbHumanStep(dt) {
+    var pl = Bb.ps[Bb.ctrl[0]], v = bbInputVec();
+    Bb.space.t += dt;
     pl.cd = Math.max(0, pl.cd - dt);
-    pl.feintCd = Math.max(0, (pl.feintCd || 0) - dt);
-    pl.feintT = Math.max(0, (pl.feintT || 0) - dt);
-    pl.tackleCd = Math.max(0, (pl.tackleCd || 0) - dt);
-    if (pl.tackleT > 0) {
-      pl.tackleT = Math.max(0, pl.tackleT - dt);
-      fbMove(pl, Math.cos(pl.ang) * 300 * dt, Math.sin(pl.ang) * 300 * dt);
-    }
-    if (v.x || v.y) {
-      var boost = pl.tackleT > 0 ? 0.4 : (pl.feintT > 0 ? 1.55 : 1);
-      fbMove(pl, v.x * pl.spd * boost * dt, v.y * pl.spd * boost * dt);
-    }
-    if (!Fb.touch) {
-      var dx = Fb.mx - pl.x, dy = Fb.my - pl.y;
-      if (dx * dx + dy * dy > 100) { pl.ang = Math.atan2(dy, dx); }
-    } else if (v.x || v.y) {
-      pl.ang = Math.atan2(v.y, v.x);
-    }
-    if (Fb.actQ) { fbSwitch(0); Fb.actQ = 0; }
-    if (Fb.actK) { fbAct(Fb.ps[Fb.ctrl[0]], 'tackle'); Fb.actK = 0; }
-    if (Fb.actP) { fbAct(Fb.ps[Fb.ctrl[0]], 'pass'); Fb.actP = 0; }
-    if (Fb.actF) { fbAct(Fb.ps[Fb.ctrl[0]], 'feint'); Fb.actF = 0; }
-    if (Fb.actS || Fb.mdown) { fbAct(Fb.ps[Fb.ctrl[0]], 'smart'); Fb.actS = 0; }
+    pl.elbowCd = Math.max(0, pl.elbowCd - dt);
+    pl.blockCd = Math.max(0, pl.blockCd - dt);
+    pl.stun = Math.max(0, pl.stun - dt);
+    if (pl.downT > 0) { pl.downT = Math.max(0, pl.downT - dt); }
+    if (v.x || v.y) { bbMove(pl, v.x * pl.spd * dt, v.y * pl.spd * dt); }
+    if (Bb.hasAim) {
+      var u = bbUnproj(Bb.mx, Bb.my), ax = u.x - pl.x, ay = u.y - pl.y;
+      if (ax * ax + ay * ay > 64) { pl.ang = Math.atan2(ay, ax); }
+    } else if (v.x || v.y) { pl.ang = Math.atan2(v.y, v.x); }
+    if (Bb.actQ) { bbSwitch(0); Bb.actQ = 0; }
+    if (Bb.actP) { bbPass(pl); Bb.actP = 0; }
+    if (Bb.actQuick) { bbQuick(pl); Bb.actQuick = 0; }
+    if (Bb.actLong) { bbLong(pl, Bb.actLong); Bb.actLong = 0; }
   }
-  function fbPeerStep(dt) {
-    var inp = FbN.peerInput;
-    if (!inp || Date.now() - FbN.peerInAt > 1200) { inp = null; }
+  function bbPeerStep(dt) {
+    var inp = BbN.peerInput;
+    if (!inp || Date.now() - BbN.peerInAt > 1200) { inp = null; }
     var pl;
+    if (Bb.ps[Bb.ctrl[1]].downT > 0) { Bb.ps[Bb.ctrl[1]].downT = Math.max(0, Bb.ps[Bb.ctrl[1]].downT - dt); }
     if (inp) {
-      if (inp.sw && FbN.swCd <= 0) { fbSwitch(1); FbN.swCd = 0.28; }
-      FbN.swCd = Math.max(0, FbN.swCd - dt);
-      pl = Fb.ps[Fb.ctrl[1]];
+      if (inp.sw && BbN.swCd <= 0) { bbSwitch(1); BbN.swCd = 0.28; }
+      BbN.swCd = Math.max(0, BbN.swCd - dt);
+      pl = Bb.ps[Bb.ctrl[1]];
       pl.cd = Math.max(0, pl.cd - dt);
-      pl.feintCd = Math.max(0, (pl.feintCd || 0) - dt);
-      pl.feintT = Math.max(0, (pl.feintT || 0) - dt);
-      pl.tackleCd = Math.max(0, (pl.tackleCd || 0) - dt);
+      pl.elbowCd = Math.max(0, pl.elbowCd - dt);
+      pl.blockCd = Math.max(0, pl.blockCd - dt);
+      pl.stun = Math.max(0, pl.stun - dt);
       pl.ang = inp.a;
-      if (pl.tackleT > 0) {
-        pl.tackleT = Math.max(0, pl.tackleT - dt);
-        fbMove(pl, Math.cos(pl.ang) * 300 * dt, Math.sin(pl.ang) * 300 * dt);
-      }
-      if (inp.mx || inp.my) {
-        var pboost = pl.tackleT > 0 ? 0.4 : (pl.feintT > 0 ? 1.55 : 1);
-        fbMove(pl, inp.mx * pl.spd * pboost * dt, inp.my * pl.spd * pboost * dt);
-      }
-      if (inp.f & 1) { fbAct(Fb.ps[Fb.ctrl[1]], 'smart'); }
-      if (inp.f & 2) { fbAct(Fb.ps[Fb.ctrl[1]], 'pass'); }
-      if (inp.f & 4) { fbAct(Fb.ps[Fb.ctrl[1]], 'tackle'); }
-      if (inp.f & 8) { fbAct(Fb.ps[Fb.ctrl[1]], 'feint'); }
-    } else {
-      Fb.ps[Fb.ctrl[1]].cd = Math.max(0, Fb.ps[Fb.ctrl[1]].cd - dt);
+      if (inp.mx || inp.my) { bbMove(pl, inp.mx * pl.spd * dt, inp.my * pl.spd * dt); }
+      if (inp.f & 1) { bbQuick(pl); }
+      if (inp.f & 2) { bbLong(pl, inp.h || 0.5); }
+      if (inp.f & 4) { bbPass(pl); }
+    } else { Bb.ps[Bb.ctrl[1]].cd = Math.max(0, Bb.ps[Bb.ctrl[1]].cd - dt); }
+  }
+  function bbSwitch(team) {
+    var base = team === 0 ? 0 : 3;
+    Bb.ctrl[team] = base + ((Bb.ctrl[team] - base + 1) % 3);
+    bbSay('切换到 ' + Bb.ps[Bb.ctrl[team]].name, 0.9);
+  }
+  function bbFxStep(dt) {
+    var i;
+    for (i = 0; i < Bb.fx.length; i++) { Bb.fx[i].t -= dt; }
+    Bb.fx = Bb.fx.filter(function (f) { return f.t > 0; });
+    if (Bb.toastT > 0) {
+      Bb.toastT -= dt;
+      if (Bb.toastT <= 0) { var el = byId('fbToast'); if (el) { el.className = 'fb-toast'; } }
     }
   }
-  function fbBallStep(dt) {
-    var b = Fb.ball, i, p;
-    b.noPickT = Math.max(0, b.noPickT - dt);
-    if (b.owner >= 0) {
-      p = Fb.ps[b.owner];
-      b.x = p.x + Math.cos(p.ang) * 20;
-      b.y = p.y + Math.sin(p.ang) * 20;
-      b.z = 0; b.vx = 0; b.vy = 0; b.vz = 0;
-      b.last = p.team;
+  function bbStep(dt) {
+    var i, p;
+    if (Bb.goalT > 0) { Bb.goalT -= dt; bbFxStep(dt); return; }
+    Bb.t -= dt;
+    if (Bb.t <= 0) {
+      Bb.t = 0;
+      if (!Bb.net || Bb.role === 'host') { bbNetSend({ k: 'bbend', s: Bb.score, why: '时间到' }); bbFinish('时间到'); }
       return;
     }
-    b.x += b.vx * dt; b.y += b.vy * dt;
-    var fr = Math.exp(-0.82 * dt);
-    b.vx *= fr; b.vy *= fr;
-    if (b.z > 0 || b.vz > 0) {
-      b.z += b.vz * dt; b.vz -= 430 * dt;
-      if (b.z <= 0) { b.z = 0; b.vz = 0; b.vx *= 0.86; b.vy *= 0.86; }
+    bbFxStep(dt);
+    for (i = 0; i < Bb.ps.length; i++) {
+      p = Bb.ps[i];
+      if (i === Bb.ctrl[0] && (!Bb.net || Bb.role === 'host')) { continue; }
+      if (i === Bb.ctrl[1] && Bb.net) { continue; }
+      bbAi(p, dt);
     }
-    /* 上下边线不回弹：交给 fbCheckLines 判出界（否则永远看不到出界） */
-    if (b.z < 12 && b.noPickT <= 0) {
-      var best = null, bd = 27;
-      for (i = 0; i < Fb.ps.length; i++) {
-        p = Fb.ps[i];
-        if (p.no === 0 && b.owner < 0 && Math.abs(b.x - (p.team === 0 ? 78 : FB_W - 78)) < 110) {
-          /* 门将先不自动抱球，保留扑救空间 */
-        }
-        var d = fbDist(p, b);
-        if (d < bd) { bd = d; best = p; }
+    if (!Bb.net || Bb.role === 'host') { bbHumanStep(dt); }
+    if (Bb.net && Bb.role === 'host') { bbPeerStep(dt); }
+    bbBallStep(dt);
+    if (Bb.net && Bb.role === 'host') { bbNetTick(); }
+    if (Bb.net && Bb.role === 'guest') { bbGuestInputTick(); }
+  }
+  function bbBegin(net, role, dur) {
+    Bb.on = true; Bb.over = false; Bb.paused = false;
+    Bb.net = !!net; Bb.role = role || ''; Bb.dur = dur || 180; Bb.t = Bb.dur;
+    Bb.score = [0, 0]; Bb.keys = {}; Bb.hasAim = false;
+    Bb.space.down = false; Bb.space.t = 0;
+    Bb.actQ = 0; Bb.actP = 0; Bb.actQuick = 0; Bb.actLong = 0;
+    Bb.joy.on = false; Bb.joy.x = 0; Bb.joy.y = 0;
+    bbResetPoss(-1);
+    Bb.touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    bbHideOver(); bbShow(true);
+    Bb.last = 0;
+    window.cancelAnimationFrame(Bb.raf);
+    Bb.raf = window.requestAnimationFrame(bbFrame);
+  }
+  function bbShow(on) {
+    var st = byId('fbStage');
+    if (st) { st.className = 'fb-stage' + (on ? ' on' : '') + (Bb.touch ? ' touch' : ''); }
+    if (on) {
+      Bb.cvs = byId('fbCanvas'); Bb.ctx = Bb.cvs ? Bb.cvs.getContext('2d') : null;
+      bbResize(); bbHud();
+    }
+  }
+  function bbResize() {
+    var cvs = Bb.cvs;
+    if (!cvs) { return; }
+    var w = cvs.clientWidth || window.innerWidth, h = cvs.clientHeight || window.innerHeight;
+    Bb.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cvs.width = Math.round(w * Bb.dpr); cvs.height = Math.round(h * Bb.dpr);
+    Bb.cw = w; Bb.ch = h;
+    if (Bb.ctx) { Bb.ctx.setTransform(Bb.dpr, 0, 0, Bb.dpr, 0, 0); }
+    Bb.scale = Math.min(w / BB_W, h / BB_H);
+    Bb.ox = (w - BB_W * Bb.scale) / 2; Bb.oy = (h - BB_H * Bb.scale) / 2;
+  }
+  function bbFrame(ts) {
+    if (!Bb.on) { return; }
+    if (!Bb.last) { Bb.last = ts; }
+    var dt = (ts - Bb.last) / 1000;
+    Bb.last = ts;
+    if (dt > 0.05) { dt = 0.05; }
+    if (dt < 0) { dt = 0; }
+    if (!Bb.paused) {
+      if (Bb.net && Bb.role === 'guest') { bbGuestTick(dt); }
+      else { bbStep(dt); }
+    }
+    bbDraw(); bbHud();
+    Bb.raf = window.requestAnimationFrame(bbFrame);
+  }
+  function bbHud() {
+    var m = Math.max(0, Math.ceil(Bb.t));
+    setText('fbScore', Bb.score[0] + ' : ' + Bb.score[1]);
+    setText('fbClock', Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2));
+    setText('fbCtrlName', (Bb.role === 'guest' ? '红队 · ' : '蓝队 · ') + Bb.ps[Bb.ctrl[Bb.role === 'guest' ? 1 : 0]].name);
+    var b = byId('btnFbPause'); if (b) { b.textContent = Bb.paused ? '继续' : '暂停'; }
+  }
+  function bbLine(c, x1, y1, x2, y2) {
+    var a = bbProj(x1, y1), b = bbProj(x2, y2);
+    c.moveTo(a.x, a.y); c.lineTo(b.x, b.y);
+  }
+  function bbDrawStick(c, p) {
+    var g = bbProj(p.x, p.y), sf = bbPersp(p.y);
+    var mine = p.team === (Bb.role === 'guest' ? 1 : 0);
+    var col = p.team === 0 ? '#6fc0ff' : '#ff7a66';
+    var ctrl = p.i === Bb.ctrl[p.team];
+    var i;
+    c.globalAlpha = 0.34; c.fillStyle = '#000';
+    c.beginPath(); c.ellipse(g.x + 2, g.y + 4, 16 * sf, 6 * sf, 0, 0, 6.3); c.fill(); c.globalAlpha = 1;
+    if (ctrl) {
+      c.strokeStyle = 'rgba(255,226,122,.95)'; c.lineWidth = 2.2;
+      c.beginPath(); c.ellipse(g.x, g.y, 23 * sf, 9 * sf, 0, 0, 6.3); c.stroke();
+    }
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    if (p.downT > 0) {
+      var dx = Math.cos(p.ang), dy = Math.sin(p.ang) * 0.45;
+      var hx = g.x - dx * 20 * sf, hy = g.y - dy * 20 * sf - 5 * sf;
+      c.strokeStyle = col; c.lineWidth = 5 * sf;
+      c.beginPath(); c.moveTo(g.x, g.y - 5 * sf); c.lineTo(hx, hy); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.arc(hx, hy, 7.5 * sf, 0, 6.3); c.fill();
+      c.strokeStyle = '#fff'; c.lineWidth = 1.4 * sf;
+      c.beginPath();
+      c.moveTo(hx - 3 * sf, hy - 2 * sf); c.lineTo(hx + 3 * sf, hy + 2 * sf);
+      c.moveTo(hx + 3 * sf, hy - 2 * sf); c.lineTo(hx - 3 * sf, hy + 2 * sf);
+      c.stroke();
+      c.fillStyle = '#ffd0a0'; c.font = 'bold ' + Math.round(10 * sf) + 'px system-ui'; c.textAlign = 'center';
+      c.fillText('倒地 ' + Math.ceil(p.downT) + 's', g.x, g.y - 34 * sf);
+    } else {
+      var sw = Math.sin(p.step) * 7 * sf;
+      c.strokeStyle = col; c.lineWidth = 4.4 * sf;
+      c.beginPath();
+      c.moveTo(g.x, g.y - 19 * sf); c.lineTo(g.x - 10 * sf + sw, g.y);
+      c.moveTo(g.x, g.y - 19 * sf); c.lineTo(g.x + 10 * sf - sw, g.y);
+      c.moveTo(g.x, g.y - 19 * sf); c.lineTo(g.x, g.y - 40 * sf);
+      c.stroke();
+      var armUp = (Bb.ball.owner === p.i) ? 8 * sf : 0;
+      c.lineWidth = 3.4 * sf;
+      c.beginPath();
+      c.moveTo(g.x, g.y - 35 * sf); c.lineTo(g.x - 12 * sf, g.y - 25 * sf - armUp);
+      c.moveTo(g.x, g.y - 35 * sf); c.lineTo(g.x + 12 * sf, g.y - 25 * sf + armUp * 0.4);
+      c.stroke();
+      c.fillStyle = col; c.beginPath(); c.arc(g.x, g.y - 49 * sf, 7.6 * sf, 0, 6.3); c.fill();
+      c.strokeStyle = mine ? '#fff' : 'rgba(255,255,255,.55)'; c.lineWidth = 1.5 * sf; c.stroke();
+      if (p.stun > 0) {
+        c.fillStyle = '#ffe27a'; c.font = 'bold ' + Math.round(12 * sf) + 'px system-ui'; c.textAlign = 'center';
+        c.fillText('✦', g.x, g.y - 62 * sf);
       }
-      if (best) { b.owner = best.i; b.last = best.team; b.vx = 0; b.vy = 0; }
+    }
+    c.fillStyle = '#fff'; c.font = 'bold ' + Math.round(10 * sf) + 'px system-ui'; c.textAlign = 'center';
+    c.fillText(String(p.no + 1), g.x, g.y - 64 * sf);
+    if (ctrl) {
+      c.fillStyle = '#ffe27a';
+      c.beginPath(); c.moveTo(g.x, g.y - 72 * sf); c.lineTo(g.x - 6 * sf, g.y - 82 * sf);
+      c.lineTo(g.x + 6 * sf, g.y - 82 * sf); c.closePath(); c.fill();
+    }
+    if (!mine) {
+      c.fillStyle = 'rgba(255,255,255,.75)'; c.font = Math.round(10 * sf) + 'px system-ui';
+      c.fillText(p.name, g.x, g.y - 88 * sf);
     }
   }
-  function fbCheckLines() {
-    var b = Fb.ball;
-    if (b.owner >= 0) { return; }
-    var inMouth = b.y > FB_GY0 && b.y < FB_GY1;
-    if (b.x > FB_W - 2 && inMouth) { fbGoal(0); return; }
-    if (b.x < 2 && inMouth) { fbGoal(1); return; }
-    if (b.y < -12 || b.y > FB_H + 12) {
-      var side = b.y < 0 ? 0 : FB_H;
-      var team = b.last === 0 ? 1 : 0;
-      var p = fbClosestTeam(team, b.x, side);
-      b.x = fbClamp(b.x, 70, FB_W - 70); b.y = fbClamp(side, 40, FB_H - 40);
-      b.vx = 0; b.vy = 0; b.owner = p ? p.i : -1; b.noPickT = 0;
-      fbSay((team === 0 ? '蓝队' : '红队') + '掷界外球', 1.1);
-    } else if (b.x < -12 || b.x > FB_W + 12) {
-      var def = b.x < 0 ? 0 : 1;
-      var gk = Fb.ps[def === 0 ? 0 : 5];
-      b.x = gk.x + (def === 0 ? 34 : -34); b.y = 450;
-      b.vx = 0; b.vy = 0; b.owner = gk.i; b.noPickT = 0;
-      fbSay((def === 0 ? '蓝队' : '红队') + '门将开球', 1.1);
+  function bbDraw() {
+    var c = Bb.ctx, i, p, b = Bb.ball;
+    if (!c) { return; }
+    c.save();
+    c.fillStyle = '#0b0d16'; c.fillRect(0, 0, Bb.cw, Bb.ch);
+    c.translate(Bb.ox, Bb.oy); c.scale(Bb.scale, Bb.scale);
+    var tl = bbProj(0, 0), tr = bbProj(BB_W, 0), br = bbProj(BB_W, BB_H), bl = bbProj(0, BB_H);
+    c.beginPath(); c.moveTo(tl.x, tl.y); c.lineTo(tr.x, tr.y); c.lineTo(br.x, br.y); c.lineTo(bl.x, bl.y); c.closePath();
+    var g = c.createLinearGradient(0, tl.y, 0, br.y);
+    g.addColorStop(0, '#7b4a25'); g.addColorStop(1, '#a9672f');
+    c.fillStyle = g; c.fill();
+    c.strokeStyle = 'rgba(255,226,180,.11)'; c.lineWidth = 1;
+    for (i = 0; i <= BB_W; i += 42) { c.beginPath(); bbLine(c, i, 0, i, BB_H); c.stroke(); }
+    c.strokeStyle = 'rgba(255,247,228,.92)'; c.lineWidth = 2.8; c.stroke();
+    var cc = bbProj(BB_W / 2, BB_H / 2), cp = bbPersp(BB_H / 2);
+    c.beginPath(); c.ellipse(cc.x, cc.y, 88 * cp, 78 * cp, 0, 0, 6.3); c.stroke();
+    c.beginPath(); bbLine(c, BB_W / 2, 0, BB_W / 2, BB_H); c.stroke();
+    for (i = 0; i < 2; i++) {
+      var h = BB_HOOP[i], kx = i === 0 ? 0 : BB_W - 214;
+      var k1 = bbProj(kx, BB_H / 2 - 92), k2 = bbProj(kx + 214, BB_H / 2 - 92),
+        k3 = bbProj(kx + 214, BB_H / 2 + 92), k4 = bbProj(kx, BB_H / 2 + 92);
+      c.beginPath(); c.moveTo(k1.x, k1.y); c.lineTo(k2.x, k2.y); c.lineTo(k3.x, k3.y); c.lineTo(k4.x, k4.y); c.closePath();
+      c.fillStyle = i === 0 ? 'rgba(100,170,255,.16)' : 'rgba(255,120,96,.16)'; c.fill(); c.stroke();
+      c.beginPath();
+      for (var a = -1.24; a <= 1.24; a += 0.055) {
+        var px = h.x + (i === 0 ? 1 : -1) * Math.cos(a) * 330, py = h.y + Math.sin(a) * 330;
+        var pp = bbProj(px, py);
+        if (a <= -1.23) { c.moveTo(pp.x, pp.y); } else { c.lineTo(pp.x, pp.y); }
+      }
+      c.stroke();
+      var bp = bbProj(h.x, h.y);
+      c.fillStyle = 'rgba(226,242,255,.78)';
+      c.fillRect(bp.x + (i === 0 ? -3 : -11), bp.y - 62, 14, 34);
+      c.strokeStyle = i === 0 ? '#6fc0ff' : '#ff7a66'; c.lineWidth = 3.2;
+      c.beginPath(); c.ellipse(bp.x, bp.y - 24, 18, 7, 0, 0, 6.3); c.stroke();
+      c.strokeStyle = 'rgba(255,247,228,.92)'; c.lineWidth = 2.8;
+    }
+    for (i = 0; i < Bb.fx.length; i++) {
+      var f = Bb.fx[i], fp = bbProj(f.x, f.y), al = Math.min(1, f.t * 2);
+      if (f.k === 'score') {
+        c.globalAlpha = Math.min(1, f.t) * 0.34;
+        c.fillStyle = f.x < BB_W / 2 ? '#ff7a66' : '#6fc0ff';
+        c.fillRect(0, 0, BB_W, BB_H); c.globalAlpha = 1;
+      } else if (f.k === 'elbow') {
+        c.globalAlpha = al; c.strokeStyle = '#ffd0a0'; c.lineWidth = 4;
+        c.beginPath(); c.arc(fp.x, fp.y - 26, 14 + (0.5 - f.t) * 62, -1.1, 0.8); c.stroke(); c.globalAlpha = 1;
+      } else if (f.k === 'down') {
+        c.globalAlpha = al; c.fillStyle = '#ffe27a'; c.font = 'bold 15px system-ui'; c.textAlign = 'center';
+        c.fillText('肘击倒地！', fp.x, fp.y - 40); c.globalAlpha = 1;
+      } else if (f.k === 'block') {
+        c.globalAlpha = al; c.strokeStyle = '#9fe8ff'; c.lineWidth = 3.4;
+        c.beginPath(); c.arc(fp.x, fp.y - 32, 12 + (0.6 - f.t) * 48, 0, 6.3); c.stroke(); c.globalAlpha = 1;
+      } else if (f.k === 'shot') {
+        c.globalAlpha = al; c.strokeStyle = '#ffe27a'; c.lineWidth = 2.6;
+        c.beginPath(); c.arc(fp.x, fp.y - 40, 10 + (0.5 - f.t) * 34, 0, 6.3); c.stroke(); c.globalAlpha = 1;
+      } else {
+        c.globalAlpha = al; c.strokeStyle = '#fff'; c.lineWidth = 2;
+        c.beginPath(); c.arc(fp.x, fp.y - 12, 10 + (1 - f.t) * 20, 0, 6.3); c.stroke(); c.globalAlpha = 1;
+      }
+    }
+    var order = Bb.ps.slice().sort(function (a, b) { return a.y - b.y; });
+    for (i = 0; i < order.length; i++) { bbDrawStick(c, order[i]); }
+    var bg = bbProj(b.x, b.y), by = bg.y - b.z * 0.62;
+    c.globalAlpha = 0.3; c.fillStyle = '#000';
+    c.beginPath(); c.ellipse(bg.x + 2, bg.y + 3, 6.5, 2.8, 0, 0, 6.3); c.fill(); c.globalAlpha = 1;
+    c.fillStyle = '#e8792f'; c.beginPath(); c.arc(bg.x, by, 7.2, 0, 6.3); c.fill();
+    c.strokeStyle = '#542a10'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(bg.x - 7, by); c.lineTo(bg.x + 7, by);
+    c.moveTo(bg.x, by - 7); c.lineTo(bg.x, by + 7); c.stroke();
+    var me = Bb.ps[Bb.ctrl[Bb.role === 'guest' ? 1 : 0]];
+    if (Bb.space.down && me && me.downT <= 0) {
+      var mg = bbProj(me.x, me.y), hold = Math.min(1.4, Bb.space.t) / 1.4;
+      c.strokeStyle = hold > 0.72 ? '#ff7a66' : '#ffe27a'; c.lineWidth = 4;
+      c.beginPath(); c.arc(mg.x, mg.y - 58, 15, -Math.PI / 2, -Math.PI / 2 + hold * 6.283); c.stroke();
+    }
+    if (Bb.paused) {
+      c.fillStyle = 'rgba(6,8,16,.72)'; c.fillRect(0, 0, BB_W, BB_H);
+      c.fillStyle = '#eaf3ea'; c.font = 'bold 46px system-ui'; c.textAlign = 'center';
+      c.fillText('已暂停', BB_W / 2, BB_H / 2);
+    }
+    c.restore();
+  }
+  /* ---------- 联机：房间 / 收发（复用 relay，零服务端改动） ---------- */
+  function bbNetSend(d) { if (BbN.ws && BbN.connected) { try { BbN.ws.send(JSON.stringify({ t: 'relay', d: d })); } catch (e) { } } }
+  function bbNetClose() {
+    if (BbN.ws) { try { BbN.ws.onclose = null; BbN.ws.close(); } catch (e) { } }
+    BbN.ws = null; BbN.connected = false;
+  }
+  function bbNetClear() {
+    BbN.code = ''; BbN.role = ''; BbN.peer = false; BbN.peerName = ''; BbN.peerInput = null;
+  }
+  function bbNetConnect(cb) {
+    if (BbN.ws && BbN.connected) { if (cb) { cb(); } return; }
+    bbNetClose();
+    var ws;
+    try { ws = new WebSocket(mpUrl()); } catch (e) { BbN.err = 'ws'; bbNetUi(); toast('篮球联机不可用'); return; }
+    BbN.ws = ws;
+    ws.onopen = function () { BbN.connected = true; BbN.err = ''; bbNetUi(); if (cb) { cb(); } };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (!m) { return; }
+      if (m.t === 'created') { BbN.code = m.code; BbN.role = 'host'; bbNetUi(); return; }
+      if (m.t === 'joined') {
+        BbN.code = m.code; BbN.role = 'guest'; BbN.peer = true; bbNetUi();
+        bbNetSend({ k: 'bbhello', name: mpMyName(), ver: APP_VER }); return;
+      }
+      if (m.t === 'peer') { BbN.peer = true; bbNetUi(); bbNetSend({ k: 'bbhello', name: mpMyName(), ver: APP_VER }); return; }
+      if (m.t === 'peer-left') {
+        BbN.peer = false; bbNetUi();
+        if (Bb.on && Bb.net) { bbOnPeerLeft(); } else { toast('对手离开了房间'); }
+        return;
+      }
+      if (m.t === 'err') { toast(m.msg || '联机出错'); BbN.err = m.msg || ''; bbNetUi(); return; }
+      if (m.t === 'relay') { bbOnNet(m.d); }
+    };
+    ws.onclose = function () {
+      BbN.connected = false;
+      if (Bb.on && Bb.net) { bbOnPeerLeft(); }
+      else if (BbN.code) { bbNetClear(); bbNetUi(); toast('篮球联机断开'); }
+    };
+    ws.onerror = function () { };
+  }
+  function bbOnNet(d) {
+    if (!d || typeof d.k !== 'string') { return; }
+    if (d.k === 'bbhello') { BbN.peerName = d.name || '对手'; bbNetUi(); return; }
+    if (d.k === 'bbstart') {
+      if (Bb.on) { return; }
+      Bb.dur = d.dur || 180;
+      bbBegin(true, 'guest', Bb.dur);
+      bbSay('对手：' + (BbN.peerName || '红队') + ' · 你带红队', 2);
+      return;
+    }
+    if (d.k === 'bbscore') { if (d.s) { Bb.score = d.s; } return; }
+    if (d.k === 'bbend') {
+      if (d.s) { Bb.score = d.s; }
+      if (Bb.on) { bbFinish(d.why || '对手结束比赛'); }
+      return;
+    }
+    if (d.k === 'bbsnap') { bbApplySnap(d); return; }
+    if (d.k === 'bbin') { BbN.peerInput = d; BbN.peerInAt = Date.now(); return; }
+  }
+  function bbApplySnap(d) {
+    if (!Bb.on || !Bb.net || Bb.role !== 'guest') { return; }
+    Bb.t = d.t; Bb.score = d.s; Bb.ctrl = d.c;
+    var i, a = d.p || [], q;
+    for (i = 0; i < Bb.ps.length && i < a.length; i++) {
+      q = a[i];
+      Bb.ps[i].x = q[0]; Bb.ps[i].y = q[1]; Bb.ps[i].ang = q[2]; Bb.ps[i].downT = q[3] || 0;
+    }
+    var bb = d.b || [];
+    Bb.ball.x = bb[0]; Bb.ball.y = bb[1]; Bb.ball.z = bb[2] || 0;
+    Bb.ball.owner = bb[3] >= 0 ? bb[3] : -1;
+    Bb.ball.last = bb[4] >= 0 ? bb[4] : -1;
+    Bb.ball.flight = bb[5] ? { good: !!bb[6], pts: bb[7] || 2, shooter: bb[8] || 0,
+      from: { x: bb[0], y: bb[1] }, to: { x: bb[0], y: bb[1] }, t: 0, dur: 1, arc: 0 } : null;
+  }
+  function bbGuestTick(dt) {
+    bbFxStep(dt);
+    if (Bb.goalT > 0) { Bb.goalT -= dt; }
+    bbGuestInputTick();
+  }
+  function bbNetTick() {
+    var now = Date.now();
+    if (now - BbN.lastSnap < 40) { return; }
+    BbN.lastSnap = now;
+    var i, a = [], p, b = Bb.ball;
+    for (i = 0; i < Bb.ps.length; i++) {
+      p = Bb.ps[i];
+      a.push([Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.ang * 100) / 100, Math.round((p.downT || 0) * 10) / 10]);
+    }
+    bbNetSend({ k: 'bbsnap', t: Math.round(Bb.t * 10) / 10, s: Bb.score, c: Bb.ctrl, p: a,
+      b: [Math.round(b.x), Math.round(b.y), Math.round(b.z), b.owner, b.last,
+        b.flight ? 1 : 0, b.flight && b.flight.good ? 1 : 0, b.flight ? b.flight.pts : 0, b.flight ? b.flight.shooter : 0] });
+  }
+  function bbGuestInputTick() {
+    var now = Date.now();
+    if (now - BbN.lastIn < 50) { return; }
+    BbN.lastIn = now;
+    var pl = Bb.ps[Bb.ctrl[1]], v = bbInputVec(), f = 0, h = 0;
+    if (Bb.actQuick) { f |= 1; Bb.actQuick = 0; }
+    if (Bb.actLong) { f |= 2; h = Bb.actLong; Bb.actLong = 0; }
+    if (Bb.actP) { f |= 4; Bb.actP = 0; }
+    if (Bb.hasAim) {
+      var u = bbUnproj(Bb.mx, Bb.my), dx = u.x - pl.x, dy = u.y - pl.y;
+      if (dx * dx + dy * dy > 64) { pl.ang = Math.atan2(dy, dx); }
+    } else if (v.x || v.y) { pl.ang = Math.atan2(v.y, v.x); }
+    bbNetSend({ k: 'bbin', mx: Math.round(v.x * 100) / 100, my: Math.round(v.y * 100) / 100,
+      a: Math.round(pl.ang * 100) / 100, f: f, h: Math.round(h * 100) / 100, sw: Bb.actQ ? 1 : 0 });
+    if (Bb.actQ) { Bb.actQ = 0; }
+    if (v.x || v.y) { bbMove(pl, v.x * pl.spd * 0.05, v.y * pl.spd * 0.05); }
+  }
+  function bbOnPeerLeft() {
+    if (!Bb.on) { return; }
+    if (Bb.role === 'host') { bbNetSend({ k: 'bbend', s: Bb.score, why: '对手掉线' }); }
+    bbFinish('对手掉线');
+    toast('对手离开了比赛');
+  }
+  function bbNetUi() {
+    var st = byId('fbNetState'), lobby = byId('fbNetLobby'), room = byId('fbNetRoom'), b;
+    if (!st || !lobby || !room) { return; }
+    var txt = '未连接', cls = '';
+    if (BbN.peer) { txt = '对手已就位'; cls = 'ok'; }
+    else if (BbN.code) { txt = '等待对手'; cls = 'warn'; }
+    else if (BbN.connected) { txt = '已连接'; cls = 'ok'; }
+    else if (BbN.err) { txt = '连接失败'; cls = 'warn'; }
+    st.textContent = txt; st.className = cls;
+    lobby.style.display = BbN.code ? 'none' : '';
+    room.style.display = BbN.code ? '' : 'none';
+    if (BbN.code) {
+      setText('fbBigCode', BbN.code);
+      var pe = byId('fbPeers');
+      if (pe) {
+        clearNode(pe);
+        var l1 = make('div', ''); l1.appendChild(document.createTextNode((BbN.role === 'host' ? '👑 ' : '🎯 ') + mpMyName() + (BbN.role === 'host' ? '（蓝队）' : '（红队）')));
+        var l2 = make('div', ''); l2.appendChild(document.createTextNode(BbN.peer ? ('对手：' + (BbN.peerName || '已加入') + (BbN.role === 'host' ? '（红队）' : '（蓝队）')) : '对手：等待加入…'));
+        pe.appendChild(l1); pe.appendChild(l2);
+      }
+    }
+    b = byId('btnFbStart');
+    if (b) {
+      if (Bb.mode === 'net') {
+        if (BbN.role === 'guest') { b.textContent = '等房主开球'; b.disabled = true; b.className = 'mini-btn lack'; }
+        else if (BbN.code && !BbN.peer) { b.textContent = '等对手加入…'; b.disabled = true; b.className = 'mini-btn lack'; }
+        else { b.textContent = '开球！'; b.disabled = false; b.className = 'mini-btn'; }
+      } else { b.textContent = '开球！'; b.disabled = false; b.className = 'mini-btn'; }
     }
   }
-  function fbGoal(team) {
-    Fb.score[team]++;
-    if (Fb.net && Fb.role === 'host') { fbNetSend({ k: 'fbgoal', s: Fb.score }); }
-    fbSay((team === 0 ? '蓝队' : '红队') + '进球！  ' + Fb.score[0] + ' : ' + Fb.score[1], 1.8);
-    Fb.fx.push({ k: 'goal', x: team === 0 ? FB_W : 0, y: 450, t: 1.6 });
-    fbResetKickoff(team === 0 ? 1 : 0);
-    sfx('extract');
-  }
-  function fbFinish(reason) {
-    if (Fb.over) { return; }
-    Fb.over = true; Fb.on = false; Fb.paused = false;
-    window.cancelAnimationFrame(Fb.raf);
-    var a = Fb.score[0], b = Fb.score[1], me = Fb.role === 'guest' ? 1 : 0;
+  function bbFinish(reason) {
+    if (Bb.over) { return; }
+    Bb.over = true; Bb.on = false; Bb.paused = false;
+    window.cancelAnimationFrame(Bb.raf);
+    var a = Bb.score[0], b = Bb.score[1], me = Bb.role === 'guest' ? 1 : 0;
     var my = me === 0 ? a : b, opp = me === 0 ? b : a;
     var res = my > opp ? 'win' : (my === opp ? 'draw' : 'lose');
-    fbStat[res]++; fbStat.goal += my; fbSaveStat(); fbRenderStat();
-    fbPauseMenu(false);
+    bbStat[res]++; bbStat.pts += my; bbSaveStat(); bbRenderStat();
+    bbPauseMenu(false);
     var ov = byId('fbOver'), box;
     if (ov) {
       clearNode(ov);
@@ -14631,26 +14985,26 @@ body{overscroll-behavior-y:contain}
       ov.appendChild(box);
       box = make('div', 'fb-sub', '蓝队 ' + a + ' : ' + b + ' 红队' + (reason ? ' · ' + reason : ''));
       ov.appendChild(box);
-      box = make('button', 'mini-btn', Fb.net && Fb.role === 'guest' ? '等房主再来一场' : '再来一场'); box.type = 'button';
+      box = make('button', 'mini-btn', Bb.net && Bb.role === 'guest' ? '等房主再来一场' : '再来一场'); box.type = 'button';
       box.onclick = function () {
-        if (Fb.net && Fb.role === 'guest') { toast('等房主开球'); return; }
-        fbHideOver(); fbBegin(Fb.net, Fb.role, Fb.dur);
-        if (Fb.net) { fbNetSend({ k: 'fbstart', dur: Fb.dur, name: mpMyName() }); }
+        if (Bb.net && Bb.role === 'guest') { toast('等房主开球'); return; }
+        bbHideOver(); bbBegin(Bb.net, Bb.role, Bb.dur);
+        if (Bb.net) { bbNetSend({ k: 'bbstart', dur: Bb.dur, name: mpMyName() }); }
       };
       ov.appendChild(box);
       box = make('button', 'mini-btn ghost', '返回大厅'); box.type = 'button';
       box.onclick = function () {
-        fbHideOver(); fbShow(false);
-        if (Fb.net && Fb.role === 'host' && FbN.peer) { fbNetSend({ k: 'fbend', s: Fb.score, why: '房主返回大厅' }); }
-        switchView('football'); fbLobby();
+        bbHideOver(); bbShow(false);
+        if (Bb.net && Bb.role === 'host' && BbN.peer) { bbNetSend({ k: 'bbend', s: Bb.score, why: '房主返回大厅' }); }
+        switchView('basketball'); bbLobby();
       };
       ov.appendChild(box);
       ov.style.display = 'flex';
     }
-    window.cancelAnimationFrame(Fb.raf);
+    window.cancelAnimationFrame(Bb.raf);
   }
-  function fbHideOver() { var ov = byId('fbOver'); if (ov) { ov.style.display = 'none'; clearNode(ov); } }
-  function fbPauseMenu(on) {
+  function bbHideOver() { var ov = byId('fbOver'); if (ov) { ov.style.display = 'none'; clearNode(ov); } }
+  function bbPauseMenu(on) {
     var st = byId('fbStage'), old;
     if (!st) { return; }
     old = byId('fbPauseMenu');
@@ -14658,520 +15012,185 @@ body{overscroll-behavior-y:contain}
     if (!on) { return; }
     var box = make('div', 'fb-over'); box.id = 'fbPauseMenu'; box.style.zIndex = '5';
     var t = make('div', 'fb-res', '暂停'); box.appendChild(t);
-    var sub = make('div', 'fb-sub', Fb.net && Fb.role === 'guest' ? '联机比赛等房主继续' : (Fb.score[0] + ' : ' + Fb.score[1] + ' · ' + Math.ceil(Fb.t) + ' 秒')); box.appendChild(sub);
+    var sub = make('div', 'fb-sub', Bb.net && Bb.role === 'guest' ? '联机比赛等房主继续' : (Bb.score[0] + ' : ' + Bb.score[1] + ' · ' + Math.ceil(Bb.t) + ' 秒')); box.appendChild(sub);
     var b1 = make('button', 'mini-btn', '继续比赛'); b1.type = 'button';
-    b1.onclick = function () { Fb.paused = false; fbPauseMenu(false); fbHud(); };
+    b1.onclick = function () { Bb.paused = false; bbPauseMenu(false); bbHud(); };
     box.appendChild(b1);
     var b2 = make('button', 'mini-btn ghost', '退出比赛'); b2.type = 'button';
     b2.onclick = function () {
-      Fb.paused = false; fbPauseMenu(false);
-      if (Fb.net && Fb.role === 'host' && FbN.peer) { fbNetSend({ k: 'fbend', s: Fb.score, why: '房主退出比赛' }); }
-      Fb.over = true; Fb.on = false;
-      fbShow(false); switchView('football'); fbLobby();
+      Bb.paused = false; bbPauseMenu(false);
+      if (Bb.net && Bb.role === 'host' && BbN.peer) { bbNetSend({ k: 'bbend', s: Bb.score, why: '房主退出比赛' }); }
+      Bb.over = true; Bb.on = false;
+      bbShow(false); switchView('basketball'); bbLobby();
       toast('已退出比赛');
     };
     box.appendChild(b2);
     st.appendChild(box);
   }
-  function fbStep(dt) {
-    var i, p;
-    if (Fb.goalT > 0) {
-      Fb.goalT -= dt;
-      for (i = 0; i < Fb.fx.length; i++) { Fb.fx[i].t -= dt; }
-      Fb.fx = Fb.fx.filter(function (f) { return f.t > 0; });
-      if (Fb.toastT > 0) { Fb.toastT -= dt; if (Fb.toastT <= 0) { var el = byId('fbToast'); if (el) { el.className = 'fb-toast'; } } }
-      return;
-    }
-    Fb.t -= dt;
-    if (Fb.t <= 0) {
-      Fb.t = 0;
-      if (!Fb.net || Fb.role === 'host') { fbNetSend({ k: 'fbend', s: Fb.score, why: '时间到' }); fbFinish('时间到'); }
-      return;
-    }
-    for (i = 0; i < Fb.fx.length; i++) { Fb.fx[i].t -= dt; }
-    Fb.fx = Fb.fx.filter(function (f) { return f.t > 0; });
-    if (Fb.toastT > 0) { Fb.toastT -= dt; if (Fb.toastT <= 0) { var el2 = byId('fbToast'); if (el2) { el2.className = 'fb-toast'; } } }
-    for (i = 0; i < Fb.ps.length; i++) {
-      p = Fb.ps[i];
-      /* 门将每帧兜底：不管谁控制，都不能离开本方小禁区 */
-      if (p.no === 0) {
-        p.x = p.team === 0 ? fbClamp(p.x, 24, 190) : fbClamp(p.x, FB_W - 190, FB_W - 24);
-        p.y = fbClamp(p.y, 322, 578);
-      }
-      if (i === Fb.ctrl[0] && (!Fb.net || Fb.role === 'host')) { continue; }
-      if (i === Fb.ctrl[1] && Fb.net) { continue; }
-      fbAi(p, dt);
-    }
-    if (!Fb.net || Fb.role === 'host') { fbHumanStep(dt); }
-    if (Fb.net && Fb.role === 'host') { fbPeerStep(dt); }
-    fbBallStep(dt);
-    fbCheckLines();
-    if (Fb.net && Fb.role === 'host') { fbNetTick(); }
-    if (Fb.net && Fb.role === 'guest') { fbGuestInputTick(); }
-  }
-  function fbBegin(net, role, dur) {
-    Fb.on = true; Fb.over = false; Fb.paused = false;
-    Fb.net = !!net; Fb.role = role || ''; Fb.dur = dur || 180; Fb.t = Fb.dur;
-    Fb.score = [0, 0]; Fb.keys = {}; Fb.mdown = false; Fb.rdown = false;
-    Fb.joy.on = false; Fb.joy.x = 0; Fb.joy.y = 0;
-    Fb.actQ = 0; Fb.actK = 0; Fb.actP = 0; Fb.actS = 0; Fb.actF = 0;
-    fbResetKickoff(-1);
-    Fb.touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-    fbHideOver();
-    fbShow(true);
-    Fb.last = 0;
-    window.cancelAnimationFrame(Fb.raf);
-    Fb.raf = window.requestAnimationFrame(fbFrame);
-  }
-  function fbShow(on) {
-    var st = byId('fbStage');
-    if (st) { st.className = 'fb-stage' + (on ? ' on' : '') + (Fb.touch ? ' touch' : ''); }
-    if (on) {
-      Fb.cvs = byId('fbCanvas'); Fb.ctx = Fb.cvs ? Fb.cvs.getContext('2d') : null;
-      fbResize();
-      fbHud();
-    }
-  }
-  function fbResize() {
-    var cvs = Fb.cvs;
-    if (!cvs) { return; }
-    var w = cvs.clientWidth || window.innerWidth, h = cvs.clientHeight || window.innerHeight;
-    Fb.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cvs.width = Math.round(w * Fb.dpr); cvs.height = Math.round(h * Fb.dpr);
-    Fb.cw = w; Fb.ch = h;
-    if (Fb.ctx) { Fb.ctx.setTransform(Fb.dpr, 0, 0, Fb.dpr, 0, 0); }
-    Fb.scale = Math.min(w / FB_W, h / FB_H);
-    Fb.ox = (w - FB_W * Fb.scale) / 2; Fb.oy = (h - FB_H * Fb.scale) / 2;
-  }
-  function fbFrame(ts) {
-    if (!Fb.on) { return; }
-    if (!Fb.last) { Fb.last = ts; }
-    var dt = (ts - Fb.last) / 1000;
-    Fb.last = ts;
-    if (dt > 0.05) { dt = 0.05; }
-    if (dt < 0) { dt = 0; }
-    if (!Fb.paused) {
-      if (Fb.net && Fb.role === 'guest') { fbGuestTick(dt); }
-      else { fbStep(dt); }
-    }
-    fbDraw(); fbHud();
-    Fb.raf = window.requestAnimationFrame(fbFrame);
-  }
-  function fbHud() {
-    var m = Math.max(0, Math.ceil(Fb.t));
-    setText('fbScore', Fb.score[0] + ' : ' + Fb.score[1]);
-    setText('fbClock', Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2));
-    setText('fbCtrlName', (Fb.role === 'guest' ? '红队 · ' : '蓝队 · ') + Fb.ps[Fb.ctrl[Fb.role === 'guest' ? 1 : 0]].name);
-    var b = byId('btnFbPause'); if (b) { b.textContent = Fb.paused ? '继续' : '暂停'; }
-  }
-  function fbDraw() {
-    var c = Fb.ctx, s = Fb.scale, i, j, p, b = Fb.ball;
-    if (!c) { return; }
-    c.save();
-    c.fillStyle = '#07120c'; c.fillRect(0, 0, Fb.cw, Fb.ch);
-    c.translate(Fb.ox, Fb.oy); c.scale(s, s);
-    /* 草皮条纹 */
-    for (i = 0; i < 14; i++) {
-      c.fillStyle = i % 2 ? '#1f6b3a' : '#247842';
-      c.fillRect(i * FB_W / 14, 0, FB_W / 14 + 1, FB_H);
-    }
-    /* 草纹 */
-    c.globalAlpha = 0.07; c.strokeStyle = '#d9ffe4'; c.lineWidth = 1;
-    for (i = 0; i < FB_W; i += 22) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, FB_H); c.stroke(); }
-    c.globalAlpha = 1;
-    /* 白线 */
-    c.strokeStyle = 'rgba(238,255,240,.86)'; c.lineWidth = 2.6;
-    c.strokeRect(4, 4, FB_W - 8, FB_H - 8);
-    c.beginPath(); c.moveTo(FB_W / 2, 4); c.lineTo(FB_W / 2, FB_H - 4); c.stroke();
-    c.beginPath(); c.arc(FB_W / 2, FB_H / 2, 92, 0, Math.PI * 2); c.stroke();
-    c.beginPath(); c.arc(FB_W / 2, FB_H / 2, 4, 0, Math.PI * 2); c.fillStyle = '#eef'; c.fill();
-    /* 禁区 / 球门区 */
-    c.strokeRect(4, 246, 168, 408); c.strokeRect(4, 330, 66, 240);
-    c.strokeRect(FB_W - 172, 246, 168, 408); c.strokeRect(FB_W - 70, 330, 66, 240);
-    c.fillStyle = '#eef';
-    c.beginPath(); c.arc(122, 450, 3.4, 0, 6.3); c.fill();
-    c.beginPath(); c.arc(FB_W - 122, 450, 3.4, 0, 6.3); c.fill();
-    /* 球门 */
-    c.fillStyle = 'rgba(230,245,235,.20)'; c.strokeStyle = 'rgba(240,255,245,.9)'; c.lineWidth = 3;
-    c.fillRect(-16, FB_GY0, 20, FB_GY1 - FB_GY0); c.strokeRect(-16, FB_GY0, 20, FB_GY1 - FB_GY0);
-    c.fillRect(FB_W - 4, FB_GY0, 20, FB_GY1 - FB_GY0); c.strokeRect(FB_W - 4, FB_GY0, 20, FB_GY1 - FB_GY0);
-    /* 特效 */
-    for (i = 0; i < Fb.fx.length; i++) {
-      var f = Fb.fx[i];
-      if (f.k === 'goal') {
-        c.globalAlpha = Math.min(1, f.t) * 0.4;
-        c.fillStyle = f.x < FB_W / 2 ? '#ff7a66' : '#6fc0ff';
-        c.fillRect(0, 0, FB_W, FB_H); c.globalAlpha = 1;
-      } else if (f.k === 'tackle') {
-        c.globalAlpha = Math.min(1, f.t * 2.2);
-        c.strokeStyle = '#ffd0a0'; c.lineWidth = 4;
-        c.beginPath(); c.arc(f.x, f.y, 12 + (0.45 - f.t) * 70, -0.9, 0.9); c.stroke();
-        c.globalAlpha = 1;
-      } else if (f.k === 'feint') {
-        c.globalAlpha = Math.min(1, f.t * 1.6);
-        c.strokeStyle = '#ffe27a'; c.lineWidth = 2.4;
-        c.beginPath(); c.arc(f.x, f.y, 22 + (0.6 - f.t) * 60, -0.6, 1.1); c.stroke();
-        c.beginPath(); c.arc(f.x, f.y, 22 + (0.6 - f.t) * 60, Math.PI - 0.6, Math.PI + 1.1); c.stroke();
-        c.globalAlpha = 1;
-      } else {
-        c.globalAlpha = Math.min(1, f.t); c.strokeStyle = '#fff'; c.lineWidth = 2;
-        c.beginPath(); c.arc(f.x, f.y, 16 + (1 - f.t) * 24, 0, 6.3); c.stroke(); c.globalAlpha = 1;
-      }
-    }
-    /* 球员 */
-    for (i = 0; i < Fb.ps.length; i++) {
-      p = Fb.ps[i];
-      var mine = p.team === (Fb.role === 'guest' ? 1 : 0);
-      var col = p.team === 0 ? '#59b0ff' : '#ff7460';
-      var ctrl = i === Fb.ctrl[p.team];
-      if (b.owner === i) {
-        c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2.2;
-        c.beginPath(); c.arc(p.x, p.y, 20, 0, 6.3); c.stroke();
-      }
-      c.globalAlpha = 0.25; c.fillStyle = '#000';
-      c.beginPath(); c.ellipse(p.x + 3, p.y + 6, 13, 5, 0, 0, 6.3); c.fill(); c.globalAlpha = 1;
-      c.fillStyle = col;
-      if (p.tackleT > 0) { c.beginPath(); c.ellipse(p.x, p.y, 18, 9, p.ang, 0, 6.3); c.fill(); }
-      else { c.beginPath(); c.arc(p.x, p.y, 14, 0, 6.3); c.fill(); }
-      c.strokeStyle = mine ? '#fff' : 'rgba(255,255,255,.4)'; c.lineWidth = mine ? 2.4 : 1.2;
-      c.beginPath();
-      if (p.tackleT > 0) { c.ellipse(p.x, p.y, 18, 9, p.ang, 0, 6.3); }
-      else { c.arc(p.x, p.y, 14, 0, 6.3); }
-      c.stroke();
-      c.fillStyle = 'rgba(0,0,0,.72)';
-      c.beginPath(); c.moveTo(p.x + Math.cos(p.ang) * 13, p.y + Math.sin(p.ang) * 13);
-      c.lineTo(p.x + Math.cos(p.ang + 2.5) * 9, p.y + Math.sin(p.ang + 2.5) * 9);
-      c.lineTo(p.x + Math.cos(p.ang - 2.5) * 9, p.y + Math.sin(p.ang - 2.5) * 9); c.closePath(); c.fill();
-      c.fillStyle = '#fff'; c.font = 'bold 11px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(String(p.no === 0 ? 'G' : p.no), p.x, p.y - 0.5);
-      if (ctrl) {
-        c.fillStyle = '#ffe27a';
-        c.beginPath(); c.moveTo(p.x, p.y - 24); c.lineTo(p.x - 6, p.y - 33); c.lineTo(p.x + 6, p.y - 33); c.closePath(); c.fill();
-      }
-      if (!mine) { c.fillStyle = 'rgba(255,255,255,.72)'; c.font = '10px system-ui'; c.fillText(p.name, p.x, p.y - 24); }
-    }
-    /* 球 */
-    var by = b.y - b.z * 0.55;
-    c.globalAlpha = 0.3; c.fillStyle = '#000';
-    c.beginPath(); c.ellipse(b.x + 2, b.y + 5, 8 - b.z * 0.01, 3.2, 0, 0, 6.3); c.fill(); c.globalAlpha = 1;
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x, by, 7.6, 0, 6.3); c.fill();
-    c.fillStyle = '#1b2b22';
-    c.beginPath(); c.arc(b.x - 2, by - 1, 2.1, 0, 6.3); c.fill();
-    c.beginPath(); c.arc(b.x + 3, by + 2, 1.6, 0, 6.3); c.fill();
-    if (Fb.paused) {
-      c.fillStyle = 'rgba(4,10,6,.7)'; c.fillRect(0, 0, FB_W, FB_H);
-      c.fillStyle = '#eaf3ea'; c.font = 'bold 46px system-ui'; c.textAlign = 'center';
-      c.fillText('已暂停', FB_W / 2, FB_H / 2);
-    }
-    c.restore();
-  }
-  /* ---------- 联机：房间 / 收发 ---------- */
-  function fbNetSend(d) { if (FbN.ws && FbN.connected) { try { FbN.ws.send(JSON.stringify({ t: 'relay', d: d })); } catch (e) { } } }
-  function fbNetClose() {
-    if (FbN.ws) { try { FbN.ws.onclose = null; FbN.ws.close(); } catch (e) { } }
-    FbN.ws = null; FbN.connected = false;
-  }
-  function fbNetClear() {
-    FbN.code = ''; FbN.role = ''; FbN.peer = false; FbN.peerName = ''; FbN.peerInput = null;
-  }
-  function fbNetConnect(cb) {
-    if (FbN.ws && FbN.connected) { if (cb) { cb(); } return; }
-    fbNetClose();
-    var ws;
-    try { ws = new WebSocket(mpUrl()); } catch (e) { FbN.err = 'ws'; fbNetUi(); toast('足球联机不可用'); return; }
-    FbN.ws = ws;
-    ws.onopen = function () { FbN.connected = true; FbN.err = ''; fbNetUi(); if (cb) { cb(); } };
-    ws.onmessage = function (ev) {
-      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-      if (!m) { return; }
-      if (m.t === 'created') { FbN.code = m.code; FbN.role = 'host'; fbNetUi(); return; }
-      if (m.t === 'joined') {
-        FbN.code = m.code; FbN.role = 'guest'; FbN.peer = true; fbNetUi();
-        fbNetSend({ k: 'fbhello', name: mpMyName(), ver: APP_VER }); return;
-      }
-      if (m.t === 'peer') { FbN.peer = true; fbNetUi(); fbNetSend({ k: 'fbhello', name: mpMyName(), ver: APP_VER }); return; }
-      if (m.t === 'peer-left') {
-        FbN.peer = false; fbNetUi();
-        if (Fb.on && Fb.net) { fbOnPeerLeft(); }
-        else { toast('对手离开了房间'); }
-        return;
-      }
-      if (m.t === 'err') { toast(m.msg || '联机出错'); FbN.err = m.msg || ''; fbNetUi(); return; }
-      if (m.t === 'relay') { fbOnNet(m.d); }
-    };
-    ws.onclose = function () {
-      FbN.connected = false;
-      if (Fb.on && Fb.net) { fbOnPeerLeft(); }
-      else if (FbN.code) { fbNetClear(); fbNetUi(); toast('足球联机断开'); }
-    };
-    ws.onerror = function () { };
-  }
-  function fbOnNet(d) {
-    if (!d || typeof d.k !== 'string') { return; }
-    if (d.k === 'fbhello') { FbN.peerName = d.name || '对手'; fbNetUi(); return; }
-    if (d.k === 'fbstart') {
-      if (Fb.on) { return; }
-      Fb.dur = d.dur || 180;
-      fbBegin(true, 'guest', Fb.dur);
-      fbSay('对手：' + (FbN.peerName || '红队') + ' · 你带红队', 2);
-      return;
-    }
-    if (d.k === 'fbgoal') { if (d.s) { Fb.score = d.s; } return; }
-    if (d.k === 'fbend') {
-      if (d.s) { Fb.score = d.s; }
-      if (Fb.on) { fbFinish(d.why || '对手结束比赛'); }
-      return;
-    }
-    if (d.k === 'fbsnap') { fbApplySnap(d); return; }
-    if (d.k === 'fbin') { FbN.peerInput = d; FbN.peerInAt = Date.now(); return; }
-  }
-  function fbApplySnap(d) {
-    if (!Fb.on || !Fb.net || Fb.role !== 'guest') { return; }
-    Fb.t = d.t; Fb.score = d.s; Fb.ctrl = d.c;
-    var i, a = d.p || [], q;
-    for (i = 0; i < Fb.ps.length && i < a.length; i++) {
-      q = a[i];
-      Fb.ps[i].x = q[0]; Fb.ps[i].y = q[1]; Fb.ps[i].ang = q[2];
-    }
-    var bb = d.b || [];
-    Fb.ball.x = bb[0]; Fb.ball.y = bb[1]; Fb.ball.z = bb[2] || 0;
-    Fb.ball.owner = bb[3] >= 0 ? bb[3] : -1; Fb.ball.last = bb[4] >= 0 ? bb[4] : -1;
-    if (d.g === 1 && Fb.goalT <= 0) { }
-  }
-  /* 队友端：只跑自己的输入与预测，场上物理完全听房主的快照 */
-  function fbGuestTick(dt) {
-    var i;
-    for (i = 0; i < Fb.fx.length; i++) { Fb.fx[i].t -= dt; }
-    Fb.fx = Fb.fx.filter(function (f) { return f.t > 0; });
-    if (Fb.toastT > 0) {
-      Fb.toastT -= dt;
-      if (Fb.toastT <= 0) { var el = byId('fbToast'); if (el) { el.className = 'fb-toast'; } }
-    }
-    if (Fb.goalT > 0) { Fb.goalT -= dt; }
-    fbGuestInputTick();
-  }
-  function fbNetTick() {
-    var now = Date.now();
-    if (now - FbN.lastSnap < 40) { return; }
-    FbN.lastSnap = now;
-    var i, a = [], p, b = Fb.ball;
-    for (i = 0; i < Fb.ps.length; i++) {
-      p = Fb.ps[i]; a.push([Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.ang * 100) / 100]);
-    }
-    fbNetSend({ k: 'fbsnap', t: Math.round(Fb.t * 10) / 10, s: Fb.score, c: Fb.ctrl,
-      p: a, b: [Math.round(b.x), Math.round(b.y), Math.round(b.z), b.owner, b.last], g: Fb.goalT > 0 ? 1 : 0 });
-  }
-  function fbGuestInputTick() {
-    var now = Date.now();
-    if (now - FbN.lastIn < 50) { return; }
-    FbN.lastIn = now;
-    var pl = Fb.ps[Fb.ctrl[1]], v = fbInputVec(), f = 0;
-    if (Fb.actS || Fb.mdown) { f |= 1; Fb.actS = 0; }
-    if (Fb.actP || Fb.rdown) { f |= 2; Fb.actP = 0; }
-    if (Fb.actK) { f |= 4; Fb.actK = 0; }
-    if (Fb.actF) { f |= 8; Fb.actF = 0; }
-    if (!Fb.touch) {
-      var dx = Fb.mx - pl.x, dy = Fb.my - pl.y;
-      if (dx * dx + dy * dy > 100) { pl.ang = Math.atan2(dy, dx); }
-    } else if (v.x || v.y) {
-      pl.ang = Math.atan2(v.y, v.x);
-    }
-    fbNetSend({ k: 'fbin', mx: Math.round(v.x * 100) / 100, my: Math.round(v.y * 100) / 100,
-      a: Math.round(pl.ang * 100) / 100, f: f, sw: Fb.actQ ? 1 : 0 });
-    if (Fb.actQ) { Fb.actQ = 0; }
-    /* 队友本地预测：只推自己控制的人，快照随后校正，手感不发飘 */
-    if (v.x || v.y) { fbMove(pl, v.x * pl.spd * 0.05, v.y * pl.spd * 0.05); }
-  }
-  function fbOnPeerLeft() {
-    if (!Fb.on) { return; }
-    if (Fb.role === 'host') { fbNetSend({ k: 'fbend', s: Fb.score, why: '对手掉线' }); }
-    fbFinish('对手掉线');
-    toast('对手离开了比赛');
-  }
-  function fbNetUi() {
-    var st = byId('fbNetState'), lobby = byId('fbNetLobby'), room = byId('fbNetRoom'), b;
-    if (!st || !lobby || !room) { return; }
-    var txt = '未连接', cls = '';
-    if (FbN.peer) { txt = '对手已就位'; cls = 'ok'; }
-    else if (FbN.code) { txt = '等待对手'; cls = 'warn'; }
-    else if (FbN.connected) { txt = '已连接'; cls = 'ok'; }
-    else if (FbN.err) { txt = '连接失败'; cls = 'warn'; }
-    st.textContent = txt; st.className = cls;
-    lobby.style.display = FbN.code ? 'none' : '';
-    room.style.display = FbN.code ? '' : 'none';
-    if (FbN.code) {
-      setText('fbBigCode', FbN.code);
-      var pe = byId('fbPeers');
-      if (pe) {
-        clearNode(pe);
-        var l1 = make('div', ''); l1.appendChild(document.createTextNode((FbN.role === 'host' ? '👑 ' : '🎯 ') + mpMyName() + (FbN.role === 'host' ? '（蓝队）' : '（红队）')));
-        var l2 = make('div', ''); l2.appendChild(document.createTextNode(FbN.peer ? ('对手：' + (FbN.peerName || '已加入') + (FbN.role === 'host' ? '（红队）' : '（蓝队）')) : '对手：等待加入…'));
-        pe.appendChild(l1); pe.appendChild(l2);
-      }
-    }
-    b = byId('btnFbStart');
-    if (b) {
-      if (Fb.mode === 'net') {
-        if (FbN.role === 'guest') { b.textContent = '等房主开球'; b.disabled = true; b.className = 'mini-btn lack'; }
-        else if (FbN.code && !FbN.peer) { b.textContent = '等对手加入…'; b.disabled = true; b.className = 'mini-btn lack'; }
-        else { b.textContent = '开球！'; b.disabled = false; b.className = 'mini-btn'; }
-      } else { b.textContent = '开球！'; b.disabled = false; b.className = 'mini-btn'; }
-    }
-  }
-  function fbLobby() {
-    fbLoadStat(); fbRenderStat(); fbNetUi();
+  function bbLobby() {
+    bbLoadStat(); bbRenderStat(); bbNetUi();
     var s = byId('fbModeSolo'), n = byId('fbModeNet'), box = byId('fbNetBox');
-    if (s) { s.className = 'fb-mode' + (Fb.mode === 'solo' ? ' on' : ''); }
-    if (n) { n.className = 'fb-mode' + (Fb.mode === 'net' ? ' on' : ''); }
-    if (box) { box.style.display = Fb.mode === 'net' ? '' : 'none'; }
+    if (s) { s.className = 'fb-mode' + (Bb.mode === 'solo' ? ' on' : ''); }
+    if (n) { n.className = 'fb-mode' + (Bb.mode === 'net' ? ' on' : ''); }
+    if (box) { box.style.display = Bb.mode === 'net' ? '' : 'none'; }
   }
-  function fbBind() {
+  function bbBind() {
     var b, i;
-    b = byId('fbModeSolo'); if (b) { b.onclick = function () { Fb.mode = 'solo'; fbLobby(); }; }
-    b = byId('fbModeNet'); if (b) { b.onclick = function () { Fb.mode = 'net'; fbLobby(); }; }
+    b = byId('fbModeSolo'); if (b) { b.onclick = function () { Bb.mode = 'solo'; bbLobby(); }; }
+    b = byId('fbModeNet'); if (b) { b.onclick = function () { Bb.mode = 'net'; bbLobby(); }; }
     var ds = byId('fbDur');
     if (ds) {
       var bs = ds.getElementsByTagName('button');
       for (i = 0; i < bs.length; i++) {
         bs[i].onclick = function () {
-          Fb.dur = Number(this.getAttribute('data-dur')) || 180;
+          Bb.dur = Number(this.getAttribute('data-dur')) || 180;
           var all = ds.getElementsByTagName('button'), j;
           for (j = 0; j < all.length; j++) { all[j].className = all[j] === this ? 'on' : ''; }
         };
       }
     }
     b = byId('btnFbHost'); if (b) { b.onclick = function () {
-      FbN.err = ''; fbNetConnect(function () { if (FbN.ws) { try { FbN.ws.send(JSON.stringify({ t: 'create' })); } catch (e) { } } });
+      BbN.err = ''; bbNetConnect(function () { if (BbN.ws) { try { BbN.ws.send(JSON.stringify({ t: 'create' })); } catch (e) { } } });
     }; }
     b = byId('btnFbJoin'); if (b) { b.onclick = function () {
       var inp = byId('fbCodeIn');
       var code = ((inp && inp.value) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
       if (code.length < 4) { toast('请输入 4 位房间码'); return; }
-      FbN.err = '';
-      fbNetConnect(function () { if (FbN.ws) { try { FbN.ws.send(JSON.stringify({ t: 'join', code: code })); } catch (e) { } } });
+      BbN.err = '';
+      bbNetConnect(function () { if (BbN.ws) { try { BbN.ws.send(JSON.stringify({ t: 'join', code: code })); } catch (e) { } } });
     }; }
     b = byId('btnFbLeave'); if (b) { b.onclick = function () {
-      if (Fb.on && Fb.net) { fbNetSend({ k: 'fbend', s: Fb.score, why: '对手退出房间' }); fbFinish('退出比赛'); }
-      fbNetClose(); fbNetClear(); fbNetUi();
+      if (Bb.on && Bb.net) { bbNetSend({ k: 'bbend', s: Bb.score, why: '对手退出房间' }); bbFinish('退出比赛'); }
+      bbNetClose(); bbNetClear(); bbNetUi();
       var inp = byId('fbCodeIn'); if (inp) { inp.value = ''; }
       toast('已退出房间');
     }; }
     b = byId('btnFbStart'); if (b) { b.onclick = function () {
-      if (Fb.mode === 'net') {
-        if (FbN.role !== 'host' || !FbN.peer) { toast(FbN.role === 'guest' ? '等房主开球' : '等对手加入房间'); return; }
-        fbBegin(true, 'host', Fb.dur);
-        fbNetSend({ k: 'fbstart', dur: Fb.dur, name: mpMyName() });
-        fbSay('你带蓝队 · 对手 ' + (FbN.peerName || '红队'), 2);
-      } else { fbBegin(false, '', Fb.dur); }
+      if (Bb.mode === 'net') {
+        if (BbN.role !== 'host' || !BbN.peer) { toast(BbN.role === 'guest' ? '等房主开球' : '等对手加入房间'); return; }
+        bbBegin(true, 'host', Bb.dur);
+        bbNetSend({ k: 'bbstart', dur: Bb.dur, name: mpMyName() });
+        bbSay('你带蓝队 · 对手 ' + (BbN.peerName || '红队'), 2);
+      } else { bbBegin(false, '', Bb.dur); }
     }; }
     b = byId('btnFbPause'); if (b) { b.onclick = function () {
-      if (!Fb.on) { return; }
-      if (Fb.net && Fb.role === 'guest') { toast('联机比赛由房主暂停'); return; }
-      Fb.paused = !Fb.paused;
-      fbPauseMenu(Fb.paused);
-      fbHud();
+      if (!Bb.on) { return; }
+      if (Bb.net && Bb.role === 'guest') { toast('联机比赛由房主暂停'); return; }
+      Bb.paused = !Bb.paused;
+      bbPauseMenu(Bb.paused);
+      bbHud();
     }; }
-    b = byId('btnFbSwitch'); if (b) { b.onclick = function () { Fb.actQ = 1; }; }
-    b = byId('btnFbFeint'); if (b) { b.onclick = function () { Fb.actF = 1; }; }
-    b = byId('btnFbPass'); if (b) { b.onclick = function () { Fb.actP = 1; }; }
-    b = byId('btnFbShoot'); if (b) { b.onclick = function () { Fb.actS = 1; }; }
+    b = byId('btnFbSwitch'); if (b) { b.onclick = function () { Bb.actQ = 1; }; }
+    b = byId('btnFbFeint'); if (b) { b.onclick = function () { Bb.actQuick = 1; }; }
+    b = byId('btnFbPass'); if (b) { b.onclick = function () { Bb.actP = 1; }; }
+    b = byId('btnFbShoot'); if (b) {
+      b.addEventListener('touchstart', function (e) { bbHoldStart(); if (e.preventDefault) { e.preventDefault(); } }, { passive: false });
+      b.addEventListener('touchend', function (e) { bbHoldEnd(); if (e.preventDefault) { e.preventDefault(); } }, { passive: false });
+      b.addEventListener('touchcancel', function () { bbHoldEnd(); }, false);
+      b.onmousedown = function () { bbHoldStart(); };
+      b.onmouseup = function () { bbHoldEnd(); };
+      b.onmouseleave = function () { bbHoldEnd(); };
+    }
     var cvs = byId('fbCanvas');
     if (cvs) {
       cvs.addEventListener('mousemove', function (e) {
         var r = cvs.getBoundingClientRect();
-        Fb.mx = (e.clientX - r.left - Fb.ox) / Fb.scale;
-        Fb.my = (e.clientY - r.top - Fb.oy) / Fb.scale;
-        Fb.hasAim = true;
+        Bb.mx = (e.clientX - r.left - Bb.ox) / Bb.scale;
+        Bb.my = (e.clientY - r.top - Bb.oy) / Bb.scale;
+        Bb.hasAim = true;
       }, false);
       cvs.addEventListener('mousedown', function (e) {
-        var rr = cvs.getBoundingClientRect();
-        Fb.mx = (e.clientX - rr.left - Fb.ox) / Fb.scale;
-        Fb.my = (e.clientY - rr.top - Fb.oy) / Fb.scale;
-        Fb.hasAim = true;
-        if (!Fb.on || Fb.paused) { return; }
-        if (e.button === 2) { Fb.actP = 1; } else { Fb.actS = 1; Fb.mdown = true; }
+        var r = cvs.getBoundingClientRect();
+        Bb.mx = (e.clientX - r.left - Bb.ox) / Bb.scale;
+        Bb.my = (e.clientY - r.top - Bb.oy) / Bb.scale;
+        Bb.hasAim = true;
+        if (!Bb.on || Bb.paused) { return; }
+        if (e.button === 2) { Bb.actP = 1; } else { bbHoldStart(); }
       }, false);
-      cvs.addEventListener('mouseup', function () { Fb.mdown = false; }, false);
-      cvs.addEventListener('mouseleave', function () { Fb.mdown = false; }, false);
+      cvs.addEventListener('mouseup', function () { bbHoldEnd(); }, false);
+      cvs.addEventListener('mouseleave', function () { bbHoldEnd(); }, false);
       cvs.addEventListener('contextmenu', function (e) { if (e.preventDefault) { e.preventDefault(); } }, false);
       cvs.addEventListener('touchstart', function (e) {
-        if (!Fb.on || Fb.paused) { return; }
+        if (!Bb.on || Bb.paused) { return; }
         var r = cvs.getBoundingClientRect(), t;
         for (var k = 0; k < e.changedTouches.length; k++) {
           t = e.changedTouches[k];
           if (t.clientX - r.left < r.width * 0.42) { continue; }
-          Fb.mx = (t.clientX - r.left - Fb.ox) / Fb.scale;
-          Fb.my = (t.clientY - r.top - Fb.oy) / Fb.scale;
-          Fb.hasAim = true;
-          Fb.actS = 1;
+          Bb.mx = (t.clientX - r.left - Bb.ox) / Bb.scale;
+          Bb.my = (t.clientY - r.top - Bb.oy) / Bb.scale;
+          Bb.hasAim = true;
+          bbHoldStart();
         }
         if (e.preventDefault) { e.preventDefault(); }
       }, false);
+      cvs.addEventListener('touchend', function () { bbHoldEnd(); }, false);
     }
     var joy = byId('fbJoy');
     if (joy) {
       joy.addEventListener('touchstart', function (e) {
         var t = e.changedTouches[0], r = joy.getBoundingClientRect();
-        Fb.joy.on = true; Fb.joy.id = t.identifier;
-        Fb.joy.ox = r.left + r.width / 2; Fb.joy.oy = r.top + r.height / 2;
-        fbJoyMove(t); if (e.preventDefault) { e.preventDefault(); }
+        Bb.joy.on = true; Bb.joy.id = t.identifier;
+        Bb.joy.ox = r.left + r.width / 2; Bb.joy.oy = r.top + r.height / 2;
+        bbJoyMove(t); if (e.preventDefault) { e.preventDefault(); }
       }, false);
       joy.addEventListener('touchmove', function (e) {
         for (var k = 0; k < e.changedTouches.length; k++) {
-          if (e.changedTouches[k].identifier === Fb.joy.id) { fbJoyMove(e.changedTouches[k]); }
+          if (e.changedTouches[k].identifier === Bb.joy.id) { bbJoyMove(e.changedTouches[k]); }
         }
         if (e.preventDefault) { e.preventDefault(); }
       }, false);
       var end = function (e) {
         for (var k = 0; k < e.changedTouches.length; k++) {
-          if (e.changedTouches[k].identifier === Fb.joy.id) { Fb.joy.on = false; Fb.joy.id = -1; Fb.joy.x = 0; Fb.joy.y = 0; fbJoyDraw(); }
+          if (e.changedTouches[k].identifier === Bb.joy.id) { Bb.joy.on = false; Bb.joy.id = -1; Bb.joy.x = 0; Bb.joy.y = 0; bbJoyDraw(); }
         }
       };
       joy.addEventListener('touchend', end, false);
       joy.addEventListener('touchcancel', end, false);
     }
-    document.addEventListener('keydown', function (e) { fbKey(e, true); }, false);
-    document.addEventListener('keyup', function (e) { fbKey(e, false); }, false);
-    window.addEventListener('blur', function () { Fb.keys = {}; Fb.mdown = false; }, false);
-    window.addEventListener('resize', function () { if (Fb.on) { fbResize(); } }, false);
-    fbLobby();
+    document.addEventListener('keydown', function (e) { bbKey(e, true); }, false);
+    document.addEventListener('keyup', function (e) { bbKey(e, false); }, false);
+    window.addEventListener('blur', function () { Bb.keys = {}; bbHoldEnd(); }, false);
+    window.addEventListener('resize', function () { if (Bb.on) { bbResize(); } }, false);
+    bbLobby();
   }
-  function fbJoyMove(t) {
-    var dx = t.clientX - Fb.joy.ox, dy = t.clientY - Fb.joy.oy;
+  function bbJoyMove(t) {
+    var dx = t.clientX - Bb.joy.ox, dy = t.clientY - Bb.joy.oy;
     var len = Math.sqrt(dx * dx + dy * dy), max = 42;
     if (len > max) { dx = dx / len * max; dy = dy / len * max; }
-    Fb.joy.x = dx / max; Fb.joy.y = dy / max;
-    fbJoyDraw();
+    Bb.joy.x = dx / max; Bb.joy.y = dy / max;
+    bbJoyDraw();
   }
-  function fbJoyDraw() {
+  function bbJoyDraw() {
     var joy = byId('fbJoy'); if (!joy || !joy.firstChild) { return; }
-    joy.firstChild.style.transform = 'translate(' + (Fb.joy.x * 32) + 'px,' + (Fb.joy.y * 32) + 'px)';
+    joy.firstChild.style.transform = 'translate(' + (Bb.joy.x * 32) + 'px,' + (Bb.joy.y * 32) + 'px)';
   }
-  function fbKey(e, down) {
-    if (!Fb.on) { return; }
+  function bbKey(e, down) {
+    if (!Bb.on) { return; }
     var k = e.key, code = e.code || '';
     if (k === 'Escape') {
       if (down && !e.repeat) {
-        if (Fb.net && Fb.role === 'guest') { toast('联机比赛由房主暂停'); }
-        else { Fb.paused = !Fb.paused; fbPauseMenu(Fb.paused); fbHud(); }
+        if (Bb.net && Bb.role === 'guest') { toast('联机比赛由房主暂停'); }
+        else { Bb.paused = !Bb.paused; bbPauseMenu(Bb.paused); bbHud(); }
       }
       return;
     }
     if (k === 'q' || k === 'Q' || k === 'Tab') {
-      if (down && !e.repeat) { Fb.actQ = 1; if (e.preventDefault) { e.preventDefault(); } }
+      if (down && !e.repeat) { Bb.actQ = 1; if (e.preventDefault) { e.preventDefault(); } }
       return;
     }
-    if (k === 'k' || k === 'K') { if (down && !e.repeat) { Fb.actK = 1; } return; }
-    if (k === 'j' || k === 'J') { if (down && !e.repeat) { Fb.actP = 1; } return; }
-    if (k === 'f' || k === 'F') { if (down && !e.repeat) { Fb.actF = 1; } return; }
-    if (k === ' ') { if (down && !e.repeat) { Fb.actS = 1; } if (e.preventDefault) { e.preventDefault(); } return; }
+    if (k === 'j' || k === 'J') { if (down && !e.repeat) { Bb.actP = 1; } return; }
+    if (k === ' ') {
+      if (down && !e.repeat) { bbHoldStart(); }
+      else if (!down) { bbHoldEnd(); }
+      if (e.preventDefault) { e.preventDefault(); }
+      return;
+    }
     if (k === 'w' || k === 'W' || k === 'a' || k === 'A' || k === 's' || k === 'S' || k === 'd' || k === 'D' ||
       k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
-      Fb.keys[k] = down;
+      Bb.keys[k] = down;
       if (code.indexOf('Arrow') === 0 && e.preventDefault) { e.preventDefault(); }
     }
   }
-
   /* ---- 调试钩子：只有地址栏带 ?debug=1 时才挂到 window 上（真机自检脚本用），
      正常游玩完全不生效、也不占开销 ---- */
   if (typeof location !== 'undefined' && location && String(location.search || '').indexOf('debug=1') >= 0) {
@@ -15192,9 +15211,11 @@ body{overscroll-behavior-y:contain}
       raidRadStep: raidRadStep, switchView: switchView, curOp: curOp, byId: byId,
       Mp: Mp, mpCreate: mpCreate, mpJoin: mpJoin, mpSend: mpSend, mpUi: mpUi,
       mpSendSnap: mpSendSnap, mpSendScene: mpSendScene, mpEndMp: mpEndMp,
-      Fb: Fb, FbN: FbN, fbBegin: fbBegin, fbStep: fbStep, fbDraw: fbDraw, fbGoal: fbGoal,
-      fbKick: fbKick, fbAct: fbAct, fbSwitch: fbSwitch, fbFinish: fbFinish, fbLobby: fbLobby,
-      fbNetSend: fbNetSend, fbOnNet: fbOnNet, fbApplySnap: fbApplySnap, fbInputVec: fbInputVec
+      Bb: Bb, BbN: BbN, bbProj: bbProj, bbUnproj: bbUnproj, bbBegin: bbBegin, bbStep: bbStep,
+      bbDraw: bbDraw, bbShoot: bbShoot, bbElbow: bbElbow, bbQuick: bbQuick, bbLong: bbLong,
+      bbBlock: bbBlock, bbSteal: bbSteal, bbPass: bbPass, bbBallStep: bbBallStep, bbScore: bbScore,
+      bbSwitch: bbSwitch, bbHoldStart: bbHoldStart, bbHoldEnd: bbHoldEnd, bbFinish: bbFinish, bbLobby: bbLobby,
+      bbNetSend: bbNetSend, bbOnNet: bbOnNet, bbApplySnap: bbApplySnap, bbInputVec: bbInputVec
     };
   }
   /* ================= v2.2.0 主屏 App（PWA）================= */
