@@ -1668,7 +1668,7 @@ body{overscroll-behavior-y:contain}
 
   /* ================= 常量 ================= */
   /* 版本号：以后每次更新只改这一行（以及下面的日期），首页和浏览器标签会一起跟着变 */
-  var APP_VER = '4.4.0';
+  var APP_VER = '4.4.1';
   var APP_DATE = '2026-12-20';
   var DATABASE_ID = 'PRVij9QaSgs6lAUAs1iA6E';
   var LS_KEY = 'wb_mathdelta_profile_v1';
@@ -14219,15 +14219,17 @@ body{overscroll-behavior-y:contain}
         refreshAll();
       });
   }
-  /* ================= v4.4.0 篮球模式（2D 侧视复古街机 / 真实投篮物理 / 空接 / 双人联机 / 失球答题） =================
+  /* ================= v4.4.1 篮球模式（2.5D 立体侧视街机 / 真实投篮物理 / 空接 / 跳投保护 / 双人联机 / 失球答题 / 轻松难度） =================
      侧视世界：x 横向 0..BB_W，z 为离地高度（地面 0），屏幕 sy = BB_GROUND - z。
      投篮走真实抛物线 + 篮筐/篮板碰撞（空心 / 擦框 / 打板 / 弹框），力度靠蓄力条控制。
      房主权威跑完整物理，队友只发输入、收快照。状态集中在 Bb / BbN，与枪战 Raid / Mp 完全隔离。 */
   var BB_W = 1600, BB_H = 620, BB_GROUND = 556, RIM_Z = 250, BB_G = 900;
   var BB_ROLE = ['控卫', '分卫', '中锋'];
   var BB_SPD = [250, 262, 232];
+  /* 轻松模式：玩家投篮容错更大、AI 更慢更保守 */
+  var BB_EASY = { aiSpd: 0.86, aiShoot: 1.5, aiSteal: 1.3, aiElbow: 0.35, spread: 0.018, pressSpread: 0.085, rim: 19 };
   var BB_HOOP = [{ x: 112, z: RIM_Z }, { x: BB_W - 112, z: RIM_Z }];
-  var BB_THROW = 52 * Math.PI / 180, BB_VMAX = 1500, BB_HOLDMAX = 1.2;
+  var BB_THROW = 52 * Math.PI / 180, BB_VMAX = 1500, BB_HOLDMAX = 0.8;
   var Bb = {
     on: false, over: false, paused: false, net: false, role: '', mode: 'solo', dur: 180,
     W: BB_W, H: BB_H, t: 180, score: [0, 0], ps: [], ctrl: [2, 5],
@@ -14241,7 +14243,7 @@ body{overscroll-behavior-y:contain}
   };
   var BbN = {
     ws: null, connected: false, code: '', role: '', peer: false, peerName: '', err: '',
-    peerInput: null, peerInAt: 0, lastSnap: 0, lastIn: 0, swCd: 0
+    peerInput: null, peerInAt: 0, lastSnap: 0, lastIn: 0, swCd: 0, peerHold: false
   };
   var BB_STAT_KEY = 'wb_mathops_bb_v1';
   var bbStat = { win: 0, draw: 0, lose: 0, pts: 0 };
@@ -14261,6 +14263,24 @@ body{overscroll-behavior-y:contain}
   }
   function bbClamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function bbDist(a, b) { var dx = a.x - b.x, dz = (a.z || 0) - (b.z || 0); return Math.sqrt(dx * dx + dz * dz); }
+  /* 统一键名：把 a/A 归一到 a，ArrowLeft 保持原样，避免按下/松开大小写不一致导致方向键卡住 */
+  function bbKeyName(k) { return (typeof k === 'string' && k.indexOf('Arrow') === 0) ? k : String(k || '').toLowerCase(); }
+  /* 清空所有输入：暂停/答题/切人/开球后调用，防止恢复时人物自己乱跑 */
+  function bbClearInput() {
+    Bb.keys = {};
+    Bb.actQ = 0; Bb.actP = 0; Bb.actQuick = 0; Bb.actLong = 0; Bb.actAlley = 0; Bb.actCross = 0; Bb.actJump = 0;
+    Bb.space.down = false; Bb.space.t = 0;
+    Bb.joy.x = 0; Bb.joy.y = 0;
+  }
+  /* 跳投保护：蓄力 → 起跳 → 出手前不可被肘击/抢断/近身盖帽打断；球出手后（飞行中）仍可被盖帽 */
+  function bbShooting(pl) {
+    if (!pl) { return false; }
+    if ((pl.shootT || 0) > 0 || (pl.dunkT || 0) > 0) { return true; }
+    if (Bb.ball.owner !== pl.i) { return false; }
+    if (pl.i === Bb.ctrl[0] && (!Bb.net || Bb.role === 'host')) { return !!Bb.space.down; }
+    if (pl.i === Bb.ctrl[1] && Bb.net && Bb.role === 'host') { return !!BbN.peerHold; }
+    return false;
+  }
   /* 侧视投影：x 不变，z 高度映射到屏幕 y（地面 BB_GROUND） */
   function bbProj(x, z) { return { x: x, y: BB_GROUND - (z || 0) }; }
   function bbUnproj(sx, sy) { return { x: sx, z: BB_GROUND - sy }; }
@@ -14361,7 +14381,7 @@ body{overscroll-behavior-y:contain}
     var i, q, d, hit = 0;
     for (i = 0; i < Bb.ps.length; i++) {
       q = Bb.ps[i];
-      if (q.team === pl.team || q.downT > 0) { continue; }
+      if (q.team === pl.team || q.downT > 0 || bbShooting(q)) { continue; }
       d = bbDist(pl, q);
       if (d < 66 && Math.abs((pl.z || 0) - (q.z || 0)) < 70) {
         q.stun = 0; q.cd = 1; q.vx = 0; q.vz = 0; q.airborne = false;
@@ -14378,9 +14398,9 @@ body{overscroll-behavior-y:contain}
     bbSay(hit ? ('肘击！' + hit + ' 人倒地 2 秒') : '肘击！', 1);
   }
   function bbSteal(pl, target) {
-    if (!target || target.cd > 0 || target.downT > 0 || pl.cd > 0) { return false; }
+    if (!target || target.cd > 0 || target.downT > 0 || pl.cd > 0 || bbShooting(target)) { return false; }
     var da = target.dir === pl.dir ? 0.1 : 0.35;
-    if (Math.random() < 0.66 - da * 0.25) {
+    if (Math.random() < 0.8 - da * 0.2) {
       var b = Bb.ball;
       b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vz = 0; b.flight = null;
       target.cd = 0.8; target.stun = 0.35; pl.cd = 0.18;
@@ -14421,11 +14441,11 @@ body{overscroll-behavior-y:contain}
     var ideal = bbIdealHold(pl);
     var err = (hold - ideal) / BB_HOLDMAX;
     var press = bbPressured(pl);
-    var spread = press ? 0.14 : 0.035;
-    if (pl.stun > 0) { spread = 0.24; }
+    var spread = press ? BB_EASY.pressSpread : BB_EASY.spread;
+    if (pl.stun > 0) { spread = 0.14; }
     var speed = BB_VMAX * bbClamp(hold / BB_HOLDMAX, 0.12, 1.15);
     speed *= 1 + (Math.random() - 0.5) * spread;
-    if (err < -0.34) { speed *= 0.86; }
+    if (err < -0.42) { speed *= 0.92; }
     var rz = 58 + (pl.z || 0);
     b.owner = -1; b.last = pl.team; b.noPickT = 0.32; b.flight = null;
     b.x = pl.x + dir * 14; b.z = rz;
@@ -14475,7 +14495,7 @@ body{overscroll-behavior-y:contain}
       }
     } else if (b.owner >= 0) {
       var o = Bb.ps[b.owner];
-      if (o.team !== pl.team && Math.abs(pl.x - o.x) < 74 && Math.random() < 0.44) {
+      if (o.team !== pl.team && !bbShooting(o) && Math.abs(pl.x - o.x) < 74 && Math.random() < 0.44) {
         b.owner = pl.i; b.last = pl.team; b.vx = 0; b.vz = 0; b.flight = null;
         o.cd = 0.6; o.stun = 0.3; bbSay('盖帽抢断！', 1); sfx('pick');
       }
@@ -14572,7 +14592,7 @@ body{overscroll-behavior-y:contain}
   function bbQuizClose() {
     Bb.quiz = null;
     var el = byId('bbQuiz'); if (el && el.parentNode) { el.parentNode.removeChild(el); }
-    Bb.paused = false; Bb.last = 0;
+    Bb.paused = false; Bb.last = 0; bbClearInput();
     bbHud();
   }
   function renderBbQuiz() {
@@ -14659,8 +14679,8 @@ body{overscroll-behavior-y:contain}
       for (i2 = 0; i2 < 2; i2++) {
         hx = BB_HOOP[i2].x;
         var off = b.x - hx, aoff = Math.abs(off);
-        if (aoff < 15) { hitHoop = i2; break; }
-        if (aoff < 27) {
+        if (aoff < BB_EASY.rim) { hitHoop = i2; break; }
+        if (aoff < 30) {
           b.x = hx + (off >= 0 ? 1 : -1) * 29; b.vx = (off >= 0 ? 1 : -1) * Math.max(60, Math.abs(b.vx) * 0.35);
           b.vz = Math.abs(b.vz) * 0.42; b.noPickT = 0.24;
           Bb.fx.push({ k: 'rim', x: hx, z: RIM_Z, t: 0.6 });
@@ -14670,7 +14690,7 @@ body{overscroll-behavior-y:contain}
       if (hitHoop >= 0) {
         var team = b.last >= 0 ? b.last : (hitHoop === 0 ? 1 : 0);
         b.vx = 0; b.vz = 0;
-        bbScore(team, { pts: Math.abs(b.x - BB_HOOP[hitHoop].x) < 7 ? 3 : 2 });
+        bbScore(team, { pts: Math.abs(b.x - BB_HOOP[hitHoop].x) < 9 ? 3 : 2 });
         Bb.fx.push({ k: 'swish', x: BB_HOOP[hitHoop].x, z: RIM_Z, t: 0.8 });
         return;
       }
@@ -14727,7 +14747,7 @@ body{overscroll-behavior-y:contain}
       if (d < 520 && pl.cd <= 0) {
         if (press && Math.random() < dt * 0.9) { bbCrossover(pl); }
         else if (press && Math.random() < dt * 1.6) { bbPass(pl); }
-        else if (Math.random() < dt * 2.6) { bbShoot(pl, bbIdealHold(pl) + (Math.random() - 0.5) * 0.12); }
+        else if (Math.random() < dt * BB_EASY.aiShoot) { bbShoot(pl, bbIdealHold(pl) + (Math.random() - 0.5) * 0.12); }
       } else if (press && pl.crossCd <= 0 && Math.random() < dt * 1.4) { bbCrossover(pl); }
       else if (Math.random() < dt * 0.5) { bbAlley(pl); }
     } else if (owner && owner.team === team) {
@@ -14735,7 +14755,7 @@ body{overscroll-behavior-y:contain}
     } else if (b.flight) {
       tx = bbClamp(b.x, 50, BB_W - 50);
       if (b.z > 90 && !pl.airborne && Math.abs(pl.x - b.x) < 92) { wantJump = true; }
-      if (pl.blockCd <= 0 && Math.abs(pl.x - b.x) < 70 && b.last !== team) { bbBlock(pl); }
+      if (pl.blockCd <= 0 && Math.abs(pl.x - b.x) < 70 && b.last !== team && Math.random() < dt * 2.2) { bbBlock(pl); }
     } else if (!owner) {
       tx = bbClamp(b.x, 50, BB_W - 50);
       if (b.z > 70 && Math.abs(pl.x - b.x) < 90) { wantJump = true; }
@@ -14743,12 +14763,12 @@ body{overscroll-behavior-y:contain}
       var chase = bbClosestTeam(team, owner.x, owner.z);
       if (chase === pl) { tx = owner.x; }
       else { tx = bbClamp(owner.x - dir * 110, 60, BB_W - 60); }
-      if (Math.abs(pl.x - owner.x) < 60 && pl.cd <= 0 && Math.random() < dt * 2.6) { bbSteal(pl, owner); }
-      else if (Math.abs(pl.x - owner.x) < 54 && pl.elbowCd <= 0 && Math.random() < dt * 0.7) { bbElbow(pl); }
+      if (Math.abs(pl.x - owner.x) < 60 && pl.cd <= 0 && Math.random() < dt * BB_EASY.aiSteal) { bbSteal(pl, owner); }
+      else if (Math.abs(pl.x - owner.x) < 54 && pl.elbowCd <= 0 && Math.random() < dt * BB_EASY.aiElbow) { bbElbow(pl); }
     }
     var dx = tx - pl.x;
     if (Math.abs(dx) > 9) {
-      bbMove(pl, Math.sign(dx) * pl.spd * (owner === pl ? 0.9 : 1) * dt);
+      bbMove(pl, Math.sign(dx) * pl.spd * BB_EASY.aiSpd * (owner === pl ? 0.9 : 1) * dt);
     }
     if (wantJump) { bbJump(pl); }
   }
@@ -14769,7 +14789,7 @@ body{overscroll-behavior-y:contain}
     var t = Bb.space.t;
     Bb.space.down = false; Bb.space.t = 0;
     if (!Bb.on || Bb.paused) { return; }
-    if (t >= 0.25) { Bb.actLong = t; } else { Bb.actQuick = 1; }
+    if (t >= 0.2) { Bb.actLong = t; } else { Bb.actQuick = 1; }
   }
   function bbPhysStep(pl, dt) {
     pl.cd = Math.max(0, pl.cd - dt);
@@ -14800,6 +14820,7 @@ body{overscroll-behavior-y:contain}
   function bbPeerStep(dt) {
     var inp = BbN.peerInput;
     if (!inp || Date.now() - BbN.peerInAt > 1200) { inp = null; }
+    BbN.peerHold = !!(inp && inp.hd);
     var pl = Bb.ps[Bb.ctrl[1]];
     if (inp) {
       if (inp.sw && BbN.swCd <= 0) { bbSwitch(1); BbN.swCd = 0.28; }
@@ -14817,6 +14838,7 @@ body{overscroll-behavior-y:contain}
   function bbSwitch(team) {
     var base = team === 0 ? 0 : 3;
     Bb.ctrl[team] = base + ((Bb.ctrl[team] - base + 1) % 3);
+    if (team === 0) { bbClearInput(); }
     bbSay('切换到 ' + Bb.ps[Bb.ctrl[team]].name, 0.9);
   }
   function bbFxStep(dt) {
@@ -14960,17 +14982,22 @@ body{overscroll-behavior-y:contain}
       return;
     }
     var hipY = footY - 26, shoY = footY - 48, headY = footY - 62;
-    var kneeL = footY - 13 + (air ? 5 : -Math.abs(sw) * 3);
-    var footL = footY - (air ? 12 : 0) + sw * 12;
-    var kneeR = footY - 13 + (air ? 5 : -Math.abs(sw) * 3);
-    var footR = footY - (air ? 10 : 0) - sw * 12;
-    limb(sx - 5, hipY, sx - 5 + sw * 8, kneeL, 6, skin);
-    limb(sx - 5 + sw * 8, kneeL, footL - 5, footY - (air ? 12 : 1), 5, skin);
-    limb(sx + 5, hipY, sx + 5 - sw * 8, kneeR, 6, skin);
-    limb(sx + 5 - sw * 8, kneeR, footR + 5, footY - (air ? 10 : 1), 5, skin);
+    /* 摆腿：脚的 x 必须锚定在人物 sx 附近，sw 只做前后小幅摆动；绝不能把 y 值当 x 用 */
+    var legSw = sw * 11;                       /* 前后摆动幅度 */
+    var liftL = Math.max(0, sw) * 9;           /* 左脚离地高度 */
+    var liftR = Math.max(0, -sw) * 9;          /* 右脚离地高度 */
+    var kneeL = footY - 13 - (air ? 6 : liftL * 0.45);
+    var kneeR = footY - 13 - (air ? 6 : liftR * 0.45);
+    var kxL = sx - 5 + legSw * 0.5, kxR = sx + 5 - legSw * 0.5;
+    var fxL = sx - 5 + legSw, fyL = footY - (air ? 12 : liftL);
+    var fxR = sx + 5 - legSw, fyR = footY - (air ? 10 : liftR);
+    limb(sx - 5, hipY, kxL, kneeL, 6, skin);
+    limb(kxL, kneeL, fxL, fyL, 5, skin);
+    limb(sx + 5, hipY, kxR, kneeR, 6, skin);
+    limb(kxR, kneeR, fxR, fyR, 5, skin);
     c.fillStyle = '#f4f7ff';
-    c.beginPath(); c.ellipse(footL - 4 + face * 2, footY - (air ? 12 : 1), 6.5, 3, 0, 0, 6.3); c.fill();
-    c.beginPath(); c.ellipse(footR + 4 + face * 2, footY - (air ? 10 : 1), 6.5, 3, 0, 0, 6.3); c.fill();
+    c.beginPath(); c.ellipse(fxL + face * 2, fyL, 6.5, 3, 0, 0, 6.3); c.fill();
+    c.beginPath(); c.ellipse(fxR + face * 2, fyR, 6.5, 3, 0, 0, 6.3); c.fill();
     c.fillStyle = shorts;
     c.beginPath(); c.moveTo(sx - 10, hipY - 4); c.lineTo(sx + 10, hipY - 4);
     c.lineTo(sx + 10, hipY + 6); c.lineTo(sx + 2, hipY + 5); c.lineTo(sx, hipY - 1);
@@ -14978,6 +15005,10 @@ body{overscroll-behavior-y:contain}
     c.fillStyle = jersey;
     c.beginPath(); c.moveTo(sx - 10, hipY - 3); c.lineTo(sx - 11, shoY + 3);
     c.quadraticCurveTo(sx, shoY - 3, sx + 11, shoY + 3); c.lineTo(sx + 10, hipY - 3); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.14)'; c.beginPath(); c.moveTo(sx + 5, hipY - 3);
+    c.lineTo(sx + 6, shoY + 2); c.quadraticCurveTo(sx + 9, shoY + 1, sx + 11, shoY + 3);
+    c.lineTo(sx + 10, hipY - 3); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(sx - 8, shoY + 2, 3, hipY - shoY - 5);
     c.strokeStyle = jerseyDark; c.lineWidth = 1.2; c.stroke();
     c.fillStyle = '#fff'; c.font = 'bold 11px system-ui'; c.textAlign = 'center';
     c.fillText(String(p.no + 1), sx, shoY + 14);
@@ -15035,15 +15066,27 @@ body{overscroll-behavior-y:contain}
     c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(0, 196, BB_W, 26);
     c.fillStyle = 'rgba(255,226,140,.5)'; c.font = 'bold 13px system-ui'; c.textAlign = 'center';
     c.fillText('HOOP LAND  ·  白金国民间街球联赛', BB_W / 2, 214);
-    /* 木地板 */
+    /* 2.5D 木地板：纵向木纹向远端收敛，横向缝隙近处更宽，制造地面纵深 */
     var fg = c.createLinearGradient(0, BB_GROUND, 0, BB_H);
-    fg.addColorStop(0, '#b57b3f'); fg.addColorStop(1, '#8a5528');
+    fg.addColorStop(0, '#c58c4c'); fg.addColorStop(0.55, '#a56e34'); fg.addColorStop(1, '#7d4c22');
     c.fillStyle = fg; c.fillRect(0, BB_GROUND, BB_W, BB_H - BB_GROUND);
-    c.strokeStyle = 'rgba(60,30,10,.22)'; c.lineWidth = 1;
-    for (var x = 0; x <= BB_W; x += 46) { c.beginPath(); c.moveTo(x, BB_GROUND); c.lineTo(x, BB_H); c.stroke(); }
-    c.strokeStyle = 'rgba(255,248,225,.7)'; c.lineWidth = 2.6;
+    var wsg = c.createLinearGradient(0, BB_GROUND - 30, 0, BB_GROUND);
+    wsg.addColorStop(0, 'rgba(0,0,0,0)'); wsg.addColorStop(1, 'rgba(0,0,0,.4)');
+    c.fillStyle = wsg; c.fillRect(0, BB_GROUND - 30, BB_W, 30);
+    c.strokeStyle = 'rgba(60,30,10,.2)'; c.lineWidth = 1;
+    for (var x = -300; x <= BB_W + 300; x += 48) {
+      var tx = BB_W / 2 + (x - BB_W / 2) * 0.76;
+      c.beginPath(); c.moveTo(tx, BB_GROUND); c.lineTo(x, BB_H); c.stroke();
+    }
+    var seams = [BB_GROUND + 9, BB_GROUND + 21, BB_GROUND + 36, BB_GROUND + 54, BB_H - 2];
+    c.strokeStyle = 'rgba(60,30,10,.13)';
+    for (var qi = 0; qi < seams.length; qi++) {
+      c.beginPath(); c.moveTo(0, seams[qi]); c.lineTo(BB_W, seams[qi]); c.stroke();
+    }
+    c.strokeStyle = 'rgba(255,248,225,.78)'; c.lineWidth = 2.6;
     c.beginPath(); c.moveTo(0, BB_GROUND + 2); c.lineTo(BB_W, BB_GROUND + 2); c.stroke();
-    c.beginPath(); c.moveTo(BB_W / 2, BB_GROUND); c.lineTo(BB_W / 2, BB_H); c.stroke();
+    c.strokeStyle = 'rgba(255,248,225,.3)'; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(BB_W / 2, BB_GROUND + 2); c.lineTo(BB_W / 2, BB_H); c.stroke();
     /* 三分线（地面标记） */
     for (var t = 0; t < 2; t++) {
       var base = t === 0 ? 0 : BB_W, td = t === 0 ? 1 : -1;
@@ -15054,17 +15097,29 @@ body{overscroll-behavior-y:contain}
     for (var i = 0; i < 2; i++) {
       var h = BB_HOOP[i], dirIn = i === 0 ? 1 : -1;
       var poleX = i === 0 ? h.x - 46 : h.x + 46;
+      var side = i === 0 ? -1 : 1; /* 篮板侧面朝外 */
+      c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(poleX - 6 + side * 5, BB_GROUND - 296, 12, 296);
       c.fillStyle = '#3a4152'; c.fillRect(poleX - 6, BB_GROUND - 300, 12, 300);
+      c.fillStyle = 'rgba(255,255,255,.13)'; c.fillRect(poleX - 4, BB_GROUND - 300, 3, 300);
       c.fillStyle = '#2b3140'; c.fillRect(poleX - 6, BB_GROUND - 300, 12, 8);
       var boardX = i === 0 ? h.x - 10 : h.x + 10;
-      c.fillStyle = 'rgba(226,242,255,.86)'; c.fillRect(boardX - 3, BB_GROUND - (RIM_Z + 92), i === 0 ? 9 : 9, 96);
+      var bTop = BB_GROUND - (RIM_Z + 92);
+      c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(boardX - 3 + side * 8, bTop + 6, 9, 96);
+      c.fillStyle = 'rgba(150,180,210,.55)'; c.fillRect(boardX - 3 + side * 5, bTop + 4, 9, 96);
+      c.fillStyle = 'rgba(226,242,255,.92)'; c.fillRect(boardX - 3, bTop, 9, 96);
+      c.fillStyle = 'rgba(255,255,255,.4)'; c.fillRect(boardX - 2, bTop + 2, 2, 92);
       c.strokeStyle = i === 0 ? '#6fc0ff' : '#ff7a66'; c.lineWidth = 2.4;
-      c.strokeRect(boardX - 3, BB_GROUND - (RIM_Z + 92), 9, 96);
+      c.strokeRect(boardX - 3, bTop, 9, 96);
       c.fillStyle = i === 0 ? 'rgba(100,170,255,.16)' : 'rgba(255,120,96,.16)';
-      c.fillRect(boardX - (i === 0 ? 0 : 9), BB_GROUND - (RIM_Z + 92), 9, 96);
+      c.fillRect(boardX - (i === 0 ? 0 : 9), bTop, 9, 96);
+      c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.6;
+      c.strokeRect(h.x - 11, bTop + 30, 22, 30);
       var ringY = BB_GROUND - RIM_Z;
-      c.strokeStyle = '#e8622f'; c.lineWidth = 4;
+      c.fillStyle = 'rgba(120,42,16,.55)'; c.beginPath(); c.ellipse(h.x, ringY + 3, 17, 6.5, 0, 0, 6.3); c.fill();
+      c.strokeStyle = '#e8622f'; c.lineWidth = 4.4;
       c.beginPath(); c.ellipse(h.x, ringY, 17, 6, 0, 0, 6.3); c.stroke();
+      c.strokeStyle = 'rgba(255,190,150,.7)'; c.lineWidth = 1.4;
+      c.beginPath(); c.ellipse(h.x, ringY - 1, 17, 6, 0, Math.PI, 6.28); c.stroke();
       c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.4;
       for (var n = -2; n <= 2; n++) {
         c.beginPath(); c.moveTo(h.x + n * 6, ringY); c.lineTo(h.x + n * 8, ringY + 22); c.stroke();
@@ -15239,7 +15294,7 @@ body{overscroll-behavior-y:contain}
     if (Bb.actAlley) { f |= 8; Bb.actAlley = 0; }
     if (Bb.actCross) { f |= 16; Bb.actCross = 0; }
     var jp = Bb.actJump ? 1 : 0; Bb.actJump = 0;
-    bbNetSend({ k: 'bbin', mv: Math.round(mv * 100) / 100, jp: jp, f: f, h: Math.round(h * 100) / 100, sw: Bb.actQ ? 1 : 0 });
+    bbNetSend({ k: 'bbin', mv: Math.round(mv * 100) / 100, jp: jp, f: f, h: Math.round(h * 100) / 100, sw: Bb.actQ ? 1 : 0, hd: Bb.space.down ? 1 : 0 });
     if (Bb.actQ) { Bb.actQ = 0; }
     if (mv) { bbMove(pl, mv * pl.spd * 0.05); }
     if (jp) { bbJump(pl); }
@@ -15461,7 +15516,7 @@ body{overscroll-behavior-y:contain}
       if (Bb.quiz) { return; }
       if (down && !e.repeat) {
         if (Bb.net && Bb.role === 'guest') { toast('联机比赛由房主暂停'); }
-        else { Bb.paused = !Bb.paused; bbPauseMenu(Bb.paused); bbHud(); }
+        else { Bb.paused = !Bb.paused; bbClearInput(); Bb.last = 0; bbPauseMenu(Bb.paused); bbHud(); }
       }
       return;
     }
@@ -15485,7 +15540,7 @@ body{overscroll-behavior-y:contain}
     }
     if (k === 'a' || k === 'A' || k === 's' || k === 'S' || k === 'd' || k === 'D' ||
       k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
-      Bb.keys[k] = down;
+      Bb.keys[bbKeyName(k)] = down;
       if (code.indexOf('Arrow') === 0 && e.preventDefault) { e.preventDefault(); }
     }
   }
@@ -15518,7 +15573,8 @@ body{overscroll-behavior-y:contain}
       bbIdealHold: bbIdealHold, bbAlley: bbAlley, bbCrossover: bbCrossover, bbJump: bbJump, bbPhysStep: bbPhysStep, bbDrawCourt: bbDrawCourt,
       bbSwitch: bbSwitch, bbHoldStart: bbHoldStart, bbHoldEnd: bbHoldEnd, bbFinish: bbFinish, bbLobby: bbLobby,
       bbNetSend: bbNetSend, bbOnNet: bbOnNet, bbApplySnap: bbApplySnap, bbInputVec: bbInputVec,
-      bbNetTick: bbNetTick, bbPeerStep: bbPeerStep, bbAi: bbAi, bbBallStep: bbBallStep
+      bbNetTick: bbNetTick, bbPeerStep: bbPeerStep, bbAi: bbAi, bbBallStep: bbBallStep,
+      bbShooting: bbShooting, bbKeyName: bbKeyName, bbClearInput: bbClearInput
     };
   }
   /* ================= v2.2.0 主屏 App（PWA）================= */
